@@ -23,49 +23,10 @@
         </div>
       </div>
 
-      <!-- illustration: stylised, not a screenshot -->
-      <div class="hero-art reveal" aria-hidden="true">
-        <div class="mock-win">
-          <div class="mw-tabs">
-            <span class="mw-dots"><i></i><i></i><i></i></span>
-            <span class="mw-tab pin"><span class="fav" style="--f:#FF2D7A"></span></span>
-            <span class="mw-group">Work</span>
-            <span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>New tab</span>
-            <span class="mw-tab"><span class="fav" style="--f:#06566A"></span>Docs</span>
-            <span class="mw-group g2">Reading</span>
-            <span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>Resting tab</span>
-          </div>
-          <div class="mw-bar">
-            <span class="mw-ico">{{I_chevl}}</span>
-            <span class="mw-ico">{{I_chev}}</span>
-            <span class="mw-ico">{{I_rotate}}</span>
-            <span class="mw-url"><span class="mw-shield">{{I_shieldplain}}</span>example.com</span>
-            <span class="mw-ico">{{I_star}}</span>
-          </div>
-          <div class="mw-body">
-            <img class="q" src="{{S_QUANTA}}" alt="" width="54" height="54">
-            <div class="mw-search">{{I_find}} Search or type an address</div>
-            <div class="mw-tiles"><i>W</i><i>G</i><i>Y</i><i>S</i><i>B</i></div>
-            <div class="pop">
-              <h5><span class="mw-shield" style="width:20px;height:20px">{{I_shieldplain}}</span>example.com</h5>
-              <div class="row"><span>Camera</span><i class="sw"></i></div>
-              <div class="row"><span>Microphone</span><i class="sw on"></i></div>
-              <div class="row"><span>Location</span><i class="sw"></i></div>
-              <div class="row"><span>Pop-ups</span><span>Blocked</span></div>
-            </div>
-            <div class="toast">Location turned off for example.com <b>Undo</b></div>
-          </div>
-        </div>
-        <div class="mock-phone">
-          <div class="mp-screen">
-            <img class="q" src="{{S_QUANTA}}" alt="" width="38" height="38">
-            <span class="t">Quanta</span>
-            <span class="mp-search"></span>
-            <div class="mp-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="mp-card"><i></i>1,240 blocked this week</div>
-            <div class="mp-bar"><i></i><i class="on"></i><i></i><i></i></div>
-          </div>
-        </div>
+      <!-- Quanta for Linux's own window with its new tab page, and Quanta for Android -->
+      <div class="hero-art shots reveal" aria-hidden="true">
+        <div class="shotwrap">{{SHOT_q-newtab}}</div>
+        <div class="phw s45 hero-phone">{{ART_android-read}}</div>
       </div>
     </section>
 
@@ -139,19 +100,19 @@
         </div>
         <div class="family">
           <article class="product browser reveal">
-            <div class="art" aria-hidden="true"><div class="mini-win"><div class="mt"><i class="g"></i><i class="on"></i><i></i></div><div class="mb"><img src="{{S_QUANTA}}" alt="" width="26" height="26"><span></span></div></div></div>
+            <div class="art art-win" aria-hidden="true">{{SHOT_q-read}}</div>
             <h3>Quanta <span>Browser</span></h3>
             <p>A calm, quick browser that keeps your data on your device.</p>
             <ul>
               <li>{{Y}}Tabs that rest when idle and wake where you left them</li>
-              <li>{{Y}}Your rules for each site, with Undo</li>
+              <li>{{Y}}Your rules for each site, in one panel</li>
               <li>{{Y}}A new tab page you arrange yourself</li>
             </ul>
             <span class="chip chip-soon">{{CLOCK}}Linux and Android, coming soon</span>
             <a class="more" href="{{L_linux}}">More about Quanta {{ARROW}}</a>
           </article>
           <article class="product pdf reveal">
-            <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i class="hl"></i><i></i><i class="s"></i><span class="sig"></span></div></div>
+            <div class="art art-ph" aria-hidden="true"><div class="phw s45">{{ART_pdf-home}}</div></div>
             <h3>Quanta <span>PDF</span></h3>
             <p>Read, mark up and sign PDFs without a second app.</p>
             <ul>
@@ -163,7 +124,7 @@
             <a class="more" href="{{L_pdf}}">More about Quanta PDF {{ARROW}}</a>
           </article>
           <article class="product scan reveal">
-            <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div><div class="vf"><i></i><i></i><i></i><i></i></div></div>
+            <div class="art art-ph" aria-hidden="true"><div class="phw s45">{{ART_scan-camera-found}}</div></div>
             <h3>Quanta <span>Scan</span></h3>
             <p>Turn paper into clean PDFs with your phone's camera.</p>
             <ul>
@@ -175,7 +136,7 @@
             <a class="more" href="{{L_scan}}">More about Quanta Scan {{ARROW}}</a>
           </article>
           <article class="product ex reveal">
-            <div class="art" aria-hidden="true"><div class="exmini"><img src="{{EXORB}}" alt="" width="58" height="58"><b>What's next?</b><span class="exm-pill">Ask anything<i>{{I_talk}}</i></span></div></div>
+            <div class="art art-win x" aria-hidden="true">{{SHOT_q-exciton}}</div>
             <h3>Exciton <span>AI assistant</span></h3>
             <p>Answers questions and explains pages, on your terms.</p>
             <ul>
@@ -201,26 +162,14 @@
           </div>
           <ol class="numbered">
             <li><div><b>Tabs that rest</b><span>Idle tabs sleep after a time you choose and wake with their scroll position and typed text intact.</span></div></li>
-            <li><div><b>Your rules for every site</b><span>The shield button shows what a site can use. Change camera, microphone or location in one tap, and undo it just as fast.</span></div></li>
+            <li><div><b>Your rules for every site</b><span>The lock in the address bar shows what a site can use. Change camera, microphone or location in one tap.</span></div></li>
             <li><div><b>Pop-ups only when you click</b><span>Windows a page opens by itself are held back, so only the ones you asked for appear.</span></div></li>
             <li><div><b>Matches your system</b><span>Your icon theme, fonts, text size and accent colour follow GNOME's settings as you change them.</span></div></li>
           </ol>
           <a class="more" href="{{L_linux}}">More about Quanta for Linux {{ARROW}}</a>
         </div>
-        <div class="art-stage reveal" aria-hidden="true">
-          <div class="mock-win">
-            <div class="mw-tabs"><span class="mw-dots"><i></i><i></i><i></i></span><span class="mw-group">Work</span><span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>example.com</span><span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>Resting</span></div>
-            <div class="mw-bar"><span class="mw-url"><span class="mw-shield">{{I_shieldplain}}</span>example.com</span></div>
-            <div class="mw-body">
-              <div class="pop" style="left:16px;right:auto;">
-                <h5>Site settings</h5>
-                <div class="row"><span>Camera</span><span>Ask</span></div>
-                <div class="row"><span>Microphone</span><span>Allowed</span></div>
-                <div class="row"><span>Location</span><span>Blocked</span></div>
-                <div class="row"><span>Pop-ups</span><span>Blocked</span></div>
-              </div>
-            </div>
-          </div>
+        <div class="art-stage shot-stage reveal" aria-hidden="true">
+          <div class="shotwrap zoom" style="--fx:.3;--fy:.35">{{SHOT_q-lock}}</div>
         </div>
       </div>
     </section>
@@ -244,16 +193,7 @@
           <p class="platform-note"><span class="chip chip-soon">{{CLOCK}}Coming soon</span> In testing now. It will come to Google Play first.</p>
         </div>
         <div class="art-stage warm reveal" aria-hidden="true">
-          <div class="mock-phone">
-            <div class="mp-screen">
-              <img class="q" src="{{S_QUANTA}}" alt="" width="38" height="38">
-              <span class="t">Quanta</span>
-              <span class="mp-search"></span>
-              <div class="mp-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="mp-card"><i></i>1,240 blocked this week</div>
-              <div class="mp-bar"><i></i><i class="on"></i><i></i><i></i></div>
-            </div>
-          </div>
+          <div class="phw s62">{{ART_android-shield}}</div>
         </div>
       </div>
     </section>

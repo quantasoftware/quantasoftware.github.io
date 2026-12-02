@@ -37,12 +37,5 @@ Exciton on Android (3)
 18. Typing a question with the page added                               -> exciton-ask
 19. An answer with its source                                           -> exciton-answer
 
-Linux (5)
-20. Window with a tab group and a resting tab (tooltip if possible)     -> desk-tabs
-21. The shield/site button clicked, popup open                          -> desk-shield
-22. The site panel with permissions                                     -> desk-panel
-23. The Undo note after changing a permission                           -> desk-undo
-24. The Exciton sidebar beside a page, with an answer                   -> desk-exciton
-
-After redrawing, regenerate the link-preview images too, since they show these screens:
-  QUANTA_OG=1 python3 _build/build.py
+Linux: no longer needed. Quanta for Linux and Exciton are rendered from the apps' own UI
+(_build/shots/), so the site shows them exactly.

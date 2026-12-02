@@ -127,6 +127,14 @@ VALUES = {
     '{{SITE}}': SITE, '{{REPO}}': REPO, '{{ORG}}': ORG, '{{KOLAPATA_APK}}': KOLAPATA_APK, '{{VERSION}}': VERSION, '{{VERSION_BN}}': VERSION_BN,
 }
 VALUES.update({'{{I_' + k + '}}': svg(v) for k, v in ICONS.items()})
+# Real screens of Quanta for Linux and Exciton (assets/shots/<name>-light|dark.webp): rendered from the apps' own
+# UI code (~/quanta ui/, dashboard/; ~/exciton-app panel/) by tools kept outside this repository. {{SHOT_<name>}}
+# becomes both pictures; the one for the site's current scheme shows (site.css .qshot), the other never loads.
+for f in sorted((HERE.parent / 'assets' / 'shots').glob('*-light.webp')):
+    n = f.name[:-len('-light.webp')]
+    VALUES['{{SHOTURI_' + n + '}}'] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()   # link previews only
+    VALUES['{{SHOT_' + n + '}}'] = (f'<span class="qshot"><img class="l" src="assets/shots/{n}-light.webp" alt="" width="1600" height="975" loading="lazy" decoding="async">'
+                                   f'<img class="d" src="assets/shots/{n}-dark.webp" alt="" width="1600" height="975" loading="lazy" decoding="async"></span>')
 # drawn app screens: _build/parts/art/<name>.html becomes {{ART_<name>}}
 # every phone gets Android's status bar: the time, signal, Wi-Fi and battery
 SBAR = ('<div class="sbar" aria-hidden="true"><span>9:30</span><span class="sbi">'
@@ -212,7 +220,7 @@ BASE_404 = ('\n  <script>if (/^https?:$/.test(location.protocol)) document.write
 # Regenerate after changing these or the drawn screens:  QUANTA_OG=1 python3 _build/build.py
 OG = {
     'linux': dict(bg='#0B1030', glow='rgba(67,97,238,.55)', glow2='rgba(123,63,242,.40)', mark='<img src="{{M_QUANTA}}" alt="">',
-                  art='<div class="dkw" style="--s:.7">{{ART_desk-tabs}}</div>', desk=True,
+                  art='<div class="dkw" style="--s:.7"><img src="{{SHOTURI_q-read}}" alt="" style="display:block;width:630px;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)"></div>', desk=True,
                   en=('Quanta for Linux', 'Made for your Linux desktop.',
                       'Tabs that rest, your rules for every site, and a look that follows GNOME.'),
                   bn=('Quanta for Linux', 'আপনার Linux ডেস্কটপের জন্যই তৈরি।',

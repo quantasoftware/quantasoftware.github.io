@@ -11,8 +11,8 @@
           <p class="hero-small">For 64-bit Ubuntu and Debian-based systems</p>
         </div>
       </div>
-      <!-- drawn illustration of Quanta 2.0, not a screenshot -->
-      <div class="hero-art desk reveal" aria-hidden="true"><div class="dkw hero">{{ART_desk-tabs}}</div></div>
+      <!-- Quanta 2.0 itself: its own window UI, a resting tab's card -->
+      <div class="hero-art shots reveal" aria-hidden="true"><div class="shotwrap zoom" style="--fx:0;--fy:0">{{SHOT_q-read}}</div></div>
     </header>
 
     <section class="section" aria-labelledby="feats-title">
@@ -24,8 +24,8 @@
         <div class="feats">
           <article class="feat reveal"><div class="ico">{{I_sleep}}</div><h3>Tabs that rest</h3><p>Idle tabs sleep after 15 minutes, an hour or four hours, your choice. They wake with their scroll position, history and typed text intact. Pinned, playing and active tabs never sleep.</p></article>
           <article class="feat reveal"><div class="ico">{{I_tabs}}</div><h3>Pinned tabs and groups</h3><p>Keep the sites you live in pinned at the start of the strip, and gather the rest into named, coloured groups.</p></article>
-          <article class="feat reveal"><div class="ico">{{I_shield}}</div><h3>Your rules for every site</h3><p>The shield button opens the site panel. See what a site can use and change camera, microphone or location in one tap.</p></article>
-          <article class="feat reveal"><div class="ico">{{I_undo}}</div><h3>Undo, not "are you sure"</h3><p>Changes to a site's settings take effect at once, with an Undo right there if you change your mind.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_shield}}</div><h3>Your rules for every site</h3><p>The lock at the start of the address bar opens the site panel. See what a site can use and change camera, microphone or location in one tap.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_undo}}</div><h3>Undo, not "are you sure"</h3><p>Close tabs by mistake and a note says how many closed, with Undo right there. Ctrl+Shift+T brings them back too.</p></article>
           <article class="feat reveal"><div class="ico">{{I_popup}}</div><h3>Pop-ups only when you click</h3><p>Windows a page tries to open by itself are held back with a quiet note, so only the ones you asked for appear.</p></article>
           <article class="feat reveal"><div class="ico">{{I_palette}}</div><h3>Follows your system</h3><p>Your GNOME icon theme, fonts, text size and accent colour carry into Quanta, and change with it. Prefer Quanta's own look? Switch it in Settings.</p></article>
         </div>
@@ -42,26 +42,26 @@
           <div class="demo-tabs" role="tablist" aria-label="Changing what a site can use" aria-orientation="vertical">
             <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
-              <span><b>Click the shield</b><span class="d">It sits at the start of the address bar and shows what was blocked.</span></span>
+              <span><b>Click the lock</b><span class="d">It sits at the start of the address bar and opens the site panel.</span></span>
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
-              <span><b>Change what the site can use</b><span class="d">Camera, microphone, location and pop-ups, in one panel.</span></span>
+              <span><b>Change what the site can use</b><span class="d">Camera, microphone, location, notifications and pop-ups. Each change applies at once.</span></span>
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
-              <span><b>Undo if you change your mind</b><span class="d">Changes apply at once. Undo is right there, no "are you sure".</span></span>
+              <span><b>Or answer when a site asks</b><span class="d">A quiet note under the lock: Allow or Block, and the page stays usable meanwhile.</span></span>
             </button>
           </div>
           <div class="demo-stage desk">
             <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
-              <div class="dkw demo" aria-hidden="true">{{ART_desk-shield}}</div>
+              <div class="shotwrap zoom" style="--fx:.3;--fy:.35" aria-hidden="true">{{SHOT_q-lock}}</div>
             </div>
             <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
-              <div class="dkw demo" aria-hidden="true">{{ART_desk-panel}}</div>
+              <div class="shotwrap zoom" style="--fx:.33;--fy:.4" aria-hidden="true">{{SHOT_q-choose}}</div>
             </div>
             <div class="demo-panel" id="sp-3" role="tabpanel" aria-labelledby="st-3" hidden>
-              <div class="dkw demo" aria-hidden="true">{{ART_desk-undo}}</div>
+              <div class="shotwrap zoom" style="--fx:.28;--fy:.15" aria-hidden="true">{{SHOT_q-ask}}</div>
             </div>
           </div>
         </div>

@@ -18,8 +18,15 @@ favicon are embedded in every page, so each page also works opened on its own.
 - `help.html`     pick your product, then common tasks for Linux, Android, PDF and Kolapata, then general questions
 - `privacy.html`, `404.html` (both in the full site layout), `robots.txt`, `sitemap.xml`
 
+## Real screens (Linux and Exciton)
+Quanta for Linux and Exciton are shown as they are: `assets/shots/q-*-light.webp` and `-dark.webp`, each the
+apps' own window UI (~/quanta, ~/exciton-app) run in Chromium; the one for the site's scheme shows, the other never
+loads. Put one on a page with `{{SHOT_<name>}}` inside `<div class="shotwrap">`; add `zoom` and
+`style="--fx:..;--fy:.."` to show the part that matters closer on a phone. Make them again with
+`_build/shots/scenes.py` (see `_build/shots/README.md`).
+
 ## Drawn app screens
-The product pages and the home page show drawn screens, not screenshots.
+The Android, PDF, Scan and Kolapata screens are drawn (Kolapata's are screenshots).
 - Each phone screen is HTML in `_build/parts/art/<name>.html`, laid out at the real
   360 px phone width and scaled as a whole, so proportions follow the design exactly.
   Desktop scenes (`desk-*.html`) are drawn at 900 × 560.
