@@ -1,0 +1,105 @@
+    <header class="stage ex">
+      <div class="wrap hero-grid">
+        <div class="hero-mark">{{EXMARK}}</div>
+        <p class="eyebrow">Exciton, Quanta-র সহকারী</p>
+        <h1>যে সহকারী চলে আপনার কথায়।</h1>
+        <p class="lede">প্রশ্ন করুন, বা যে পেজে আছেন সেটা নিয়ে জিজ্ঞেস করুন। Exciton উত্তর দিতে পারে আপনার নিজের কম্পিউটার থেকেই, প্রতিটি উত্তরের উৎস জানায়, আর আপনি না বললে কখনো কিছু করে না।</p>
+        <div class="hero-cta">
+          <div class="row"><span class="chip">{{CLOCK}} তৈরি হচ্ছে</span></div>
+          <p class="hero-small">এটি আসবে Quanta-র ভেতরেই, পরে আলাদা অ্যাপ হিসেবেও।</p>
+        </div>
+      </div>
+      <!-- drawn illustration of Exciton on Linux, not a screenshot -->
+      <div class="hero-art desk reveal" aria-hidden="true"><div class="dkw hero">{{ART_desk-exciton}}</div></div>
+    </header>
+
+    <section class="section" aria-labelledby="feats-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">যেভাবে কাজ করে</p>
+          <h2 id="feats-title">চাইলে কাজে লাগে। না চাইলে চুপ।</h2>
+        </div>
+        <div class="feats ex">
+          <article class="feat reveal"><div class="ico">{{I_chip}}</div><h3>প্রাইভেট বা অনলাইন</h3><p>ওপরে একটিমাত্র সুইচ। প্রাইভেট মোডে উত্তর আসে আপনার কম্পিউটার থেকেই, Ollama দিয়ে চালানো লোকাল মডেলে। অনলাইন মোডে চলে আপনার বেছে নেওয়া মডেল, চাইলে নিজের key দিয়ে।</p></article>
+          <article class="feat reveal"><div class="ico">{{I_eye}}</div><h3>পেজ পড়ে শুধু বললে</h3><p>যে পেজে আছেন, Exciton সেটা দেখে কেবল আপনি সেটা নিয়ে জিজ্ঞেস করলে — আর শুধু যে লেখা চোখে দেখা যায়, সেটুকুই।</p></article>
+          <article class="feat reveal"><div class="ico">{{I_quote}}</div><h3>যাচাই করা যায় এমন উৎস</h3><p>উত্তর দেখায় কোথা থেকে এসেছে, তাই উৎস খুলে নিজেই বিচার করতে পারেন।</p></article>
+          <article class="feat reveal"><div class="ico">{{I_bulb}}</div><h3>আগে উত্তর</h3><p>প্রথমে এক লাইনের উত্তর, তারপর বিস্তারিত — কপি করা যায় এমন টেবিল আর সমীকরণসহ।</p></article>
+          <article class="feat reveal"><div class="ico">{{I_nosave}}</div><h3>এই চ্যাট সেভ করবেন না</h3><p>প্রশ্ন করার আগে চালু করুন, তাহলে কথোপকথন কোথাও রাখা হবে না।</p></article>
+          <article class="feat reveal"><div class="ico">{{I_hand}}</div><h3>নিজে থেকে কিছু করে না</h3><p>Exciton নিজে কোথাও ক্লিক করে না, ব্রাউজ করে না, কিছু পূরণও করে না। সে উত্তর দেয়, এরপর কী হবে তা ঠিক করেন আপনি।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ask" style="padding-top:0;" aria-labelledby="ask-title">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">যেভাবে চলবে</p>
+          <h2 id="ask-title">যে পেজে আছেন, সেটা নিয়েই জিজ্ঞেস করুন।</h2>
+        </div>
+        <div class="demo demo-wrap reveal">
+          <div class="demo-tabs" role="tablist" aria-label="Exciton-কে জিজ্ঞেস করা" aria-orientation="vertical">
+            <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>০১</span>
+              <span><b>উত্তর কোথায় তৈরি হবে, বেছে নিন</b><span class="d">আপনার নিজের ডিভাইসে, বা অনলাইনে আপনার বেছে নেওয়া মডেলে।</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>০২</span>
+              <span><b>জিজ্ঞেস করুন, চাইলে পেজসহ</b><span class="d">"Use this page" চালু থাকলে তবেই Exciton পেজটি পড়ে।</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>০৩</span>
+              <span><b>উত্তর পান, উৎসসহ</b><span class="d">আগে ছোট উত্তর, সঙ্গে কোথা থেকে এল।</span></span>
+            </button>
+          </div>
+          <div class="demo-stage phones">
+            <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
+              <div class="phw s62" aria-hidden="true">{{ART_exciton-sheet}}</div>
+            </div>
+            <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
+              <div class="phw s62" aria-hidden="true">{{ART_exciton-ask}}</div>
+            </div>
+            <div class="demo-panel" id="sp-3" role="tabpanel" aria-labelledby="st-3" hidden>
+              <div class="phw s62" aria-hidden="true">{{ART_exciton-answer}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="where-title">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="head">
+            <p class="eyebrow">কোথায় পাবেন</p>
+            <h2 id="where-title">ঠিক পেজের পাশেই।</h2>
+          </div>
+          <ol class="numbered">
+            <li><div><b>Linux-এ</b><span>পেজের পাশে একটি প্যানেল, যেখানে প্রতিটি উত্তরে লেখা থাকে সেটা এই কম্পিউটারে তৈরি নাকি অনলাইনে।</span></div></li>
+            <li><div><b>Android-এ</b><span>প্রথমে অনলাইন, শুধু ফ্রি মডেল দিয়ে, যাতে কখনো টাকা না কাটে। সাধারণ ফোনে যথেষ্ট দ্রুত চললে, ফোনেই প্রাইভেট উত্তর আসবে।</span></div></li>
+            <li><div><b>ভয়েস</b><span>পুরো উইন্ডো জুড়ে ভয়েস মোড, কথা বলার সঙ্গে সঙ্গে লাইভ ক্যাপশন।</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">আসছে</p>
+          <h2 id="next-title">Exciton এরপর যা শিখবে।</h2>
+        </div>
+        <ul class="roadmap reveal">
+          <li><div><b>ফাইল আর ছবি</b><span class="d">PDF বা ছবি নিয়ে জিজ্ঞেস করুন, পড়া হবে আপনার কম্পিউটারেই</span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li><div><b>উৎসসহ ওয়েব সার্চ</b><span class="d">টাটকা উত্তর, যে পেজগুলো থেকে এসেছে সেগুলোসহ</span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li><div><b>চ্যাট খোঁজা আর পিন করা</b><span class="d">পুরোনো উত্তর খুঁজে পান, দরকারিগুলো রাখুন ওপরে</span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li><div><b>কম্পিউটারে ভয়েস ইনপুট</b><span class="d">মুখে প্রশ্ন বলুন; কথা লেখায় রূপান্তর হয় এই কম্পিউটারেই</span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li><div><b>আপনার নিজের নির্দেশনা</b><span class="d">কেমন উত্তর পছন্দ, Exciton-কে একবারই বলে দিন</span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing reveal" aria-labelledby="closing-title" style="background:#02183B;">
+      <h2 id="closing-title">AI, শুধু আপনি চাইলে।</h2>
+      <p>Exciton এখন তৈরি হচ্ছে Quanta-র ভেতরেই।</p>
+      <a class="btn btn-primary" href="download.html" style="background:#AEBBFF;color:#10154A;">Quanta নিন {{ARROW}}</a>
+    </section>

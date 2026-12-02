@@ -1,0 +1,117 @@
+    <header class="stage">
+      <div class="wrap hero-grid">
+        <div class="hero-mark"><img src="{{M_QUANTA}}" alt="" width="80" height="80"></div>
+        <p class="eyebrow">Quanta for Linux</p>
+        <h1>Made for your Linux desktop.</h1>
+        <p class="lede">Quanta looks and feels like part of GNOME, keeps a long day of tabs light, and lets you decide what every site can do.</p>
+        <div class="hero-cta">
+          <div class="row">
+            <a class="btn btn-primary" href="#install">{{DL}} Download for Linux</a>
+            <span class="chip chip-ready">{{Y}} {{VERSION}}</span>
+          </div>
+          <p class="hero-small">Free and open source &middot; 64-bit Ubuntu and Debian-based systems</p>
+        </div>
+      </div>
+      <!-- drawn illustration of Quanta 2.0, not a screenshot -->
+      <div class="hero-art desk reveal" aria-hidden="true"><div class="dkw hero">{{ART_desk-tabs}}</div></div>
+    </header>
+
+    <section class="section" aria-labelledby="feats-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">What's in 2.0</p>
+          <h2 id="feats-title">A browser that respects your attention, and your laptop.</h2>
+        </div>
+        <div class="feats">
+          <article class="feat reveal"><div class="ico">{{I_sleep}}</div><h3>Tabs that rest</h3><p>Idle tabs sleep after 15 minutes, an hour or four hours, your choice. They wake with their scroll position, history and typed text intact. Pinned, playing and active tabs never sleep.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_tabs}}</div><h3>Pinned tabs and groups</h3><p>Keep the sites you live in pinned at the start of the strip, and gather the rest into named, coloured groups.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_shield}}</div><h3>Your rules for every site</h3><p>The shield button opens the site panel. See what a site can use and change camera, microphone or location in one tap.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_undo}}</div><h3>Undo, not "are you sure"</h3><p>Changes to a site's settings take effect at once, with an Undo right there if you change your mind.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_popup}}</div><h3>Pop-ups only when you click</h3><p>Windows a page tries to open by itself are held back with a quiet note, so only the ones you asked for appear.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_palette}}</div><h3>Follows your system</h3><p>Your GNOME icon theme, fonts, text size and accent colour carry into Quanta, and change with it. Prefer Quanta's own look? Switch it in Settings.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules" style="padding-top:0;" aria-labelledby="rules-title">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">See it in action</p>
+          <h2 id="rules-title">Your rules for every site.</h2>
+        </div>
+        <div class="demo demo-wrap reveal">
+          <div class="demo-tabs" role="tablist" aria-label="Changing what a site can use" aria-orientation="vertical">
+            <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
+              <span><b>Click the shield</b><span class="d">It sits at the right end of the address bar and opens the site panel.</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
+              <span><b>Change what the site can use</b><span class="d">Camera, microphone, location and pop-ups, in one panel.</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
+              <span><b>Undo if you change your mind</b><span class="d">Changes apply at once. Undo is right there, no "are you sure".</span></span>
+            </button>
+          </div>
+          <div class="demo-stage desk">
+            <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
+              <div class="dkw demo" aria-hidden="true">{{ART_desk-shield}}</div>
+            </div>
+            <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
+              <div class="dkw demo" aria-hidden="true">{{ART_desk-panel}}</div>
+            </div>
+            <div class="demo-panel" id="sp-3" role="tabpanel" aria-labelledby="st-3" hidden>
+              <div class="dkw demo" aria-hidden="true">{{ART_desk-undo}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">On the way</p>
+          <h2 id="next-title">What's coming to the desktop.</h2>
+          <p class="lede">These are being built now or planned next. Each arrives in a release note when it's ready.</p>
+        </div>
+        <ul class="roadmap reveal">
+          <li><div><b>Quanta Shield</b><span class="d">Ad and tracker blocking, as on Android</span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li><div><b>Exciton beside the page</b><span class="d">The assistant in a sidebar, private or online</span></div><span class="chip chip-soon">{{CLOCK}} In development</span></li>
+          <li><div><b>Quanta Guard</b><span class="d">Warnings for dangerous sites, lookalike addresses and risky downloads</span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li><div><b>Extensions</b><span class="d">Install extensions from the Chrome Web Store</span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li><div><b>Sync</b><span class="d">Your bookmarks and tabs on your other devices</span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li><div><b>Tor windows and casting</b><span class="d">Browse through Tor in its own window, and send a tab to your TV</span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="install" style="padding-top:0;" aria-labelledby="install-title">
+      <div class="wrap dl-grid">
+        <div class="card reveal">
+          <div class="card-top">
+            <h3 id="install-title">Install Quanta</h3>
+            <span class="chip chip-ready">{{Y}} {{VERSION}}</span>
+          </div>
+{{INSTALL}}
+        </div>
+        <aside class="side" aria-label="Requirements" id="requirements">
+          <div class="card reveal">
+            <h3>System requirements</h3>
+            <p>64-bit Ubuntu 26.04 LTS, or another Debian-based system of the same age.</p>
+            <p>Tested on GNOME with Wayland, and also with Weston, Openbox and plain X sessions.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Other distributions</h3>
+            <p>Only the .deb is ready today. Packages for other systems will follow.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="closing reveal" aria-labelledby="closing-title">
+      <h2 id="closing-title">Your browser should work for you, not watch you.</h2>
+      <p>Free, open source and made in the open.</p>
+      <a class="btn btn-primary" href="#install" style="background:#AEBBFF;color:#10154A;">{{DL}} Download for Linux</a>
+    </section>

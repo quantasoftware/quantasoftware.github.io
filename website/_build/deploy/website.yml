@@ -1,0 +1,66 @@
+# Publishes the Quanta website (website/ in this repository) to GitHub Pages:
+# https://mehedi-hasan29.github.io/quanta/
+# Runs when something under website/ changes on main, or by hand (Actions > Website > Run workflow).
+# The site stays hidden from search engines until NOINDEX = False in website/_build/build.py.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - '.github/workflows/website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deploy at a time; a newer push waits for the running one instead of cancelling it
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Rebuild from the sources, so the published pages always match _build/.
+      - name: Build
+        working-directory: website
+        run: python3 _build/build.py
+
+      # Links, duplicate ids, sideways scroll at phone width, contrast in both themes,
+      # script errors. A failure stops the deploy; the live site stays as it was.
+      - name: Check
+        working-directory: website
+        run: |
+          pip install playwright==1.48.0
+          python3 -m playwright install --with-deps chromium
+          python3 _build/check_site.py
+
+      # Publish only the built site: no build sources, no README.
+      - name: Collect the site
+        run: rsync -a --exclude '_build' --exclude 'README.md' --exclude 'DEPLOY.md' --exclude 'FACTS.md' website/ _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

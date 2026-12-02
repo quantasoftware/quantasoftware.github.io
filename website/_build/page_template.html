@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- PRE-LAUNCH: delete on launch day, as on the home page -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{TITLE}} — Quanta</title>
+  <meta name="description" content="{{DESC}}">
+  <link rel="icon" href="{{FAVICON}}" type="image/png" sizes="32x32">
+  <script>try { var t = localStorage.getItem('quanta-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <style>
+    @font-face { font-family: "Geist"; src: url("{{F400}}") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Geist"; src: url("{{F600}}") format("woff2"); font-weight: 600; font-display: swap; }
+    :root { --bg: #F6F6FB; --ink: #14152B; --ink-2: #505268; --ink-3: #65677E; --line: #E1E1EC; --accent: #4361EE; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0E0F1A; --ink: #F3F3FA; --ink-2: #B8BAD0; --ink-3: #9598B2; --line: #2A2B42; --accent: #AEBBFF; color-scheme: dark; } }
+    :root[data-theme="dark"] { --bg: #0E0F1A; --ink: #F3F3FA; --ink-2: #B8BAD0; --ink-3: #9598B2; --line: #2A2B42; --accent: #AEBBFF; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Geist", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(100% - 2.5rem, 700px); margin: 0 auto; padding: 2.5rem 0 4rem; }
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+    :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    h1 { font-size: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin: 1.75rem 0 .6rem; }
+    h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.012em; margin: 2.25rem 0 .5rem; }
+    p, li { color: var(--ink-2); max-width: 66ch; }
+    .intro { font-size: 1.0625rem; color: var(--ink); }
+    ul { padding-left: 1.2rem; }
+    li + li { margin-top: .4rem; }
+    .back { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; text-decoration: none; font-weight: 600; color: var(--ink); }
+    .back img { width: 26px; height: 26px; }
+    .back:hover { color: var(--accent); }
+    .meta { color: var(--ink-3); font-size: .875rem; border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.25rem; }
+    .big { font-size: clamp(3rem, 2rem + 5vw, 4.5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; margin: 2rem 0 0; color: var(--ink-3); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="./"><img src="{{LOGO_SM}}" alt="" width="26" height="26"> Quanta</a>
+    {{BODY}}
+    <p class="meta">{{META}}</p>
+  </main>
+</body>
+</html>

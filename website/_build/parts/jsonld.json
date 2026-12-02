@@ -1,0 +1,13 @@
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Quanta",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Linux",
+    "softwareVersion": "{{VERSION}}",
+    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "url": "{{SITE}}",
+    "downloadUrl": "{{REPO}}/releases/latest",
+    "description": "An independent browser for Linux with PDF tools, a document scanner and the Exciton assistant built in, and no telemetry.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }

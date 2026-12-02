@@ -1,0 +1,338 @@
+    <!-- shared gradient for the glossy value icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="qg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FF8A00"/><stop offset=".38" stop-color="#FF2D7A"/><stop offset=".7" stop-color="#7B3FF2"/><stop offset="1" stop-color="#2F7BFF"/>
+        </linearGradient>
+        <linearGradient id="qs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+    </svg>
+
+    <!-- ================= HERO ================= -->
+    <section class="stage" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <p class="eyebrow">স্বাধীন ব্রাউজার</p>
+        <h1 id="hero-title">মুক্তভাবে ব্রাউজ করুন। যা আপনার, তা আপনারই থাকুক।</h1>
+        <p class="lede">Quanta হলো Linux-এর জন্য একটি ফ্রি ব্রাউজার, শিগগিরই আসছে Android-এ। আপনার সম্পর্কে কোনো তথ্য আপনার ডিভাইসের বাইরে যায় না, আর প্রতিদিনের কাজের টুলগুলো — PDF, স্ক্যান আর একজন সহকারী — তৈরি হচ্ছে Quanta-র ভেতরেই।</p>
+        <div class="hero-cta">
+          <p class="os-note" id="os-note" hidden
+             data-android="Quanta for Android শিগগিরই আসছে। ততদিন Linux কম্পিউটারে Quanta ব্যবহার করতে পারেন।"
+             data-ios="iPhone বা iPad-এর কোনো সংস্করণ নেই। Quanta আসছে Android-এ, আর আজই চলে Linux-এ।"
+             data-other="Quanta আজ চলে Linux-এ, শিগগিরই আসছে Android-এ। Windows বা macOS সংস্করণ এখনও নেই।"></p>
+          <div class="row">
+            <a class="btn btn-primary btn-lg" href="#download">{{DL}} Linux-এর জন্য ডাউনলোড করুন</a>
+            <span class="soon-pill" id="soon-pill">{{I_phone}} Android: শিগগিরই আসছে</span>
+          </div>
+          <p class="hero-small">ফ্রি ও ওপেন সোর্স &middot; <a href="{{L_privacy}}">গোপনীয়তা নোটিশ <span class="sr-only">(ইংরেজিতে)</span></a></p>
+        </div>
+      </div>
+
+      <!-- illustration: stylised, not a screenshot -->
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="mock-win">
+          <div class="mw-tabs">
+            <span class="mw-dots"><i></i><i></i><i></i></span>
+            <span class="mw-tab pin"><span class="fav" style="--f:#FF2D7A"></span></span>
+            <span class="mw-group">কাজ</span>
+            <span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>নতুন ট্যাব</span>
+            <span class="mw-tab"><span class="fav" style="--f:#06566A"></span>ডকস</span>
+            <span class="mw-group g2">পড়া</span>
+            <span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>বিশ্রামে থাকা ট্যাব</span>
+          </div>
+          <div class="mw-bar">
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
+            <span class="mw-url"><span class="mw-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</span>
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
+          </div>
+          <div class="mw-body">
+            <img class="q" src="{{S_QUANTA}}" alt="" width="54" height="54">
+            <div class="mw-search">{{I_find}} খুঁজুন বা ঠিকানা লিখুন</div>
+            <div class="mw-tiles"><i>W</i><i>G</i><i>Y</i><i>S</i><i>B</i></div>
+            <div class="pop">
+              <h5><span class="mw-shield" style="width:20px;height:20px"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</h5>
+              <div class="row"><span>ক্যামেরা</span><i class="sw"></i></div>
+              <div class="row"><span>মাইক্রোফোন</span><i class="sw on"></i></div>
+              <div class="row"><span>লোকেশন</span><i class="sw"></i></div>
+              <div class="row"><span>পপ-আপ</span><span>বন্ধ</span></div>
+            </div>
+            <div class="toast">example.com-এর লোকেশন বন্ধ করা হলো <b>Undo</b></div>
+          </div>
+        </div>
+        <div class="mock-phone">
+          <div class="mp-screen">
+            <img class="q" src="{{S_QUANTA}}" alt="" width="38" height="38">
+            <span class="t">Quanta</span>
+            <span class="mp-search"></span>
+            <div class="mp-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mp-card"><i></i>এ সপ্তাহে ১,২৪০টি আটকানো হয়েছে</div>
+            <div class="mp-bar"><i></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALUES (overlap the hero's edge) ================= -->
+    <section class="section values-overlap" id="values" aria-labelledby="values-title">
+      <div class="wrap">
+        <h2 id="values-title" class="sr-only">কেন Quanta</h2>
+        <div class="values">
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="10" fill="url(#qg)"/><path d="M20 26V20a12 12 0 0 1 24 0v6" fill="none" stroke="url(#qg)" stroke-width="7" stroke-linecap="round"/><rect x="8" y="26" width="48" height="32" rx="10" fill="url(#qs)"/><circle cx="32" cy="40" r="4.5" fill="#fff"/><rect x="30" y="41" width="4" height="8" rx="2" fill="#fff"/></svg>
+            <p class="eyebrow">গোপনীয়তা</p>
+            <h3>আপনার কোনো তথ্য বাইরে যায় না</h3>
+            <p>কোনো টেলিমেট্রি নেই, ক্র্যাশ রিপোর্ট নেই, অ্যাকাউন্ট লাগে না। ইতিহাস, বুকমার্ক আর সেটিংস থাকে আপনার ডিভাইসেই।</p>
+          </article>
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l22 8v17c0 14-9.5 24-22 29C19.5 53 10 43 10 29V12z" fill="url(#qg)"/><path d="M32 4l22 8v17c0 14-9.5 24-22 29C19.5 53 10 43 10 29V12z" fill="url(#qs)"/><path d="M22 31l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="eyebrow">সুরক্ষা</p>
+            <h3>ট্র্যাকার আটকানো হয় আপনার হয়ে</h3>
+            <p>Android-এ Quanta Shield বিজ্ঞাপন আর ট্র্যাকার আটকায়, কিছু সেট আপ করতে হয় না। একই Shield ডেস্কটপেও আসছে।</p>
+          </article>
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="23" height="23" rx="7" fill="url(#qg)"/><rect x="35" y="6" width="23" height="23" rx="7" fill="url(#qg)" opacity=".85"/><rect x="6" y="35" width="23" height="23" rx="7" fill="url(#qg)" opacity=".85"/><rect x="35" y="35" width="23" height="23" rx="7" fill="url(#qg)" opacity=".7"/><rect x="6" y="6" width="52" height="52" rx="8" fill="url(#qs)"/><path d="M46.5 40v13M40 46.5h13" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>
+            <p class="eyebrow">ভেতরেই সব</p>
+            <h3>কম অ্যাপ ইনস্টল করতে হয়</h3>
+            <p>PDF টুল, ডকুমেন্ট স্ক্যানার আর একজন সহকারী থাকে Quanta-র ভেতরেই — একই নকশা, একই সেটিংস।</p>
+          </article>
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.2 19.2A28.8 28.8 0 0 1 57.8 19.2L53 21.5A23.4 23.4 0 0 0 11 21.5Z" fill="url(#qg)"/><path d="M58.8 42.6A28.8 28.8 0 0 1 5.2 42.6L10.2 40.6A23.4 23.4 0 0 0 53.8 40.6Z" fill="url(#qg)"/><circle cx="32" cy="32" r="12" fill="url(#qg)"/><circle cx="32" cy="32" r="12" fill="url(#qs)"/></svg>
+            <p class="eyebrow">AI</p>
+            <h3>শুধু আপনি চাইলে</h3>
+            <p>Exciton কোনো পেজ পড়ে কেবল আপনি বললে, উত্তর দিতে পারে আপনার নিজের কম্পিউটার থেকেই, আর নিজে থেকে কখনো কিছু করে না।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP DEMO ================= -->
+    <section class="section" id="download" aria-labelledby="demo-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">শুরু করুন</p>
+          <h2 id="demo-title">এক মিনিটেই চালু।</h2>
+        </div>
+        <div class="demo demo-wrap reveal">
+          <div class="demo-tabs" role="tablist" aria-label="ইনস্টলের ধাপ" aria-orientation="vertical">
+            <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
+              <span><b>Quanta ডাউনলোড করুন</b><span class="d">সর্বশেষ রিলিজ থেকে .deb ফাইলটি নিন।</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
+              <span><b>ইনস্টল করুন</b><span class="d">একটি apt কমান্ডেই যা যা লাগে সব চলে আসে।</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
+              <span><b>Quanta খুলুন</b><span class="d">অ্যাপের তালিকায় পাবেন, ব্রাউজ করার জন্য তৈরি।</span></span>
+            </button>
+            <div class="demo-more">
+              <a class="btn btn-primary" href="{{REPO}}/releases/latest">{{DL}} Linux-এর জন্য ডাউনলোড করুন</a>
+              <a class="more" href="{{L_download}}" style="margin-left:.5rem;">পুরো নির্দেশনা {{ARROW}}</a>
+            </div>
+          </div>
+          <div class="demo-stage">
+            <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
+              <div class="scene-card">
+                <div class="file"><i aria-hidden="true"></i><span><b>Quanta for Linux</b><span>{{VERSION_BN}} &middot; .deb প্যাকেজ</span></span></div>
+                <div class="prog" aria-hidden="true"><i></i></div>
+                <div class="done"><span>Downloads ফোল্ডারে রাখা হয়েছে</span><b>সম্পন্ন</b></div>
+              </div>
+            </div>
+            <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
+              <div class="scene-term">
+                <div class="code">
+                  <pre><code><span class="p">$ </span>cd ~/Downloads
+<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre>
+                  <button class="copy" type="button" data-copied="কপি হয়েছে" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">কপি</button>
+                </div>
+                <span class="ok">{{Y}} Quanta-র যা লাগে, সব সঙ্গেই আসে</span>
+              </div>
+            </div>
+            <div class="demo-panel" id="sp-3" role="tabpanel" aria-labelledby="st-3" hidden>
+              <div class="scene-apps" aria-hidden="true">
+                <div><i></i>ফাইল</div><div><i></i>টার্মিনাল</div><div class="q"><i><img src="{{S_QUANTA}}" alt="" width="40" height="40"></i>Quanta</div><div><i></i>সেটিংস</div>
+                <div><i></i>লেখা</div><div><i></i>ছবি</div><div><i></i>গান</div><div><i></i>ক্যালেন্ডার</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAMILY (dark panel) ================= -->
+    <section class="panel-dark" id="family" aria-labelledby="family-title">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">Quanta পরিবার</p>
+          <h2 id="family-title">ওয়েব, আপনার PDF আর কাগজপত্র — এক জায়গায়।</h2>
+          <p class="lede">Quanta PDF, Quanta Scan আর Exciton প্রথমে আসছে Quanta-র ভেতরেই। পরে প্রতিটি আলাদা অ্যাপ হিসেবেও প্রকাশ পাবে।</p>
+        </div>
+        <div class="family">
+          <article class="product browser reveal">
+            <div class="art" aria-hidden="true"><div class="mini-win"><div class="mt"><i class="g"></i><i class="on"></i><i></i></div><div class="mb"><img src="{{S_QUANTA}}" alt="" width="26" height="26"><span></span></div></div></div>
+            <h3>Quanta <span>ব্রাউজার</span></h3>
+            <p>শান্ত, দ্রুত একটি ব্রাউজার, যা আপনার তথ্য রাখে আপনার ডিভাইসেই।</p>
+            <ul>
+              <li>{{Y}}অলস ট্যাব বিশ্রাম নেয়, ফিরলে জাগে ঠিক যেখানে ছিলেন</li>
+              <li>{{Y}}প্রতিটি সাইটের জন্য আপনার নিজের নিয়ম, Undo সহ</li>
+              <li>{{Y}}নতুন ট্যাবের পেজ, যা আপনি নিজেই সাজান</li>
+            </ul>
+            <span class="chip chip-ready">{{Y}}এখন Linux-এ, শিগগিরই Android-এ</span>
+            <a class="more" href="{{L_download}}">Quanta নিন {{ARROW}}</a>
+          </article>
+          <article class="product pdf reveal">
+            <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i class="hl"></i><i></i><i class="s"></i><span class="sig"></span></div></div>
+            <h3>Quanta <span>PDF</span></h3>
+            <p>PDF পড়ুন, দাগ দিন আর সই করুন — আলাদা অ্যাপ ছাড়াই।</p>
+            <ul>
+              <li>{{Y}}হাইলাইট, মন্তব্য, আঁকা, ফর্ম পূরণ আর সই</li>
+              <li>{{Y}}পাতা সাজানো, জোড়া লাগানো, ভাগ করা আর আলাদা করা</li>
+              <li>{{Y}}ফাইল ছোট করা বা পাসওয়ার্ড দিয়ে লক করা</li>
+            </ul>
+            <span class="chip chip-soon">{{CLOCK}}Quanta for Android-এর সঙ্গে আসছে</span>
+            <a class="more" href="{{L_pdf}}">Quanta PDF সম্পর্কে আরও {{ARROW}}</a>
+          </article>
+          <article class="product scan reveal">
+            <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div><div class="vf"><i></i><i></i><i></i><i></i></div></div>
+            <h3>Quanta <span>Scan</span></h3>
+            <p>ফোনের ক্যামেরা দিয়ে কাগজকে বানান পরিষ্কার PDF।</p>
+            <ul>
+              <li>{{Y}}পাতার কিনারা খুঁজে নিজেই ছবি তোলে</li>
+              <li>{{Y}}ডকুমেন্ট, বই, হোয়াইটবোর্ড আর আইডি কার্ড</li>
+              <li>{{Y}}ছবি ফোনেই থাকে, কিছুই আপলোড হয় না</li>
+            </ul>
+            <span class="chip chip-soon">{{CLOCK}}তৈরি হচ্ছে</span>
+            <a class="more" href="{{L_scan}}">Quanta Scan সম্পর্কে আরও {{ARROW}}</a>
+          </article>
+          <article class="product ex reveal">
+            <div class="art" aria-hidden="true"><div class="chat"><span class="u">এই পেজে দাম নিয়ে কী বলা আছে?</span><span class="b">ফ্রি প্ল্যান দিয়ে শুরু, আর আছে দুটি পেইড প্ল্যান।<br><span class="src">উৎস: এই পেজ</span></span></div></div>
+            <h3>Exciton <span>AI সহকারী</span></h3>
+            <p>প্রশ্নের উত্তর দেয়, পেজ বুঝিয়ে দেয় — আপনার শর্তে।</p>
+            <ul>
+              <li>{{Y}}প্রাইভেট মোডে উত্তর আসে আপনার নিজের কম্পিউটার থেকে</li>
+              <li>{{Y}}পেজ পড়ে কেবল আপনি বললে</li>
+              <li>{{Y}}প্রতিটি উত্তরের উৎস দেখায়</li>
+            </ul>
+            <span class="chip chip-soon">{{CLOCK}}তৈরি হচ্ছে</span>
+            <a class="more" href="{{L_exciton}}">Exciton সম্পর্কে আরও {{ARROW}}</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LINUX ================= -->
+    <section class="section" id="linux" aria-labelledby="linux-title">
+      <div class="wrap split">
+        <div class="reveal">
+          <div class="head">
+            <p class="eyebrow">Quanta for Linux</p>
+            <h2 id="linux-title">আপনার ডেস্কটপে একদম ঘরের মতো।</h2>
+            <p class="lede">Ubuntu আর GNOME-এর জন্য তৈরি — Quanta আপনার আইকন, ফন্ট আর অ্যাকসেন্ট রং মেনে চলে, আর সারাদিনের অনেক ট্যাবও রাখে হালকা।</p>
+          </div>
+          <ol class="numbered">
+            <li><div><b>বিশ্রাম নেওয়া ট্যাব</b><span>অলস ট্যাব আপনার বেছে নেওয়া সময় পর ঘুমিয়ে যায়, আর জাগে স্ক্রলের জায়গা ও টাইপ করা লেখা অক্ষত রেখে।</span></div></li>
+            <li><div><b>প্রতিটি সাইটের জন্য আপনার নিয়ম</b><span>শিল্ড বোতাম দেখায় একটি সাইট কী কী ব্যবহার করতে পারে। ক্যামেরা, মাইক্রোফোন বা লোকেশন এক ট্যাপে বদলান, আর ততটাই দ্রুত Undo করুন।</span></div></li>
+            <li><div><b>পপ-আপ শুধু আপনি ক্লিক করলে</b><span>কোনো পেজ নিজে থেকে যে উইন্ডো খোলে, তা আটকে রাখা হয় — খোলে শুধু আপনার চাওয়াগুলো।</span></div></li>
+            <li><div><b>আপনার সিস্টেমের সঙ্গে মিল</b><span>GNOME-এর সেটিংস বদলালে আপনার আইকন থিম, ফন্ট, লেখার আকার আর অ্যাকসেন্ট রংও সঙ্গে সঙ্গে বদলায়।</span></div></li>
+          </ol>
+          <a class="more" href="{{L_linux}}">Quanta for Linux সম্পর্কে আরও {{ARROW}}</a>
+        </div>
+        <div class="art-stage reveal" aria-hidden="true">
+          <div class="mock-win">
+            <div class="mw-tabs"><span class="mw-dots"><i></i><i></i><i></i></span><span class="mw-group">কাজ</span><span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>example.com</span><span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>বিশ্রামে</span></div>
+            <div class="mw-bar"><span class="mw-url"><span class="mw-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</span></div>
+            <div class="mw-body">
+              <div class="pop" style="left:16px;right:auto;">
+                <h5>সাইট সেটিংস</h5>
+                <div class="row"><span>ক্যামেরা</span><span>জিজ্ঞেস করবে</span></div>
+                <div class="row"><span>মাইক্রোফোন</span><span>চালু</span></div>
+                <div class="row"><span>লোকেশন</span><span>বন্ধ</span></div>
+                <div class="row"><span>পপ-আপ</span><span>বন্ধ</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANDROID ================= -->
+    <section class="section" id="android" aria-labelledby="android-title" style="padding-top:0;">
+      <div class="wrap split flip">
+        <div class="reveal">
+          <div class="head">
+            <p class="eyebrow">Quanta for Android</p>
+            <h2 id="android-title">শুরু থেকেই প্রাইভেট, এক হাতে চালানোর মতো।</h2>
+            <p class="lede">আপনার ফোনেও সেই একই Quanta — প্রথম পেজ থেকেই Shield আটকায় বিজ্ঞাপন আর ট্র্যাকার।</p>
+          </div>
+          <ol class="numbered">
+            <li><div><b>Quanta Shield</b><span>uBlock Origin-এর ওপর তৈরি। কী আটকানো হলো দেখুন, আর দরকার হলে একটি সাইটের জন্য বন্ধ রাখুন।</span></div></li>
+            <li><div><b>কোনো চিহ্ন না রাখা প্রাইভেট ট্যাব</b><span>আলাদা রং, তাই সবসময় বুঝবেন — আর শেষটি বন্ধ হলেই সব মুছে যায়।</span></div></li>
+            <li><div><b>পথ ছেড়ে দেওয়া বার</b><span>অ্যাড্রেস বার রাখুন ওপরে বা নিচে। পড়ার সময় দুটো বারই সরে যায়।</span></div></li>
+            <li><div><b>ভেতরেই Quanta PDF</b><span>ব্রাউজারেই PDF খুলুন, দাগ দিন, সই করুন, পাতা সাজান।</span></div></li>
+          </ol>
+          <a class="more" href="{{L_android}}">Quanta for Android সম্পর্কে আরও {{ARROW}}</a>
+          <p class="platform-note"><span class="chip chip-soon">{{CLOCK}}শিগগিরই আসছে</span> এখনও কোনো অ্যাপ স্টোরে নেই। এখন পরীক্ষা চলছে।</p>
+        </div>
+        <div class="art-stage warm reveal" aria-hidden="true">
+          <div class="mock-phone">
+            <div class="mp-screen">
+              <img class="q" src="{{S_QUANTA}}" alt="" width="38" height="38">
+              <span class="t">Quanta</span>
+              <span class="mp-search"></span>
+              <div class="mp-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="mp-card"><i></i>এ সপ্তাহে ১,২৪০টি আটকানো হয়েছে</div>
+              <div class="mp-bar"><i></i><i class="on"></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section class="section" id="compare" aria-labelledby="compare-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">তুলনা</p>
+          <h2 id="compare-title">বড় ব্রাউজারগুলোর সঙ্গে Quanta-র পার্থক্য।</h2>
+          <p class="lede">যা সংগ্রহ করে না আর যা ভেতরেই আছে — এখানে Quanta এগিয়ে। প্ল্যাটফর্মে পিছিয়ে, আর টেবিলেও সেটাই লেখা আছে।</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th scope="col"><span class="sr-only">বৈশিষ্ট্য</span></th><th scope="col" class="own">Quanta</th><th scope="col">Firefox</th><th scope="col">Chrome</th><th scope="col">Brave</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">ডিফল্টভাবে ব্যবহারের তথ্য পাঠায়</th><td class="own"><span class="yes">{{Y}}কিছুই না</span></td><td>হ্যাঁ, বন্ধ করা যায়</td><td>ঐচ্ছিক ব্যবহার পরিসংখ্যান</td><td>প্রাইভেট অ্যানালিটিক্স, বন্ধ করা যায়</td></tr>
+              <tr><th scope="row">অ্যাকাউন্ট লাগে</th><td class="own"><span class="yes">{{Y}}কখনো না</span></td><td>সিঙ্কের জন্য</td><td>সিঙ্কের জন্য</td><td>না, কোড দিয়ে সিঙ্ক</td></tr>
+              <tr><th scope="row">শুধু দেখার বাইরে PDF টুল</th><td class="own"><span class="yes">{{Y}}দাগ, সই, পাতা সাজানো, ছোট করা (Android)</span></td><td><span class="yes">{{Y}}সম্পাদনা ও সই</span></td><td>দেখা, ফর্ম পূরণ ও আঁকা</td><td>দেখা, ফর্ম পূরণ ও আঁকা</td></tr>
+              <tr><th scope="row">ডকুমেন্ট স্ক্যানার</th><td class="own">তৈরি হচ্ছে</td><td><span class="no">{{N}}না</span></td><td><span class="no">{{N}}না</span></td><td><span class="no">{{N}}না</span></td></tr>
+              <tr><th scope="row">বিজ্ঞাপন ও ট্র্যাকার আটকানো</th><td class="own"><span class="yes">{{Y}}এখন Android-এ, এরপর ডেস্কটপে</span></td><td><span class="yes">{{Y}}ট্র্যাকিং সুরক্ষা</span></td><td><span class="no">{{N}}শুধু ক্ষতিকর বিজ্ঞাপন</span></td><td><span class="yes">{{Y}}Shields</span></td></tr>
+              <tr><th scope="row">AI সহকারী</th><td class="own">ঐচ্ছিক, নিজের কম্পিউটারেও চলে</td><td>ঐচ্ছিক, অনলাইন</td><td>ভেতরেই, অনলাইন</td><td>ভেতরেই, নিজের মডেলও চলে</td></tr>
+              <tr><th scope="row">যেখানে চলে</th><td class="own">Linux, শিগগিরই Android</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td></tr>
+              <tr><th scope="row">লাইসেন্স</th><td class="own">GPL-3.0</td><td>MPL-2.0</td><td>মালিকানাধীন, ওপেন সোর্স Chromium-এর ওপর তৈরি</td><td>MPL-2.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">প্রতিটি ব্রাউজারের নিজস্ব ডকুমেন্টেশন অনুযায়ী ডিফল্ট সেটিং। কিছু পুরোনো মনে হলে <a class="link" href="{{REPO}}/issues">GitHub-এ জানান</a>।</p>
+        <p class="swipe-hint" aria-hidden="true">সব ব্রাউজার দেখতে টেবিলটি পাশে সরান।</p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">প্রশ্নোত্তর</p>
+          <h2 id="faq-title">সাধারণ প্রশ্ন।</h2>
+        </div>
+{{FAQ}}      </div>
+    </section>
+
+    <!-- ================= CLOSING ================= -->
+    <section class="closing reveal" aria-labelledby="closing-title">
+      <h2 id="closing-title">আপনার ব্রাউজার কাজ করবে আপনার জন্য, আপনাকে নজরে রাখতে নয়।</h2>
+      <p>ফ্রি, ওপেন সোর্স, খোলাখুলিভাবে তৈরি। আজই Linux-এ শুরু করুন।</p>
+      <a class="btn btn-cta btn-lg" href="#download">{{DL}} Linux-এর জন্য ডাউনলোড করুন</a>
+    </section>

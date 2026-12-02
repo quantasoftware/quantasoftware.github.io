@@ -1,0 +1,25 @@
+            <ol class="steps">
+              <li><div>
+                <h4>প্যাকেজটি ডাউনলোড করুন</h4>
+                <p><a class="link" href="{{REPO}}/releases/latest">সর্বশেষ রিলিজ</a> থেকে <code>.deb</code> ফাইলটি নিন।</p>
+              </div></li>
+              <li><div>
+                <h4>ইনস্টল করুন</h4>
+                <p>Quanta-র যা যা লাগে, apt সব নিজেই ইনস্টল করে নেয়।</p>
+                <div class="code">
+                  <pre><code><span class="p">$ </span>cd ~/Downloads
+<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre>
+                  <button class="copy" type="button" data-copied="কপি হয়েছে" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">কপি</button>
+                </div>
+              </div></li>
+              <li><div>
+                <h4>Quanta খুলুন</h4>
+                <p>এটি আপনার অ্যাপের তালিকায় দেখা যাবে। অন্য অ্যাপের লিংক Quanta-তে খুলতে চাইলে, সেটিংসে একে ডিফল্ট ব্রাউজার করুন।</p>
+              </div></li>
+            </ol>
+            <dl class="facts">
+              <dt>সংস্করণ</dt><dd>{{VERSION_BN}}</dd>
+              <dt>যেখানে চলে</dt><dd>Ubuntu 26.04 LTS ও অন্যান্য Debian-ভিত্তিক সিস্টেম, 64-বিট</dd>
+              <dt>ফাইল যাচাই</dt><dd><code>sha256sum quanta*.deb</code> রিলিজ পেজের সঙ্গে মিলিয়ে দেখুন</dd>
+              <dt>রিলিজ নোট</dt><dd><a class="link" href="{{REPO}}/releases">সব সংস্করণ</a></dd>
+            </dl>

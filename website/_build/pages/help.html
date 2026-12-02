@@ -1,0 +1,112 @@
+    <header class="stage page">
+      <div class="wrap hero-grid">
+        <p class="eyebrow">Help</p>
+        <h1>How can we help?</h1>
+        <p class="lede">Pick your product to see the common tasks, or read the general questions below.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="pick-title">
+      <div class="wrap">
+        <h2 id="pick-title" class="sr-only">Pick your product</h2>
+        <div class="picker reveal" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-width:720px;margin-inline:auto;">
+          <a class="pick" href="#linux"><img src="{{S_QUANTA}}" alt="" width="48" height="48"><b>Quanta for Linux</b><span>Available now</span></a>
+          <a class="pick" href="#android"><img src="{{S_QUANTA}}" alt="" width="48" height="48"><b>Quanta for Android</b><span>Coming soon</span></a>
+          <a class="pick" href="#pdf"><img class="theme-light" src="{{S_PDF}}" alt="" width="48" height="48"><img class="theme-dark" src="{{S_PDF_D}}" alt="" width="48" height="48"><b>Quanta PDF</b><span>With Android</span></a>
+        </div>
+
+        <!-- ---------- Linux ---------- -->
+        <div class="topic" id="linux">
+          <div class="topic-head reveal"><img src="{{S_QUANTA}}" alt="" width="36" height="36"><h2>Quanta for Linux</h2></div>
+          <div class="faq reveal">
+            <details><summary>Install Quanta</summary><div class="a">
+              <p>Download the <code>.deb</code> from the latest release, then install it from your Downloads folder:</p>
+              <div class="code"><pre><code><span class="p">$ </span>cd ~/Downloads
+<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre><button class="copy" type="button" data-copied="Copied" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">Copy</button></div>
+              <p>Quanta then appears in your applications. Full steps are on the <a class="link" href="{{L_download}}#linux">download page</a>.</p>
+            </div></details>
+            <details><summary>Update to a newer version</summary><div class="a">
+              <p>Download the newer <code>.deb</code> and install it with the same command. Your tabs, bookmarks and settings stay as they are.</p>
+            </div></details>
+            <details><summary>Make Quanta your default browser</summary><div class="a">
+              <p>Open Quanta's Settings and choose to make it your default browser. You can also pick it in Ubuntu's <span class="path">Settings › Apps › Default Apps</span>.</p>
+            </div></details>
+            <details><summary>Change what a site can use</summary><div class="a">
+              <p>Click the shield at the right end of the address bar (or the lock at its left). The site panel lists what the site can use, such as the camera, microphone and location. Change any of them there; the change applies at once, and an Undo note appears in case you change your mind.</p>
+            </div></details>
+            <details><summary>Choose when tabs rest</summary><div class="a">
+              <p>In Settings, pick 15 minutes, 1 hour or 4 hours. A resting tab wakes as soon as you open it. Pinned tabs, the tab you're on and tabs playing sound never rest.</p>
+            </div></details>
+            <details><summary>Remove Quanta</summary><div class="a">
+              <p>Find the package name, then remove it:</p>
+              <div class="code"><pre><code><span class="p">$ </span>apt list --installed 2&gt;/dev/null | grep -i quanta
+<span class="p">$ </span>sudo apt remove &lt;package name&gt;</code></pre><button class="copy" type="button" data-copied="Copied" data-copy="apt list --installed 2>/dev/null | grep -i quanta">Copy</button></div>
+              <p>Your settings stay in <code>~/.config/quanta</code>, so nothing is lost if you reinstall. Delete that folder for a clean slate.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- ---------- Android ---------- -->
+        <div class="topic" id="android">
+          <div class="topic-head reveal"><img src="{{S_QUANTA}}" alt="" width="36" height="36"><h2>Quanta for Android</h2></div>
+          <p class="note reveal">Quanta for Android isn't out yet. These answers are ready for when it is.</p>
+          <div class="faq reveal">
+            <details><summary>Turn Shield off for one site</summary><div class="a">
+              <p>Tap the Shield chip in the address bar and switch Shield off for this site. The page reloads without blocking, and an Undo note appears. Every other site stays protected.</p>
+            </div></details>
+            <details><summary>Hide cookie notices</summary><div class="a">
+              <p>They're hidden by default. To show them again, go to <span class="path">Settings › Quanta Shield</span> and turn off Hide cookie notices. The setting applies to all sites.</p>
+            </div></details>
+            <details><summary>Move the address bar to the bottom</summary><div class="a">
+              <p>Go to <span class="path">Settings › Address bar and toolbar</span> and choose Top or Bottom. Turn Hide bars while scrolling off to keep them in place.</p>
+            </div></details>
+            <details><summary>Change the colours</summary><div class="a">
+              <p>Go to <span class="path">Settings › Theme and colour</span>. Choose light, dark or your phone's setting, a dark style (Dim, or Black for OLED screens), a colour, and bold icons if you like.</p>
+            </div></details>
+            <details><summary>Delete browsing data</summary><div class="a">
+              <p>Go to <span class="path">Settings › Delete browsing data</span>, under Privacy and security. Pick the last hour, today or all time.</p>
+            </div></details>
+            <details><summary>Stop links opening other apps</summary><div class="a">
+              <p>Go to <span class="path">Settings › Open links in apps</span> and choose Ask each time, Open in the app, or Stay in Quanta. Private tabs never open other apps.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- ---------- PDF ---------- -->
+        <div class="topic" id="pdf">
+          <div class="topic-head reveal"><img class="theme-light" src="{{S_PDF}}" alt="" width="36" height="36"><img class="theme-dark" src="{{S_PDF_D}}" alt="" width="36" height="36"><h2>Quanta PDF</h2></div>
+          <p class="note reveal">Quanta PDF comes with Quanta for Android.</p>
+          <div class="faq reveal">
+            <details><summary>Open a PDF from a website</summary><div class="a">
+              <p>PDFs open in the tab as usual. Tap Tools in the address bar to bring the PDF into Quanta PDF, where you can mark it up and use every tool.</p>
+            </div></details>
+            <details><summary>Highlight text</summary><div class="a">
+              <p>Select the text and choose Highlight. Tap a highlight later to change its colour, add a note or delete it, with Undo.</p>
+            </div></details>
+            <details><summary>Where are my marks saved?</summary><div class="a">
+              <p>Marks save by themselves when you leave the PDF, into the PDF itself where Android allows it. Otherwise Quanta PDF saves a "(marked)" copy in <span class="path">Download › Quanta PDF</span>.</p>
+            </div></details>
+            <details><summary>Make a PDF smaller</summary><div class="a">
+              <p>On the Quanta PDF home, open the PDF's three-dot menu and choose Make smaller, then pick one of three levels. Every page is checked against the original first. The smaller copy goes to <span class="path">Download › Quanta PDF</span> and shows at the top of Recent.</p>
+            </div></details>
+            <details><summary>Combine, split or reorder pages</summary><div class="a">
+              <p>Use Combine PDFs, Split, Extract pages or Organise pages from the tools row on the Quanta PDF home. Organise works in place, with Undo.</p>
+            </div></details>
+            <details><summary>Lock a PDF with a password</summary><div class="a">
+              <p>Open the PDF's three-dot menu and choose Set a password. The PDF is protected with AES-256 encryption.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- ---------- general ---------- -->
+        <div class="topic" id="general">
+          <div class="topic-head reveal"><h2>General questions</h2></div>
+{{FAQ}}
+        </div>
+
+        <div class="card reveal" style="margin-top:clamp(2.5rem,5vw,3.5rem);max-width:820px;">
+          <h3>Still stuck?</h3>
+          <p style="color:var(--ink-2);margin-top:.4rem;">Ask on <a class="link" href="{{REPO}}/issues">GitHub</a>, and say which product and version you're using. Please report security problems privately, through the repository's <a class="link" href="{{REPO}}/security/policy">security policy</a>.</p>
+        </div>
+      </div>
+    </section>

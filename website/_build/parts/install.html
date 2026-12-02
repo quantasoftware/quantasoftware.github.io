@@ -1,0 +1,25 @@
+            <ol class="steps">
+              <li><div>
+                <h4>Download the package</h4>
+                <p>Take the <code>.deb</code> file from the <a class="link" href="{{REPO}}/releases/latest">latest release</a>.</p>
+              </div></li>
+              <li><div>
+                <h4>Install it</h4>
+                <p>apt installs everything Quanta needs.</p>
+                <div class="code">
+                  <pre><code><span class="p">$ </span>cd ~/Downloads
+<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre>
+                  <button class="copy" type="button" data-copied="Copied" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">Copy</button>
+                </div>
+              </div></li>
+              <li><div>
+                <h4>Open Quanta</h4>
+                <p>It appears in your applications. To open links from other apps in Quanta, make it your default browser in Settings.</p>
+              </div></li>
+            </ol>
+            <dl class="facts">
+              <dt>Version</dt><dd>{{VERSION}}</dd>
+              <dt>Works on</dt><dd>Ubuntu 26.04 LTS and other Debian-based systems, 64-bit</dd>
+              <dt>Check the file</dt><dd>Compare <code>sha256sum quanta*.deb</code> with the release page</dd>
+              <dt>Release notes</dt><dd><a class="link" href="{{REPO}}/releases">All versions</a></dd>
+            </dl>

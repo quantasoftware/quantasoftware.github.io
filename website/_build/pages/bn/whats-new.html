@@ -1,0 +1,66 @@
+    <header class="stage page">
+      <div class="wrap hero-grid">
+        <p class="eyebrow">নতুন কী</p>
+        <h1>Quanta-তে নতুন কী।</h1>
+        <p class="lede">প্রতিটি রিলিজের মূল কথা, সহজ ভাষায়। প্রতিটি সংস্করণের কারিগরি নোট আছে <a href="{{REPO}}/releases" style="color:var(--stage-ink);text-underline-offset:3px;">রিলিজ পেজে<span class="sr-only"> (ইংরেজিতে)</span></a>।</p>
+      </div>
+    </header>
+
+    <!--
+      Adding a release: copy one <article class="release"> block to the top of the
+      list, change the version, platform, date and changes. Newest first.
+      Add the same release to the English page (_build/pages/whats-new.html).
+    -->
+    <section class="section" aria-label="রিলিজ">
+      <div class="wrap">
+        <article class="release reveal">
+          <div class="meta">
+            <span class="v">2.0</span>
+            <span class="p"><img src="{{S_QUANTA}}" alt="" width="22" height="22"> Quanta for Linux</span>
+            <span class="chip chip-soon">{{CLOCK}} আর্লি প্রিভিউ</span>
+          </div>
+          <div>
+            <h3>নতুন এক Quanta, একদম গোড়া থেকে নতুন করে তৈরি।</h3>
+            <p class="lede">Quanta 2.0 একই নামে একটি নতুন ব্রাউজার। এটি এখন চলে Chromium ইঞ্জিনে, তাই সাইটগুলো চলে Chrome-এর মতোই — সঙ্গে পুরোটা জুড়ে Quanta-র নিজস্ব নকশা আর গোপনীয়তা।</p>
+            <ul class="changes">
+              <li>{{Y}}<span><b>বিশ্রাম নেওয়া ট্যাব।</b> অলস ট্যাব ঘুমিয়ে যায় ১৫ মিনিট, এক ঘণ্টা বা চার ঘণ্টা পর, আর জাগে স্ক্রলের জায়গা আর লেখা অক্ষত রেখে।</span></li>
+              <li>{{Y}}<span><b>পিন করা ট্যাব আর ট্যাব গ্রুপ।</b> রোজকার সাইটগুলো পিন করে রাখুন, বাকিগুলো সাজান নাম ও রং দেওয়া গ্রুপে।</span></li>
+              <li>{{Y}}<span><b>সাইট প্যানেল।</b> শিল্ড বোতাম দেখায় সাইটটি কী কী ব্যবহার করতে পারে, আর বদল কার্যকর হয় সঙ্গে সঙ্গে, Undo সহ।</span></li>
+              <li>{{Y}}<span><b>পপ-আপ শুধু আপনি ক্লিক করলে।</b> পেজ নিজে থেকে যে উইন্ডো খোলে, তা ছোট্ট একটি নোট দিয়ে আটকে রাখা হয়।</span></li>
+              <li>{{Y}}<span><b>দেখতে আপনার ডেস্কটপের মতো।</b> GNOME-এর আইকন থিম, ফন্ট, লেখার আকার আর অ্যাকসেন্ট রং বদলালে Quanta-তেও বদলায়।</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">রোডম্যাপ</p>
+          <h2 id="next-title">Quanta-তে এরপর কী আসছে।</h2>
+          <p class="lede">এখন যা তৈরি হচ্ছে আর তারপর যা পরিকল্পনায় আছে। পরিকল্পনা বদলাতে পারে; তৈরি হলে প্রতিটি আসবে রিলিজ নোটে।</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="যার পরিকল্পনা দেখাবে" data-for="roadmap-list">
+          <button class="filter" type="button" data-f="all" aria-pressed="true">সব</button>
+          <button class="filter" type="button" data-f="linux" aria-pressed="false">Linux</button>
+          <button class="filter" type="button" data-f="android" aria-pressed="false">Android</button>
+          <button class="filter" type="button" data-f="pdf" aria-pressed="false">Quanta PDF</button>
+          <button class="filter" type="button" data-f="ai" aria-pressed="false">Exciton</button>
+        </div>
+        <ul class="roadmap reveal" id="roadmap-list">
+          <li data-p="android"><div><b>Quanta for Android</b><span class="d">প্রথম প্রকাশ্য রিলিজ, F-Droid-এ, Shield আর Quanta PDF সহ</span><span class="tags"><span class="tag">Android</span></span></div><span class="chip chip-soon">{{CLOCK}} পরীক্ষা চলছে</span></li>
+          <li data-p="pdf android"><div><b>পাসওয়ার্ড দেওয়া PDF-এও সব কাজ</b><span class="d">লক করা PDF-এও সব টুল ব্যবহার করুন; বেরোলে লক থেকেই যায়</span><span class="tags"><span class="tag">Quanta PDF</span></span></div><span class="chip chip-soon">{{CLOCK}} এরপরই</span></li>
+          <li data-p="ai linux"><div><b>পেজের পাশেই Exciton</b><span class="d">সাইডবারে সহকারী, প্রাইভেট বা অনলাইন</span><span class="tags"><span class="tag">Exciton</span><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} তৈরি হচ্ছে</span></li>
+          <li data-p="android pdf"><div><b>Quanta Scan</b><span class="d">ক্যামেরা দিয়ে কাগজকে বানান খোঁজা যায় এমন PDF</span><span class="tags"><span class="tag">Android</span><span class="tag">Quanta PDF</span></span></div><span class="chip chip-soon">{{CLOCK}} তৈরি হচ্ছে</span></li>
+          <li data-p="linux"><div><b>Linux-এ Quanta Shield</b><span class="d">ডেস্কটপে বিজ্ঞাপন আর ট্র্যাকার আটকানো</span><span class="tags"><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li data-p="linux"><div><b>Quanta Guard</b><span class="d">বিপজ্জনক সাইট, নকল ঠিকানা আর ঝুঁকিপূর্ণ ডাউনলোডের সতর্কতা</span><span class="tags"><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li data-p="pdf"><div><b>স্ক্যানে লেখা চেনা</b><span class="d">শুধু-ছবির PDF-কে খোঁজার উপযোগী করা — ইংরেজি, বাংলা আর আরও ভাষায়</span><span class="tags"><span class="tag">Quanta PDF</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li data-p="linux"><div><b>এক্সটেনশন</b><span class="d">Chrome Web Store থেকে এক্সটেনশন ইনস্টল</span><span class="tags"><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li data-p="linux android"><div><b>সিঙ্ক</b><span class="d">আপনার বুকমার্ক আর ট্যাব আপনার অন্য ডিভাইসেও</span><span class="tags"><span class="tag">Linux</span><span class="tag">Android</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li data-p="ai"><div><b>Exciton: ফাইল আর ছবি</b><span class="d">PDF বা ছবি নিয়ে জিজ্ঞেস করুন, পড়া হবে আপনার কম্পিউটারেই</span><span class="tags"><span class="tag">Exciton</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+          <li data-p="android"><div><b>বাংলা</b><span class="d">পুরো Android অ্যাপ বাংলায়</span><span class="tags"><span class="tag">Android</span></span></div><span class="chip chip-soon">{{CLOCK}} পরিকল্পনায় আছে</span></li>
+        </ul>
+        <p class="table-note">কোনো আইডিয়া আছে? <a class="link" href="{{REPO}}/issues">GitHub-এ জানান</a>।</p>
+      </div>
+    </section>

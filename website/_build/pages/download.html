@@ -1,0 +1,84 @@
+    <header class="stage page">
+      <div class="wrap hero-grid">
+        <p class="eyebrow">Download</p>
+        <h1>Find the Quanta that fits you.</h1>
+        <p class="lede">Quanta runs on Linux today, with Android coming soon. Quanta PDF, Quanta Scan and Exciton come built in.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <h2 id="platforms-title" class="sr-only">Platforms</h2>
+        <div class="fits">
+          <article class="fit reveal" data-platform="linux">
+            <p class="yours">For this device</p>
+            <div class="top"><img src="{{S_QUANTA}}" alt="" width="40" height="40"><h3>Quanta for Linux</h3></div>
+            <p>For 64-bit Ubuntu and other Debian-based systems.</p>
+            <div class="actions">
+              <a class="btn btn-primary btn-sm" href="#linux">{{DL}} Download</a>
+              <a class="more" href="linux.html">Learn more {{ARROW}}</a>
+            </div>
+          </article>
+          <article class="fit reveal" data-platform="android">
+            <p class="yours">For this device</p>
+            <div class="top"><img src="{{S_QUANTA}}" alt="" width="40" height="40"><h3>Quanta for Android</h3></div>
+            <p>In testing now. It will come to Google Play first, with Quanta Shield and Quanta PDF built in.</p>
+            <div class="actions">
+              <span class="chip chip-soon">{{CLOCK}} Coming soon</span>
+              <a class="more" href="android.html">Learn more {{ARROW}}</a>
+            </div>
+          </article>
+          <article class="fit reveal" data-platform="other ios">
+            <p class="yours">For this device</p>
+            <div class="top"><img src="{{S_QUANTA}}" alt="" width="40" height="40"><h3>Windows, macOS and iPhone</h3></div>
+            <p>Not yet. Windows is planned after Android.</p>
+            <div class="actions"><span class="chip chip-soon">{{CLOCK}} Not yet</span></div>
+          </article>
+        </div>
+
+        <div class="head reveal" style="margin:clamp(3rem,6vw,4rem) 0 1.5rem;">
+          <p class="eyebrow">Built in</p>
+          <h2>Included with Quanta.</h2>
+          <p class="lede">You don't download these separately. Each will also be released as its own app later.</p>
+        </div>
+        <div class="fits">
+          <article class="fit reveal">
+            <div class="top"><img class="theme-light" src="{{S_PDF}}" alt="" width="40" height="40"><img class="theme-dark" src="{{S_PDF_D}}" alt="" width="40" height="40"><h3>Quanta PDF</h3></div>
+            <p>Read, mark up, sign and organise PDFs. Comes with Quanta for Android.</p>
+            <div class="actions"><a class="more" href="pdf.html">Learn more {{ARROW}}</a></div>
+          </article>
+          <article class="fit reveal">
+            <div class="top"><img class="theme-light" src="{{S_SCAN}}" alt="" width="40" height="40"><img class="theme-dark" src="{{S_SCAN_D}}" alt="" width="40" height="40"><h3>Quanta Scan</h3></div>
+            <p>Turn paper into searchable PDFs with your camera. In development.</p>
+            <div class="actions"><a class="more" href="scan.html">Learn more {{ARROW}}</a></div>
+          </article>
+          <article class="fit reveal">
+            <div class="top">{{EXMARK}}<h3>Exciton</h3></div>
+            <p>The assistant that answers on your own computer. In development.</p>
+            <div class="actions"><a class="more" href="exciton.html">Learn more {{ARROW}}</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="linux" style="padding-top:0;" aria-labelledby="install-title">
+      <div class="wrap dl-grid">
+        <div class="card reveal">
+          <div class="card-top">
+            <h3 id="install-title">Install Quanta for Linux</h3>
+            <span class="chip chip-ready">{{Y}} {{VERSION}}</span>
+          </div>
+{{INSTALL}}
+        </div>
+        <aside class="side" aria-label="Help">
+          <div class="card reveal">
+            <h3>Need a hand?</h3>
+            <p>See the <a class="link" href="./#faq">common questions</a>, or <a class="link" href="{{REPO}}/issues">ask on GitHub</a>.</p>
+          </div>
+          <div class="card reveal">
+            <h3>Your privacy</h3>
+            <p>Quanta sends nothing about you anywhere. The <a class="link" href="privacy.html">privacy notice</a> lists the only traffic it makes.</p>
+          </div>
+        </aside>
+      </div>
+    </section>

@@ -1,0 +1,65 @@
+    <header class="stage page">
+      <div class="wrap hero-grid">
+        <p class="eyebrow">What's new</p>
+        <h1>What's new in Quanta.</h1>
+        <p class="lede">The highlights of each release, in plain words. Technical notes for every version are on the <a href="{{REPO}}/releases" style="color:var(--stage-ink);text-underline-offset:3px;">releases page</a>.</p>
+      </div>
+    </header>
+
+    <!--
+      Adding a release: copy one <article class="release"> block to the top of the
+      list, change the version, platform, date and changes. Newest first.
+    -->
+    <section class="section" aria-label="Releases">
+      <div class="wrap">
+        <article class="release reveal">
+          <div class="meta">
+            <span class="v">2.0</span>
+            <span class="p"><img src="{{S_QUANTA}}" alt="" width="22" height="22"> Quanta for Linux</span>
+            <span class="chip chip-soon">{{CLOCK}} Early preview</span>
+          </div>
+          <div>
+            <h3>A new Quanta, rebuilt from the ground up.</h3>
+            <p class="lede">Quanta 2.0 is a new browser under the same name. It now runs on the Chromium engine, so sites work as they do in Chrome, with Quanta's own design and privacy throughout.</p>
+            <ul class="changes">
+              <li>{{Y}}<span><b>Tabs that rest.</b> Idle tabs sleep after 15 minutes, an hour or four hours, and wake with their scroll position and typed text intact.</span></li>
+              <li>{{Y}}<span><b>Pinned tabs and tab groups.</b> Keep your everyday sites pinned, and gather the rest into named, coloured groups.</span></li>
+              <li>{{Y}}<span><b>The site panel.</b> The shield button shows what a site can use, and changes take effect at once, with Undo.</span></li>
+              <li>{{Y}}<span><b>Pop-ups only when you click.</b> Windows a page opens on its own are held back with a quiet note.</span></li>
+              <li>{{Y}}<span><b>Looks like your desktop.</b> GNOME's icon theme, fonts, text size and accent colour carry into Quanta as you change them.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">Roadmap</p>
+          <h2 id="next-title">See what's next for Quanta.</h2>
+          <p class="lede">What's being built now and what's planned after it. Plans can change; each item arrives in a release note when it's ready.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Show plans for" data-for="roadmap-list">
+          <button class="filter" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-f="linux" aria-pressed="false">Linux</button>
+          <button class="filter" type="button" data-f="android" aria-pressed="false">Android</button>
+          <button class="filter" type="button" data-f="pdf" aria-pressed="false">Quanta PDF</button>
+          <button class="filter" type="button" data-f="ai" aria-pressed="false">Exciton</button>
+        </div>
+        <ul class="roadmap reveal" id="roadmap-list">
+          <li data-p="android"><div><b>Quanta for Android</b><span class="d">The first public release, on Google Play, with Shield and Quanta PDF</span><span class="tags"><span class="tag">Android</span></span></div><span class="chip chip-soon">{{CLOCK}} In testing</span></li>
+          <li data-p="pdf"><div><b>Recognise text in scans</b><span class="d">Make image-only PDFs searchable, in English and Bangla, on the phone</span><span class="tags"><span class="tag">Quanta PDF</span></span></div><span class="chip chip-soon">{{CLOCK}} In testing</span></li>
+          <li data-p="pdf android"><div><b>Password-protected PDFs, fully editable</b><span class="d">Use every tool on a locked PDF; it stays locked when you leave</span><span class="tags"><span class="tag">Quanta PDF</span></span></div><span class="chip chip-soon">{{CLOCK}} Next</span></li>
+          <li data-p="ai linux"><div><b>Exciton beside the page</b><span class="d">The assistant in a sidebar, private or online</span><span class="tags"><span class="tag">Exciton</span><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} In development</span></li>
+          <li data-p="android pdf"><div><b>Quanta Scan</b><span class="d">Turn paper into searchable PDFs with the camera</span><span class="tags"><span class="tag">Android</span><span class="tag">Quanta PDF</span></span></div><span class="chip chip-soon">{{CLOCK}} In development</span></li>
+          <li data-p="linux"><div><b>Quanta Shield on Linux</b><span class="d">Ad and tracker blocking on the desktop</span><span class="tags"><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li data-p="linux"><div><b>Quanta Guard</b><span class="d">Warnings for dangerous sites, lookalike addresses and risky downloads</span><span class="tags"><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li data-p="linux"><div><b>Extensions</b><span class="d">Install extensions from the Chrome Web Store</span><span class="tags"><span class="tag">Linux</span></span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li data-p="linux android"><div><b>Sync</b><span class="d">Your bookmarks and tabs on your other devices</span><span class="tags"><span class="tag">Linux</span><span class="tag">Android</span></span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li data-p="ai"><div><b>Exciton: files and images</b><span class="d">Ask about a PDF or a picture, read on your own computer</span><span class="tags"><span class="tag">Exciton</span></span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+          <li data-p="android"><div><b>Bangla</b><span class="d">The whole Android app in Bangla</span><span class="tags"><span class="tag">Android</span></span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
+        </ul>
+        <p class="table-note">Have an idea? <a class="link" href="{{REPO}}/issues">Suggest it on GitHub</a>.</p>
+      </div>
+    </section>

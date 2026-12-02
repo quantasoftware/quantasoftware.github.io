@@ -1,0 +1,338 @@
+    <!-- shared gradient for the glossy value icons -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="qg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FF8A00"/><stop offset=".38" stop-color="#FF2D7A"/><stop offset=".7" stop-color="#7B3FF2"/><stop offset="1" stop-color="#2F7BFF"/>
+        </linearGradient>
+        <linearGradient id="qs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+    </svg>
+
+    <!-- ================= HERO ================= -->
+    <section class="stage" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <p class="eyebrow">The independent browser</p>
+        <h1 id="hero-title">Browse freely. Keep what&rsquo;s yours.</h1>
+        <p class="lede">Quanta is a free browser for Linux, with Android coming soon. Nothing about you leaves your device, and the tools you reach for every day, from PDFs to scanning to an assistant, are being built right in.</p>
+        <div class="hero-cta">
+          <p class="os-note" id="os-note" hidden
+             data-android="Quanta for Android is coming soon. Until then, you can get Quanta on a Linux computer."
+             data-ios="There is no iPhone or iPad version. Quanta is coming to Android, and runs on Linux today."
+             data-other="Quanta runs on Linux today, with Android coming soon. There is no Windows or macOS version yet."></p>
+          <div class="row">
+            <a class="btn btn-primary btn-lg" href="#download">{{DL}} Download for Linux</a>
+            <span class="soon-pill" id="soon-pill">{{I_phone}} Android: coming soon</span>
+          </div>
+          <p class="hero-small">Free and open source &middot; <a href="{{L_privacy}}">Privacy notice</a></p>
+        </div>
+      </div>
+
+      <!-- illustration: stylised, not a screenshot -->
+      <div class="hero-art reveal" aria-hidden="true">
+        <div class="mock-win">
+          <div class="mw-tabs">
+            <span class="mw-dots"><i></i><i></i><i></i></span>
+            <span class="mw-tab pin"><span class="fav" style="--f:#FF2D7A"></span></span>
+            <span class="mw-group">Work</span>
+            <span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>New tab</span>
+            <span class="mw-tab"><span class="fav" style="--f:#06566A"></span>Docs</span>
+            <span class="mw-group g2">Reading</span>
+            <span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>Resting tab</span>
+          </div>
+          <div class="mw-bar">
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
+            <span class="mw-url"><span class="mw-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</span>
+            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
+          </div>
+          <div class="mw-body">
+            <img class="q" src="{{S_QUANTA}}" alt="" width="54" height="54">
+            <div class="mw-search">{{I_find}} Search or type an address</div>
+            <div class="mw-tiles"><i>W</i><i>G</i><i>Y</i><i>S</i><i>B</i></div>
+            <div class="pop">
+              <h5><span class="mw-shield" style="width:20px;height:20px"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</h5>
+              <div class="row"><span>Camera</span><i class="sw"></i></div>
+              <div class="row"><span>Microphone</span><i class="sw on"></i></div>
+              <div class="row"><span>Location</span><i class="sw"></i></div>
+              <div class="row"><span>Pop-ups</span><span>Blocked</span></div>
+            </div>
+            <div class="toast">Location turned off for example.com <b>Undo</b></div>
+          </div>
+        </div>
+        <div class="mock-phone">
+          <div class="mp-screen">
+            <img class="q" src="{{S_QUANTA}}" alt="" width="38" height="38">
+            <span class="t">Quanta</span>
+            <span class="mp-search"></span>
+            <div class="mp-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mp-card"><i></i>1,240 blocked this week</div>
+            <div class="mp-bar"><i></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALUES (overlap the hero's edge) ================= -->
+    <section class="section values-overlap" id="values" aria-labelledby="values-title">
+      <div class="wrap">
+        <h2 id="values-title" class="sr-only">Why Quanta</h2>
+        <div class="values">
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="32" rx="10" fill="url(#qg)"/><path d="M20 26V20a12 12 0 0 1 24 0v6" fill="none" stroke="url(#qg)" stroke-width="7" stroke-linecap="round"/><rect x="8" y="26" width="48" height="32" rx="10" fill="url(#qs)"/><circle cx="32" cy="40" r="4.5" fill="#fff"/><rect x="30" y="41" width="4" height="8" rx="2" fill="#fff"/></svg>
+            <p class="eyebrow">Privacy</p>
+            <h3>Nothing about you leaves</h3>
+            <p>No telemetry, no crash reports, no account. History, bookmarks and settings stay on your device.</p>
+          </article>
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l22 8v17c0 14-9.5 24-22 29C19.5 53 10 43 10 29V12z" fill="url(#qg)"/><path d="M32 4l22 8v17c0 14-9.5 24-22 29C19.5 53 10 43 10 29V12z" fill="url(#qs)"/><path d="M22 31l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="eyebrow">Protection</p>
+            <h3>Trackers stopped for you</h3>
+            <p>Quanta Shield blocks ads and trackers on Android, with no setup. The same Shield is coming to the desktop.</p>
+          </article>
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="23" height="23" rx="7" fill="url(#qg)"/><rect x="35" y="6" width="23" height="23" rx="7" fill="url(#qg)" opacity=".85"/><rect x="6" y="35" width="23" height="23" rx="7" fill="url(#qg)" opacity=".85"/><rect x="35" y="35" width="23" height="23" rx="7" fill="url(#qg)" opacity=".7"/><rect x="6" y="6" width="52" height="52" rx="8" fill="url(#qs)"/><path d="M46.5 40v13M40 46.5h13" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>
+            <p class="eyebrow">Built in</p>
+            <h3>Fewer apps to install</h3>
+            <p>PDF tools, a document scanner and an assistant live inside Quanta, sharing one design and one set of settings.</p>
+          </article>
+          <article class="value reveal">
+            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.2 19.2A28.8 28.8 0 0 1 57.8 19.2L53 21.5A23.4 23.4 0 0 0 11 21.5Z" fill="url(#qg)"/><path d="M58.8 42.6A28.8 28.8 0 0 1 5.2 42.6L10.2 40.6A23.4 23.4 0 0 0 53.8 40.6Z" fill="url(#qg)"/><circle cx="32" cy="32" r="12" fill="url(#qg)"/><circle cx="32" cy="32" r="12" fill="url(#qs)"/></svg>
+            <p class="eyebrow">AI</p>
+            <h3>Only when you ask</h3>
+            <p>Exciton reads a page only when you ask it to, can answer on your own computer, and never acts by itself.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP DEMO ================= -->
+    <section class="section" id="download" aria-labelledby="demo-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">Get started</p>
+          <h2 id="demo-title">Up and running in a minute.</h2>
+        </div>
+        <div class="demo demo-wrap reveal">
+          <div class="demo-tabs" role="tablist" aria-label="Install steps" aria-orientation="vertical">
+            <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
+              <span><b>Download Quanta</b><span class="d">Take the .deb from the latest release.</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
+              <span><b>Install it</b><span class="d">One apt command brings in everything it needs.</span></span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
+              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
+              <span><b>Open Quanta</b><span class="d">It's in your applications, ready to browse.</span></span>
+            </button>
+            <div class="demo-more">
+              <a class="btn btn-primary" href="{{REPO}}/releases/latest">{{DL}} Download for Linux</a>
+              <a class="more" href="{{L_download}}" style="margin-left:.5rem;">Full instructions {{ARROW}}</a>
+            </div>
+          </div>
+          <div class="demo-stage">
+            <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
+              <div class="scene-card">
+                <div class="file"><i aria-hidden="true"></i><span><b>Quanta for Linux</b><span>{{VERSION}} &middot; .deb package</span></span></div>
+                <div class="prog" aria-hidden="true"><i></i></div>
+                <div class="done"><span>Saved to Downloads</span><b>Done</b></div>
+              </div>
+            </div>
+            <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
+              <div class="scene-term">
+                <div class="code">
+                  <pre><code><span class="p">$ </span>cd ~/Downloads
+<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre>
+                  <button class="copy" type="button" data-copied="Copied" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">Copy</button>
+                </div>
+                <span class="ok">{{Y}} Everything Quanta needs comes with it</span>
+              </div>
+            </div>
+            <div class="demo-panel" id="sp-3" role="tabpanel" aria-labelledby="st-3" hidden>
+              <div class="scene-apps" aria-hidden="true">
+                <div><i></i>Files</div><div><i></i>Terminal</div><div class="q"><i><img src="{{S_QUANTA}}" alt="" width="40" height="40"></i>Quanta</div><div><i></i>Settings</div>
+                <div><i></i>Text</div><div><i></i>Photos</div><div><i></i>Music</div><div><i></i>Calendar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAMILY (dark panel) ================= -->
+    <section class="panel-dark" id="family" aria-labelledby="family-title">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">The Quanta family</p>
+          <h2 id="family-title">The web, your PDFs and your paper, in one place.</h2>
+          <p class="lede">Quanta PDF, Quanta Scan and Exciton come built into Quanta first. Each will also be released as its own app later.</p>
+        </div>
+        <div class="family">
+          <article class="product browser reveal">
+            <div class="art" aria-hidden="true"><div class="mini-win"><div class="mt"><i class="g"></i><i class="on"></i><i></i></div><div class="mb"><img src="{{S_QUANTA}}" alt="" width="26" height="26"><span></span></div></div></div>
+            <h3>Quanta <span>Browser</span></h3>
+            <p>A calm, quick browser that keeps your data on your device.</p>
+            <ul>
+              <li>{{Y}}Tabs that rest when idle and wake where you left them</li>
+              <li>{{Y}}Your rules for each site, with Undo</li>
+              <li>{{Y}}A new tab page you arrange yourself</li>
+            </ul>
+            <span class="chip chip-ready">{{Y}}Linux now, Android soon</span>
+            <a class="more" href="{{L_download}}">Get Quanta {{ARROW}}</a>
+          </article>
+          <article class="product pdf reveal">
+            <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i class="hl"></i><i></i><i class="s"></i><span class="sig"></span></div></div>
+            <h3>Quanta <span>PDF</span></h3>
+            <p>Read, mark up and sign PDFs without a second app.</p>
+            <ul>
+              <li>{{Y}}Highlight, comment, draw, fill and sign</li>
+              <li>{{Y}}Organise, combine, split and extract pages</li>
+              <li>{{Y}}Make files smaller or lock them with a password</li>
+            </ul>
+            <span class="chip chip-soon">{{CLOCK}}Comes with Quanta for Android</span>
+            <a class="more" href="{{L_pdf}}">More about Quanta PDF {{ARROW}}</a>
+          </article>
+          <article class="product scan reveal">
+            <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div><div class="vf"><i></i><i></i><i></i><i></i></div></div>
+            <h3>Quanta <span>Scan</span></h3>
+            <p>Turn paper into clean PDFs with your phone's camera.</p>
+            <ul>
+              <li>{{Y}}Finds the page edges and takes the photo for you</li>
+              <li>{{Y}}Documents, books, whiteboards and ID cards</li>
+              <li>{{Y}}Photos stay on the phone, nothing is uploaded</li>
+            </ul>
+            <span class="chip chip-soon">{{CLOCK}}In development</span>
+            <a class="more" href="{{L_scan}}">More about Quanta Scan {{ARROW}}</a>
+          </article>
+          <article class="product ex reveal">
+            <div class="art" aria-hidden="true"><div class="chat"><span class="u">What does this page say about prices?</span><span class="b">Plans start at the free tier, with two paid options.<br><span class="src">Source: this page</span></span></div></div>
+            <h3>Exciton <span>AI assistant</span></h3>
+            <p>Answers questions and explains pages, on your terms.</p>
+            <ul>
+              <li>{{Y}}Private mode answers on your own computer</li>
+              <li>{{Y}}Reads a page only when you ask it to</li>
+              <li>{{Y}}Shows where every answer came from</li>
+            </ul>
+            <span class="chip chip-soon">{{CLOCK}}In development</span>
+            <a class="more" href="{{L_exciton}}">More about Exciton {{ARROW}}</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LINUX ================= -->
+    <section class="section" id="linux" aria-labelledby="linux-title">
+      <div class="wrap split">
+        <div class="reveal">
+          <div class="head">
+            <p class="eyebrow">Quanta for Linux</p>
+            <h2 id="linux-title">Feels at home on your desktop.</h2>
+            <p class="lede">Built for Ubuntu and GNOME, Quanta picks up your icons, fonts and accent colour, and keeps a busy day of tabs light.</p>
+          </div>
+          <ol class="numbered">
+            <li><div><b>Tabs that rest</b><span>Idle tabs sleep after a time you choose and wake with their scroll position and typed text intact.</span></div></li>
+            <li><div><b>Your rules for every site</b><span>The shield button shows what a site can use. Change camera, microphone or location in one tap, and undo it just as fast.</span></div></li>
+            <li><div><b>Pop-ups only when you click</b><span>Windows a page opens by itself are held back, so only the ones you asked for appear.</span></div></li>
+            <li><div><b>Matches your system</b><span>Your icon theme, fonts, text size and accent colour follow GNOME's settings as you change them.</span></div></li>
+          </ol>
+          <a class="more" href="{{L_linux}}">More about Quanta for Linux {{ARROW}}</a>
+        </div>
+        <div class="art-stage reveal" aria-hidden="true">
+          <div class="mock-win">
+            <div class="mw-tabs"><span class="mw-dots"><i></i><i></i><i></i></span><span class="mw-group">Work</span><span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>example.com</span><span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>Resting</span></div>
+            <div class="mw-bar"><span class="mw-url"><span class="mw-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</span></div>
+            <div class="mw-body">
+              <div class="pop" style="left:16px;right:auto;">
+                <h5>Site settings</h5>
+                <div class="row"><span>Camera</span><span>Ask</span></div>
+                <div class="row"><span>Microphone</span><span>Allowed</span></div>
+                <div class="row"><span>Location</span><span>Blocked</span></div>
+                <div class="row"><span>Pop-ups</span><span>Blocked</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ANDROID ================= -->
+    <section class="section" id="android" aria-labelledby="android-title" style="padding-top:0;">
+      <div class="wrap split flip">
+        <div class="reveal">
+          <div class="head">
+            <p class="eyebrow">Quanta for Android</p>
+            <h2 id="android-title">Private by default, made for one hand.</h2>
+            <p class="lede">The same Quanta on your phone, with Shield blocking ads and trackers from the first page you open.</p>
+          </div>
+          <ol class="numbered">
+            <li><div><b>Quanta Shield</b><span>Built on uBlock Origin. See what was blocked and switch it off for one site when you need to.</span></div></li>
+            <li><div><b>Private tabs that leave nothing</b><span>Their own look so you always know, and gone once the last one closes.</span></div></li>
+            <li><div><b>Bars that get out of the way</b><span>Put the address bar at the top or the bottom. Both bars slide away while you read.</span></div></li>
+            <li><div><b>Quanta PDF built in</b><span>Open, mark up, sign and organise PDFs right in the browser.</span></div></li>
+          </ol>
+          <a class="more" href="{{L_android}}">More about Quanta for Android {{ARROW}}</a>
+          <p class="platform-note"><span class="chip chip-soon">{{CLOCK}}Coming soon</span> Not in any app store yet. It is in testing now.</p>
+        </div>
+        <div class="art-stage warm reveal" aria-hidden="true">
+          <div class="mock-phone">
+            <div class="mp-screen">
+              <img class="q" src="{{S_QUANTA}}" alt="" width="38" height="38">
+              <span class="t">Quanta</span>
+              <span class="mp-search"></span>
+              <div class="mp-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="mp-card"><i></i>1,240 blocked this week</div>
+              <div class="mp-bar"><i></i><i class="on"></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARE ================= -->
+    <section class="section" id="compare" aria-labelledby="compare-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">Compare</p>
+          <h2 id="compare-title">How Quanta differs from the big browsers.</h2>
+          <p class="lede">Quanta wins on what it doesn't collect and on what's built in. It trails on platforms, and the table says so.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="own">Quanta</th><th scope="col">Firefox</th><th scope="col">Chrome</th><th scope="col">Brave</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Usage data sent by default</th><td class="own"><span class="yes">{{Y}}None</span></td><td>Yes, can be turned off</td><td>Optional usage statistics</td><td>Private analytics, can be turned off</td></tr>
+              <tr><th scope="row">Account needed</th><td class="own"><span class="yes">{{Y}}Never</span></td><td>For sync</td><td>For sync</td><td>No, sync by code</td></tr>
+              <tr><th scope="row">PDF tools beyond viewing</th><td class="own"><span class="yes">{{Y}}Mark up, sign, organise, compress (Android)</span></td><td><span class="yes">{{Y}}Edit and sign</span></td><td>View, fill and draw</td><td>View, fill and draw</td></tr>
+              <tr><th scope="row">Document scanner</th><td class="own">In development</td><td><span class="no">{{N}}No</span></td><td><span class="no">{{N}}No</span></td><td><span class="no">{{N}}No</span></td></tr>
+              <tr><th scope="row">Ad and tracker blocking</th><td class="own"><span class="yes">{{Y}}Android now, desktop next</span></td><td><span class="yes">{{Y}}Tracking protection</span></td><td><span class="no">{{N}}Abusive ads only</span></td><td><span class="yes">{{Y}}Shields</span></td></tr>
+              <tr><th scope="row">AI assistant</th><td class="own">Optional, can run on your own computer</td><td>Optional, online</td><td>Built in, online</td><td>Built in, can use your own model</td></tr>
+              <tr><th scope="row">Runs on</th><td class="own">Linux, Android soon</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td></tr>
+              <tr><th scope="row">Licence</th><td class="own">GPL-3.0</td><td>MPL-2.0</td><td>Proprietary, built on open-source Chromium</td><td>MPL-2.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Defaults as each browser's own documentation describes them. Spotted something out of date? <a class="link" href="{{REPO}}/issues">Tell us on GitHub</a>.</p>
+        <p class="swipe-hint" aria-hidden="true">Swipe the table sideways to see every browser.</p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head center reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Common questions.</h2>
+        </div>
+{{FAQ}}      </div>
+    </section>
+
+    <!-- ================= CLOSING ================= -->
+    <section class="closing reveal" aria-labelledby="closing-title">
+      <h2 id="closing-title">Your browser should work for you, not watch you.</h2>
+      <p>Free, open source and made in the open. Start on Linux today.</p>
+      <a class="btn btn-cta btn-lg" href="#download">{{DL}} Download for Linux</a>
+    </section>
