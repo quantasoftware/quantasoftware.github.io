@@ -140,6 +140,7 @@ def xapp(sc):
             pg.evaluate('(e) => __xfire("onEvent", e)', ev)
         pg.wait_for_timeout(900)
         pg.evaluate('() => document.activeElement && document.activeElement.blur()')
+        import latest_mark; latest_mark.swap(pg, sc, 'svg.xm'); pg.wait_for_timeout(100)
         pg.screenshot(path=f'{OUT}/q-xapp-{sc}.png'); b.close()
 
 

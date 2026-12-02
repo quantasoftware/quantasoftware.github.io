@@ -2,6 +2,7 @@
 import json, base64, sys
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from config import BASE, HERE
+import latest_mark
 import qlook
 from playwright.sync_api import sync_playwright
 
@@ -95,6 +96,11 @@ def render(out, scheme, w, h, state, icons, page_html='', page_css='', overlay=N
                 overlay['then'](frame)
             pg.wait_for_timeout(300)
         pg.wait_for_timeout(500)
+        # The latest Exciton logo in place of the toolbar's older mark (and the panel's, when it is open).
+        latest_mark.swap(pg, scheme, '#excitonbtn svg.xmark')
+        for f in pg.frames:
+            if '/xh/panel/' in f.url: latest_mark.swap(f, scheme, 'svg.xm')
+        pg.wait_for_timeout(100)
         if after: after(pg)
         pg.screenshot(path=out)
         b.close()
