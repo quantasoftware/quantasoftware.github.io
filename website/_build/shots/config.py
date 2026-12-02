@@ -30,6 +30,6 @@ threading.Thread(target=_serve, daemon=True).start()
 XTOKENS = ROOT / 'xtokens.js'
 subprocess.run(['npx', '--yes', 'esbuild@0.24', str(EXCITON / 'src' / 'core' / 'tokens.ts'), '--format=iife', '--global-name=XT',
                 f'--outfile={XTOKENS}', '--log-level=warning'], check=True)
-def xlook(scheme):
-    js = f"eval(require('fs').readFileSync({json.dumps(str(XTOKENS))},'utf8'));process.stdout.write(JSON.stringify({{scheme:'{scheme}',vars:XT.lookVars('{scheme}','#3b63f0',{{family:'\"Geist\"',scale:1}})}}))"
+def xlook(scheme, accent='#3b63f0'):
+    js = f"eval(require('fs').readFileSync({json.dumps(str(XTOKENS))},'utf8'));process.stdout.write(JSON.stringify({{scheme:'{scheme}',vars:XT.lookVars('{scheme}','{accent}',{{family:'\"Geist\"',scale:1}})}}))"
     return json.loads(subprocess.check_output(['node', '-e', js]))

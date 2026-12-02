@@ -25,6 +25,12 @@ loads. Put one on a page with `{{SHOT_<name>}}` inside `<div class="shotwrap">`;
 `style="--fx:..;--fy:.."` to show the part that matters closer on a phone. Make them again with
 `_build/shots/scenes.py` (see `_build/shots/README.md`).
 
+## Get Kolapata on your phone
+On wide screens, Home, Kolapata, Download and Help show a small card in the corner with a QR code to
+`kolapata.html#download` (as firefox.com's "Get Firefox on your phone"). Closed once, it stays closed in that browser.
+The QR is `_build/src/qr-kolapata.svg`, made from `SITE` by `python3 _build/make_qr.py` (needs `pip install qrcode`):
+run it again if the address changes.
+
 ## Drawn app screens
 The Android, PDF, Scan and Kolapata screens are drawn (Kolapata's are screenshots).
 - Each phone screen is HTML in `_build/parts/art/<name>.html`, laid out at the real

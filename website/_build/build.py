@@ -135,6 +135,15 @@ for f in sorted((HERE.parent / 'assets' / 'shots').glob('*-light.webp')):
     VALUES['{{SHOTURI_' + n + '}}'] = 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()   # link previews only
     VALUES['{{SHOT_' + n + '}}'] = (f'<span class="qshot"><img class="l" src="assets/shots/{n}-light.webp" alt="" width="1600" height="975" loading="lazy" decoding="async">'
                                    f'<img class="d" src="assets/shots/{n}-dark.webp" alt="" width="1600" height="975" loading="lazy" decoding="async"></span>')
+# "Get Kolapata on your phone" (as firefox.com's corner card): a QR code to Kolapata's install section, for people
+# reading on a computer. The QR is made by _build/make_qr.py from SITE. Shown on wide screens only.
+_qr = (HERE / 'src' / 'qr-kolapata.svg').read_text()
+_qr = re.sub(r'<svg[^>]*>', '<svg viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" shape-rendering="crispEdges">', _qr, count=1)
+VALUES['{{PHONECARD}}'] = (
+    '<aside class="phonecard" id="phonecard" aria-label="Get Kolapata on your phone"><details open>'
+    '<summary><span class="pc-ic">{{I_phone}}</span><span class="pc-t">Get Kolapata on your phone</span><span class="pc-tg" aria-hidden="true"></span></summary>'
+    '<div class="pc-body"><div class="pc-qr">' + _qr + '</div>'
+    '<p>Point your phone\'s camera here to install Kolapata.</p></div></details></aside>')
 # drawn app screens: _build/parts/art/<name>.html becomes {{ART_<name>}}
 # every phone gets Android's status bar: the time, signal, Wi-Fi and battery
 SBAR = ('<div class="sbar" aria-hidden="true"><span>9:30</span><span class="sbi">'

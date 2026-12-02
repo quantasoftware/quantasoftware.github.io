@@ -1196,10 +1196,6 @@
       .feat:hover, .famc:hover, .nf-card:hover, .fit:hover, .value:hover, .product:hover { transform: translateY(-4px); }
     }
     .feat:hover, .famc:hover, .nf-card:hover { border-color: color-mix(in srgb, var(--c, var(--accent)) 45%, var(--line)); box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent); }
-    /* a short accent line before section eyebrows */
-    .head .eyebrow { display: inline-flex; align-items: center; gap: .6rem; }
-    .head .eyebrow::before { content: ""; width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), #9B5CF6); }
-    .head.center .eyebrow::after { content: ""; width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #9B5CF6, var(--accent)); }
     /* roadmap rows */
     .roadmap li { transition: border-color .2s var(--ease), background-color .2s var(--ease); }
     .roadmap li:hover { border-color: var(--line-hi); }
@@ -1408,3 +1404,29 @@
     .hero-art.shots { margin-bottom: 0; }
     @media (max-width: 760px) { .stage:has(.hero-art.shots) { padding-bottom: 2.5rem; } }
     .demo-stage.desk:has(.shotwrap) { height: auto; aspect-ratio: auto; }
+
+    /* ---------- "Get Kolapata on your phone" (wide screens; as firefox.com's corner card) ---------- */
+    .phonecard { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: none; }
+    @media (min-width: 1024px) and (hover: hover) { .phonecard { display: block; } }
+    @media print { .phonecard { display: none !important; } }
+    .phonecard details { width: 264px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(11, 16, 48, .08), 0 18px 40px -18px rgba(11, 16, 48, .45); overflow: hidden; }
+    .phonecard details:not([open]) { width: auto; border-radius: 999px; }
+    .phonecard summary { list-style: none; display: flex; align-items: center; gap: .55rem; padding: .7rem .8rem .7rem 1rem; cursor: pointer; font-size: .875rem; font-weight: 600; }
+    .phonecard summary::-webkit-details-marker { display: none; }
+    .phonecard summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: inherit; }
+    .phonecard .pc-ic { display: grid; color: var(--c-kp, #168D64); }
+    .phonecard .pc-ic svg { width: 18px; height: 18px; }
+    .phonecard .pc-t { flex: 1; }
+    .phonecard .pc-tg { width: 22px; height: 22px; border-radius: 50%; position: relative; flex: none; background: var(--line); }
+    .phonecard .pc-tg::before, .phonecard .pc-tg::after { content: ""; position: absolute; left: 6px; right: 6px; top: 10px; height: 2px; border-radius: 2px; background: currentColor; }
+    .phonecard details:not([open]) .pc-tg::after { transform: rotate(90deg); }
+    .phonecard .pc-body { padding: 0 1rem 1rem; text-align: center; }
+    .phonecard .pc-qr { background: #fff; border-radius: 14px; padding: 12px; box-shadow: inset 0 0 0 1px rgba(11, 16, 48, .08); }
+    .phonecard .pc-qr svg { display: block; width: 100%; height: auto; }
+    .phonecard .pc-qr path { fill: #0B1030; }
+    .phonecard .pc-body p { margin: .7rem 0 0; font-size: .8125rem; color: var(--ink-2); line-height: 1.45; }
+    .kp-steps .kp-warn { grid-column: 2; display: block; margin-top: .55rem; padding: .6rem .8rem; border-radius: 12px; font-style: normal; font-size: .8125rem; line-height: 1.5;
+      color: var(--ink-2); background: color-mix(in srgb, var(--c-kp) 7%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-kp) 18%, transparent); }
+    .kp-steps .kp-warn b { color: var(--ink); font-weight: 600; }
+    .art-ph.xa-card .phw { margin-top: -96px; }

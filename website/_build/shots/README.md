@@ -18,5 +18,5 @@ Make them again after the apps' look changes (Playwright for Python, Node):
 | lock | the site panel from the lock | Linux step 1, home Linux section |
 | choose | a permission's choices | Linux step 2 |
 | ask | a site asking for location, the note under the lock | Linux step 3 |
-| exciton | Exciton beside the page, an answer with sources | Exciton hero, home family card |
+| xapp | Exciton as its own app: chats rail, an answer with sources | Exciton hero |
 | newtab | the new tab page | home hero |

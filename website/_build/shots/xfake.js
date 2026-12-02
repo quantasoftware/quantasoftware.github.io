@@ -4,13 +4,13 @@
   const cb = {}; window.__xcb = cb;
   const ok = (v) => Promise.resolve({ ok: true, value: v });
   const fixed = {
-    info: () => Promise.resolve({ version: '0.1.0~dev19', host: 'quanta' }),
+    info: () => Promise.resolve({ version: '0.1.0~dev19', host: C.host || 'quanta' }),
     look: () => Promise.resolve(C.look),
     setup: () => ok({ needed: false }),
     newConversation: () => ok('c1'),
-    page: () => ok(C.page),
+    page: () => ok(C.page === undefined ? null : C.page),
     state: () => ok({ provider: 'ollama', label: 'Ollama', model: 'qwen3:4b', local: true, freeOnly: true, canThink: true }),
-    chats: () => ok({ sidebar: { projects: [], websites: [], loose: [], suggestion: null }, home: null }),
+    chats: () => ok(C.chats || { sidebar: { projects: [], websites: [], loose: [], suggestion: null }, home: null }),
     ask: () => ok({ conversation: 'c1', generation: 1 }),
     hello: () => {},
   };

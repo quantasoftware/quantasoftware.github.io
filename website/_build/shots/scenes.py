@@ -1,6 +1,6 @@
 import sys, json, base64, subprocess, io
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-from config import OUT, SITE_SHOTS, BASE, QUANTA, xlook
+from config import OUT, SITE_SHOTS, BASE, QUANTA, HERE as HERE_, xlook
 from qharness import render, base_state, page_rect
 from scene_common import *
 import qlook
@@ -106,7 +106,7 @@ def scenes(which):
             html = '<iframe src="' + BASE + '/qh/dashboard/newtab.html" style="border:0;width:100%;height:100%;display:block"></iframe>'
             render(f'{OUT}/q-newtab-{sc}.png', sc, W, H, st, icons, html, '#__page{background:#000}')
 
-ALL = ['read', 'lock', 'choose', 'ask', 'exciton', 'newtab']
+ALL = ['read', 'lock', 'choose', 'ask', 'newtab', 'xapp']
 
 def to_site():
     # 1600 px wide WebP, as the site uses them (about 40-100 KB each).
@@ -118,7 +118,35 @@ def to_site():
         im.save(SITE_SHOTS / (f.stem + '.webp'), 'WEBP', quality=84, method=6)
         print('assets/shots/' + f.stem + '.webp')
 
+# ---- Exciton on its own (its own window: the chats rail, its mesh, Exciton Blue) ----
+def xapp(sc):
+    from playwright.sync_api import sync_playwright
+    look = xlook(sc, '#0259FE')
+    chat = lambda i, t: dict(id=i, title=t, project=None)
+    chats = dict(sidebar=dict(
+        projects=[dict(project=dict(id='p1', name='Thesis'), chats=[chat('p1a', 'Bridge length and through-space coupling'), chat('p1b', 'TD-DFT functionals for cyclophanes')])],
+        websites=[dict(site='en.wikipedia.org', chats=[chat('c1', 'How do Frenkel and Wannier–Mott excitons differ?')])],
+        loose=[dict(day='Yesterday', chats=[chat('l1', 'Plot the absorption spectra CSV'), chat('l2', 'Summarise this paper in three lines')])],
+        suggestion=None), home=None)
+    conf = dict(look=look, host='standalone', chats=chats, page=None)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        ctx = b.new_context(viewport=dict(width=1280, height=780), device_scale_factor=2, color_scheme=sc)
+        ctx.add_init_script(__import__('qharness').STUB.split('(() => {\n  const cb')[0])   # the fixed clock only
+        ctx.add_init_script('window.__XCONF=' + json.dumps(conf) + ';\n' + open(HERE_ / 'xfake.js').read())
+        pg = ctx.new_page()
+        pg.goto(BASE + '/xh/panel/index.html'); pg.wait_for_timeout(900)
+        for ev in x_events():
+            pg.evaluate('(e) => __xfire("onEvent", e)', ev)
+        pg.wait_for_timeout(900)
+        pg.evaluate('() => document.activeElement && document.activeElement.blur()')
+        pg.screenshot(path=f'{OUT}/q-xapp-{sc}.png'); b.close()
+
+
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    scenes(sys.argv[1:] or ALL)
+    which = sys.argv[1:] or ALL
+    scenes(which)
+    if 'xapp' in which:
+        for sc in ['light', 'dark']: xapp(sc)
     to_site()

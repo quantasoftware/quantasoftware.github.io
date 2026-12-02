@@ -149,3 +149,13 @@
       });
     });
 })();
+
+  /* "Get Kolapata on your phone": closed once, it stays closed on this browser */
+  (function () {
+    var card = document.querySelector('#phonecard details');
+    if (!card) return;
+    try { if (localStorage.getItem('quanta-phonecard') === 'closed') card.open = false; } catch (e) {}
+    card.addEventListener('toggle', function () {
+      try { localStorage.setItem('quanta-phonecard', card.open ? 'open' : 'closed'); } catch (e) {}
+    });
+  })();
