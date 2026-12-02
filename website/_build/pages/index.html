@@ -13,17 +13,13 @@
       <div class="wrap hero-grid">
         <p class="eyebrow">The independent browser</p>
         <h1 id="hero-title">Browse freely. Keep what&rsquo;s yours.</h1>
-        <p class="lede">Quanta is a free browser for Linux, with Android coming soon. Nothing about you leaves your device, and the tools you reach for every day, from PDFs to scanning to an assistant, are being built right in.</p>
+        <p class="lede">Quanta is an independent browser, coming soon to Linux and Android. Nothing about you leaves your device, and the tools you reach for every day, from PDFs to scanning to an assistant, are built right in.</p>
         <div class="hero-cta">
-          <p class="os-note" id="os-note" hidden
-             data-android="Quanta for Android is coming soon. Until then, you can get Quanta on a Linux computer."
-             data-ios="There is no iPhone or iPad version. Quanta is coming to Android, and runs on Linux today."
-             data-other="Quanta runs on Linux today, with Android coming soon. There is no Windows or macOS version yet."></p>
           <div class="row">
-            <a class="btn btn-primary btn-lg" href="#download">{{DL}} Download for Linux</a>
-            <span class="soon-pill" id="soon-pill">{{I_phone}} Android: coming soon</span>
+            <span class="soon-pill">{{I_monitor}} Linux: coming soon</span>
+            <span class="soon-pill">{{I_phone}} Android: coming soon</span>
           </div>
-          <p class="hero-small">Free and open source &middot; <a href="{{L_privacy}}">Privacy notice</a></p>
+          <p class="hero-small"><a href="{{L_whatsnew}}">See what's coming</a> &middot; <a href="{{L_privacy}}">Privacy notice</a></p>
         </div>
       </div>
 
@@ -40,18 +36,18 @@
             <span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>Resting tab</span>
           </div>
           <div class="mw-bar">
-            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></span>
-            <span class="mw-url"><span class="mw-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</span>
-            <span class="mw-ico"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
+            <span class="mw-ico">{{I_chevl}}</span>
+            <span class="mw-ico">{{I_chev}}</span>
+            <span class="mw-ico">{{I_rotate}}</span>
+            <span class="mw-url"><span class="mw-shield">{{I_shieldplain}}</span>example.com</span>
+            <span class="mw-ico">{{I_star}}</span>
           </div>
           <div class="mw-body">
             <img class="q" src="{{S_QUANTA}}" alt="" width="54" height="54">
             <div class="mw-search">{{I_find}} Search or type an address</div>
             <div class="mw-tiles"><i>W</i><i>G</i><i>Y</i><i>S</i><i>B</i></div>
             <div class="pop">
-              <h5><span class="mw-shield" style="width:20px;height:20px"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</h5>
+              <h5><span class="mw-shield" style="width:20px;height:20px">{{I_shieldplain}}</span>example.com</h5>
               <div class="row"><span>Camera</span><i class="sw"></i></div>
               <div class="row"><span>Microphone</span><i class="sw on"></i></div>
               <div class="row"><span>Location</span><i class="sw"></i></div>
@@ -97,7 +93,7 @@
             <p>PDF tools, a document scanner and an assistant live inside Quanta, sharing one design and one set of settings.</p>
           </article>
           <article class="value reveal">
-            <svg class="gloss" viewBox="0 0 64 64" aria-hidden="true"><path d="M6.2 19.2A28.8 28.8 0 0 1 57.8 19.2L53 21.5A23.4 23.4 0 0 0 11 21.5Z" fill="url(#qg)"/><path d="M58.8 42.6A28.8 28.8 0 0 1 5.2 42.6L10.2 40.6A23.4 23.4 0 0 0 53.8 40.6Z" fill="url(#qg)"/><circle cx="32" cy="32" r="12" fill="url(#qg)"/><circle cx="32" cy="32" r="12" fill="url(#qs)"/></svg>
+            <span class="gloss gloss-ex">{{EXMARK}}</span>
             <p class="eyebrow">AI</p>
             <h3>Only when you ask</h3>
             <p>Exciton reads a page only when you ask it to, can answer on your own computer, and never acts by itself.</p>
@@ -106,56 +102,28 @@
       </div>
     </section>
 
-    <!-- ================= STEP DEMO ================= -->
-    <section class="section" id="download" aria-labelledby="demo-title" style="padding-top:0;">
+    <!-- ================= KOLAPATA ================= -->
+    <section class="section" id="kolapata" aria-labelledby="kp-title" style="padding-top:0;">
       <div class="wrap">
-        <div class="head center reveal">
-          <p class="eyebrow">Get started</p>
-          <h2 id="demo-title">Up and running in a minute.</h2>
-        </div>
-        <div class="demo demo-wrap reveal">
-          <div class="demo-tabs" role="tablist" aria-label="Install steps" aria-orientation="vertical">
-            <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
-              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
-              <span><b>Download Quanta</b><span class="d">Take the .deb from the latest release.</span></span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
-              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
-              <span><b>Install it</b><span class="d">One apt command brings in everything it needs.</span></span>
-            </button>
-            <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
-              <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
-              <span><b>Open Quanta</b><span class="d">It's in your applications, ready to browse.</span></span>
-            </button>
-            <div class="demo-more">
-              <a class="btn btn-primary" href="{{REPO}}/releases/latest">{{DL}} Download for Linux</a>
-              <a class="more" href="{{L_download}}" style="margin-left:.5rem;">Full instructions {{ARROW}}</a>
+        <div class="kp-band reveal">
+          <div class="kp-copy">
+            <span class="kp-new">New from Quanta Software</span>
+            <div class="kp-brand"><img src="{{S_KOLAPATA}}" alt="" width="56" height="56"><b>Kolapata</b></div>
+            <h2 id="kp-title">The mess account, clear to everyone.</h2>
+            <p>Meals, bazar, deposits and costs for a shared mess, kept in one place. Every member sees the same numbers, worked out for them.</p>
+            <ul class="kp-points">
+              <li>{{Y}}The meal rate and every balance, worked out as you go</li>
+              <li>{{Y}}One + button for meals, deposits and costs</li>
+              <li>{{Y}}In Bangla and English</li>
+            </ul>
+            <div class="kp-actions">
+              <a class="btn btn-kp" href="{{KOLAPATA_APK}}">{{DL}} Download the APK</a>
+              <a class="more" href="{{L_kolapata}}">More about Kolapata {{ARROW}}</a>
             </div>
           </div>
-          <div class="demo-stage">
-            <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
-              <div class="scene-card">
-                <div class="file"><i aria-hidden="true"></i><span><b>Quanta for Linux</b><span>{{VERSION}} &middot; .deb package</span></span></div>
-                <div class="prog" aria-hidden="true"><i></i></div>
-                <div class="done"><span>Saved to Downloads</span><b>Done</b></div>
-              </div>
-            </div>
-            <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
-              <div class="scene-term">
-                <div class="code">
-                  <pre><code><span class="p">$ </span>cd ~/Downloads
-<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre>
-                  <button class="copy" type="button" data-copied="Copied" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">Copy</button>
-                </div>
-                <span class="ok">{{Y}} Everything Quanta needs comes with it</span>
-              </div>
-            </div>
-            <div class="demo-panel" id="sp-3" role="tabpanel" aria-labelledby="st-3" hidden>
-              <div class="scene-apps" aria-hidden="true">
-                <div><i></i>Files</div><div><i></i>Terminal</div><div class="q"><i><img src="{{S_QUANTA}}" alt="" width="40" height="40"></i>Quanta</div><div><i></i>Settings</div>
-                <div><i></i>Text</div><div><i></i>Photos</div><div><i></i>Music</div><div><i></i>Calendar</div>
-              </div>
-            </div>
+          <div class="kp-phones" aria-hidden="true">
+            <div class="phw s55 kp-b">{{ART_kp-account}}</div>
+            <div class="phw s62 kp-f">{{ART_kp-home}}</div>
           </div>
         </div>
       </div>
@@ -179,8 +147,8 @@
               <li>{{Y}}Your rules for each site, with Undo</li>
               <li>{{Y}}A new tab page you arrange yourself</li>
             </ul>
-            <span class="chip chip-ready">{{Y}}Linux now, Android soon</span>
-            <a class="more" href="{{L_download}}">Get Quanta {{ARROW}}</a>
+            <span class="chip chip-soon">{{CLOCK}}Linux and Android, coming soon</span>
+            <a class="more" href="{{L_linux}}">More about Quanta {{ARROW}}</a>
           </article>
           <article class="product pdf reveal">
             <div class="art" aria-hidden="true"><div class="mini-page"><i></i><i class="s"></i><i class="hl"></i><i></i><i class="s"></i><span class="sig"></span></div></div>
@@ -207,7 +175,7 @@
             <a class="more" href="{{L_scan}}">More about Quanta Scan {{ARROW}}</a>
           </article>
           <article class="product ex reveal">
-            <div class="art" aria-hidden="true"><div class="chat"><span class="u">What does this page say about prices?</span><span class="b">Plans start at the free tier, with two paid options.<br><span class="src">Source: this page</span></span></div></div>
+            <div class="art" aria-hidden="true"><div class="exmini"><img src="{{EXORB}}" alt="" width="58" height="58"><b>What's next?</b><span class="exm-pill">Ask anything<i>{{I_talk}}</i></span></div></div>
             <h3>Exciton <span>AI assistant</span></h3>
             <p>Answers questions and explains pages, on your terms.</p>
             <ul>
@@ -242,7 +210,7 @@
         <div class="art-stage reveal" aria-hidden="true">
           <div class="mock-win">
             <div class="mw-tabs"><span class="mw-dots"><i></i><i></i><i></i></span><span class="mw-group">Work</span><span class="mw-tab on"><span class="fav" style="--f:#4361EE"></span>example.com</span><span class="mw-tab zz"><span class="fav" style="--f:#8E1626"></span>Resting</span></div>
-            <div class="mw-bar"><span class="mw-url"><span class="mw-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/></svg></span>example.com</span></div>
+            <div class="mw-bar"><span class="mw-url"><span class="mw-shield">{{I_shieldplain}}</span>example.com</span></div>
             <div class="mw-body">
               <div class="pop" style="left:16px;right:auto;">
                 <h5>Site settings</h5>
@@ -273,7 +241,7 @@
             <li><div><b>Quanta PDF built in</b><span>Open, mark up, sign and organise PDFs right in the browser.</span></div></li>
           </ol>
           <a class="more" href="{{L_android}}">More about Quanta for Android {{ARROW}}</a>
-          <p class="platform-note"><span class="chip chip-soon">{{CLOCK}}Coming soon</span> Not in any app store yet. It is in testing now.</p>
+          <p class="platform-note"><span class="chip chip-soon">{{CLOCK}}Coming soon</span> In testing now. It will come to Google Play first.</p>
         </div>
         <div class="art-stage warm reveal" aria-hidden="true">
           <div class="mock-phone">
@@ -311,7 +279,6 @@
               <tr><th scope="row">Ad and tracker blocking</th><td class="own"><span class="yes">{{Y}}Android now, desktop next</span></td><td><span class="yes">{{Y}}Tracking protection</span></td><td><span class="no">{{N}}Abusive ads only</span></td><td><span class="yes">{{Y}}Shields</span></td></tr>
               <tr><th scope="row">AI assistant</th><td class="own">Optional, can run on your own computer</td><td>Optional, online</td><td>Built in, online</td><td>Built in, can use your own model</td></tr>
               <tr><th scope="row">Runs on</th><td class="own">Linux, Android soon</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td><td>Windows, macOS, Linux, Android, iOS</td></tr>
-              <tr><th scope="row">Licence</th><td class="own">GPL-3.0</td><td>MPL-2.0</td><td>Proprietary, built on open-source Chromium</td><td>MPL-2.0</td></tr>
             </tbody>
           </table>
         </div>
@@ -333,6 +300,6 @@
     <!-- ================= CLOSING ================= -->
     <section class="closing reveal" aria-labelledby="closing-title">
       <h2 id="closing-title">Your browser should work for you, not watch you.</h2>
-      <p>Free, open source and made in the open. Start on Linux today.</p>
-      <a class="btn btn-cta btn-lg" href="#download">{{DL}} Download for Linux</a>
+      <p>Coming soon to Linux and Android. Follow along on the roadmap.</p>
+      <a class="btn btn-cta btn-lg" href="{{L_whatsnew}}">See what's coming {{ARROW}}</a>
     </section>

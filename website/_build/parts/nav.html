@@ -13,6 +13,7 @@
                 <li><a href="{{L_pdf}}"{{CUR_pdf}}><img src="{{S_PDF_D}}" alt="" width="32" height="32"><span><b>Quanta PDF</b><small>{{T_m_pdf}}</small></span></a></li>
                 <li><a href="{{L_scan}}"{{CUR_scan}}><img src="{{S_SCAN_D}}" alt="" width="32" height="32"><span><b>Quanta Scan</b><small>{{T_m_scan}}</small></span></a></li>
                 <li><a href="{{L_exciton}}"{{CUR_exciton}}>{{EXMARK}}<span><b>Exciton</b><small>{{T_m_exciton}}</small></span></a></li>
+                <li><a href="{{L_kolapata}}"{{CUR_kolapata}}><img src="{{S_KOLAPATA}}" alt="" width="32" height="32"><span><b>Kolapata</b><small>{{T_m_kolapata}}</small></span></a></li>
                 <li><a href="{{L_download}}"{{CUR_download}}><span class="mi">{{I_save}}</span><span><b>{{T_download}}</b><small>{{T_m_download}}</small></span></a></li>
               </ul>
             </div>
@@ -34,7 +35,7 @@
                 <li><a href="{{L_help}}"{{CUR_help}}><span class="mi">{{I_find}}</span><span><b>{{T_helpcentre}}</b><small>{{T_r_help_d}}</small></span></a></li>
                 <li><a href="{{L_whatsnew}}"{{CUR_whatsnew}}><span class="mi">{{I_bulb}}</span><span><b>{{T_whatsnew}}</b><small>{{T_r_new_d}}</small></span></a></li>
                 <li><a href="{{L_privacy}}"><span class="mi">{{I_shield}}</span><span><b>{{T_privacy}}</b><small>{{T_r_privacy_d}}</small></span></a></li>
-                <li><a href="{{REPO}}"><span class="mi">{{I_link}}</span><span><b>{{T_source}}</b><small>{{T_r_source_d}}</small></span></a></li>
+                <li><a href="{{ORG}}"><span class="mi">{{I_link}}</span><span><b>{{T_source}}</b><small>{{T_r_source_d}}</small></span></a></li>
               </ul>
             </div>
           </li>
@@ -43,12 +44,12 @@
 
       <div class="bar-end">
         <button class="icon-btn" type="button" id="theme" aria-label="{{T_theme}}" data-to-light="{{T_to_light}}" data-to-dark="{{T_to_dark}}">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          {{IC_moon}}
+          {{IC_sun}}
         </button>
         <a class="btn btn-cta btn-sm hide-xs" href="{{L_download}}">{{T_download}}</a>
         <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menus" aria-label="{{T_menu}}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          {{IC_menu}}
         </button>
       </div>
     </div>

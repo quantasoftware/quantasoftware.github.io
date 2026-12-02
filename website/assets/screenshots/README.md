@@ -1,12 +1,6 @@
 Screenshots wanted for redrawing
 ================================
 
-Update 4 Nov 2026: the 19 phone screens (Android, Quanta PDF, Quanta Scan, Exciton) are now
-traced from the Android design file Quanta-v46.html, so they match the design exactly
-(see _build/trace/trace.py). Only the 5 Linux scenes (20-24) still need screenshots.
-Phone screenshots are still welcome once the app ships: if the built app differs from v46,
-send that screen and it is redrawn to match the app.
-
 The site uses drawn screens (_build/parts/art/*.html), not screenshots. Send a
 screenshot of each screen below and the matching drawing is redrawn from it.
 
@@ -39,8 +33,8 @@ Quanta Scan (3)
 16. The review screen (Retake, Crop, Rotate, Filters, Save PDF)         -> scan-review
 
 Exciton on Android (3)
-17. The Exciton sheet, with the Private / Online choice                 -> exciton-sheet
-18. Typing a question with "Use this page" on                           -> exciton-ask
+17. Exciton's home (the orb, "What's next?", the Ask anything pill)     -> exciton-home
+18. Typing a question with the page added                               -> exciton-ask
 19. An answer with its source                                           -> exciton-answer
 
 Linux (5)

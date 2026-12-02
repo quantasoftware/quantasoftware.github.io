@@ -1,18 +1,20 @@
-    <header class="stage page" style="padding-bottom:0;">
-      <div class="wrap split">
-        <div class="hero-grid" style="justify-items:start;text-align:left;">
+    <header class="stage page and-hero">
+      <div class="wrap and-grid">
+        <div class="and-copy">
           <div class="hero-mark"><img src="{{M_QUANTA}}" alt="" width="80" height="80"></div>
           <p class="eyebrow">Quanta for Android</p>
-          <h1 style="max-width:14ch;">Private by default, made for one hand.</h1>
-          <p class="lede">Quanta Shield blocks ads and trackers from the first page you open, private tabs leave nothing behind, and Quanta PDF comes built in.</p>
-          <div class="hero-cta" style="justify-items:start;">
-            <div class="row" style="justify-content:flex-start;">
-              <span class="soon-pill">{{I_phone}} Coming soon</span>
-            </div>
+          <h1>Private by default, made for one hand.</h1>
+          <p class="lede">Quanta Shield blocks ads and trackers from the first page you open, private tabs leave nothing behind, and Quanta PDF, Quanta Scan and Exciton come built in.</p>
+          <div class="and-cta">
+            <span class="play-pill">{{I_play}}<span><small>Coming soon</small><b>Google Play</b></span></span>
             <p class="hero-small">In testing now. It will come to Google Play first.</p>
           </div>
         </div>
-        <div class="phone-stage reveal" aria-hidden="true"><div class="phw s62">{{ART_android-read}}</div></div>
+        <div class="and-fan" aria-hidden="true">
+          <div class="phw s55 f-l">{{ART_android-tabs}}</div>
+          <div class="phw s62 f-c">{{ART_android-read}}</div>
+          <div class="phw s55 f-r">{{ART_android-private}}</div>
+        </div>
       </div>
     </header>
 
@@ -50,11 +52,11 @@
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
-              <span><b>Check every blocked domain</b><span class="d">Each domain, with what it was: a tracker, an ad or a social widget.</span></span>
+              <span><b>Check every blocked domain</b><span class="d">Trackers and ads, listed by the company behind them.</span></span>
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
-              <span><b>Turn it down for one site</b><span class="d">If a site breaks, switch Shield down just there. Everywhere else stays protected.</span></span>
+              <span><b>Turn it down for one site</b><span class="d">If a site breaks, switch Shield off just there, with Undo.</span></span>
             </button>
           </div>
           <div class="demo-stage phones">
@@ -76,11 +78,11 @@
       <div class="wrap">
         <div class="head center reveal">
           <p class="eyebrow">A closer look</p>
-          <h2 id="screens-title">Tabs, private browsing and your data, your way.</h2>
+          <h2 id="screens-title">PDFs, answers and your data, your way.</h2>
         </div>
         <div class="trio">
-          <figure class="reveal"><div class="shelf" aria-hidden="true"><div class="phw s50">{{ART_android-tabs}}</div></div><figcaption><b>Tabs, calmly</b><span>Group related tabs, see real previews, and close any with Undo.</span></figcaption></figure>
-          <figure class="reveal"><div class="shelf" aria-hidden="true"><div class="phw s50">{{ART_android-private}}</div></div><figcaption><b>Private browsing</b><span>Its own colours, and nothing kept once you close it.</span></figcaption></figure>
+          <figure class="reveal"><div class="shelf" aria-hidden="true"><div class="phw s50">{{ART_pdf-home}}</div></div><figcaption><b>Quanta PDF, built in</b><span>Your PDFs and the tools for them, one tap from the menu.</span></figcaption></figure>
+          <figure class="reveal"><div class="shelf" aria-hidden="true"><div class="phw s50">{{ART_exciton-home}}</div></div><figcaption><b>Exciton, when you ask</b><span>Ask anything, or about the page you're on.</span></figcaption></figure>
           <figure class="reveal"><div class="shelf" aria-hidden="true"><div class="phw s50">{{ART_android-delete}}</div></div><figcaption><b>Delete what you choose</b><span>The last hour, today or everything, with a few seconds to undo.</span></figcaption></figure>
         </div>
       </div>
@@ -110,17 +112,17 @@
           <p class="eyebrow">Built in</p>
           <h2 id="family-title">The rest of the family, on your phone.</h2>
         </div>
-        <ul class="roadmap reveal">
-          <li><div><b>Quanta PDF</b><span class="d">Read, mark up, sign and organise PDFs</span></div><a class="more" href="pdf.html">Comes with it {{ARROW}}</a></li>
-          <li><div><b>Quanta Scan</b><span class="d">Turn paper into searchable PDFs with the camera</span></div><a class="more" href="scan.html">In development {{ARROW}}</a></li>
-          <li><div><b>Exciton</b><span class="d">The assistant, online first, and on the phone itself if it runs fast enough</span></div><a class="more" href="exciton.html">In development {{ARROW}}</a></li>
-          <li><div><b>Bangla</b><span class="d">The whole app in Bangla</span></div><span class="chip chip-soon">{{CLOCK}} Planned</span></li>
-        </ul>
+        <div class="fam3">
+          <a class="famc pdf reveal" href="pdf.html"><span class="fm"><img class="theme-light" src="{{S_PDF}}" alt="" width="56" height="56"><img class="theme-dark" src="{{S_PDF_D}}" alt="" width="56" height="56"></span><b>Quanta PDF</b><span>Read, mark up, sign and organise PDFs.</span><em>Built in {{ARROW}}</em></a>
+          <a class="famc scan reveal" href="scan.html"><span class="fm"><img class="theme-light" src="{{S_SCAN}}" alt="" width="56" height="56"><img class="theme-dark" src="{{S_SCAN_D}}" alt="" width="56" height="56"></span><b>Quanta Scan</b><span>Turn paper into searchable PDFs with the camera.</span><em>In development {{ARROW}}</em></a>
+          <a class="famc ex reveal" href="exciton.html"><span class="fm">{{EXMARK}}</span><b>Exciton</b><span>The assistant, online with a model you pick, and on the phone itself.</span><em>In development {{ARROW}}</em></a>
+        </div>
+        <p class="platform-note">The whole app is coming in Bangla too.</p>
       </div>
     </section>
 
     <section class="closing reveal" aria-labelledby="closing-title">
-      <h2 id="closing-title">Not out yet. Start on Linux today.</h2>
-      <p>Quanta for Android is in testing. The Linux version is ready to try now.</p>
-      <a class="btn btn-primary" href="linux.html#install" style="background:#AEBBFF;color:#10154A;">{{DL}} Download for Linux</a>
+      <h2 id="closing-title">Coming to Google Play first.</h2>
+      <p>Quanta for Android is in testing now. See what arrives with it, and what comes next.</p>
+      <a class="btn btn-primary" href="whats-new.html" style="background:#AEBBFF;color:#10154A;">See what's coming {{ARROW}}</a>
     </section>

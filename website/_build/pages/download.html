@@ -1,28 +1,55 @@
     <header class="stage page">
       <div class="wrap hero-grid">
         <p class="eyebrow">Download</p>
-        <h1>Find the Quanta that fits you.</h1>
-        <p class="lede">Quanta runs on Linux today, with Android coming soon. Quanta PDF, Quanta Scan and Exciton come built in.</p>
+        <h1>Get the apps.</h1>
+        <p class="lede">Kolapata is ready to download for Android. Quanta for Linux and Quanta for Android are coming soon.</p>
       </div>
     </header>
 
-    <section class="section" aria-labelledby="platforms-title">
+    <section class="section" id="kolapata" aria-labelledby="now-title">
       <div class="wrap">
-        <h2 id="platforms-title" class="sr-only">Platforms</h2>
+        <div class="head reveal">
+          <p class="eyebrow">Available now</p>
+          <h2 id="now-title">Kolapata for Android.</h2>
+        </div>
+        <div class="kp-dl reveal">
+          <div class="kp-dl-main">
+            <div class="kp-brand"><img src="{{M_KOLAPATA}}" alt="" width="72" height="72"><span><b>Kolapata</b><small>The mess account, clear to everyone</small></span></div>
+            <p>Meals, bazar, deposits and costs for a shared mess, in Bangla and English. The APK is attached to each release on GitHub.</p>
+            <div class="kp-actions">
+              <a class="btn btn-kp" href="{{KOLAPATA_APK}}">{{DL}} Download the APK</a>
+              <a class="more" href="{{L_kolapata}}">More about Kolapata {{ARROW}}</a>
+            </div>
+          </div>
+          <ol class="kp-steps">
+            <li><b>Download the APK</b><span>Open the latest release on your phone and tap the <code>.apk</code> file.</span></li>
+            <li><b>Allow the install</b><span>When Android asks, let your browser install apps, then tap Install.</span></li>
+            <li><b>Sign in with your number</b><span>Use the phone number your mess manager added, and the code they give you.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="platforms-title" style="padding-top:0;">
+      <div class="wrap">
+        <div class="head reveal">
+          <p class="eyebrow">Coming soon</p>
+          <h2 id="platforms-title">Quanta, the independent browser.</h2>
+        </div>
         <div class="fits">
           <article class="fit reveal" data-platform="linux">
             <p class="yours">For this device</p>
             <div class="top"><img src="{{S_QUANTA}}" alt="" width="40" height="40"><h3>Quanta for Linux</h3></div>
-            <p>For 64-bit Ubuntu and other Debian-based systems.</p>
+            <p>For 64-bit Ubuntu and other Debian-based systems. The Linux version is coming soon.</p>
             <div class="actions">
-              <a class="btn btn-primary btn-sm" href="#linux">{{DL}} Download</a>
+              <span class="chip chip-soon">{{CLOCK}} Coming soon</span>
               <a class="more" href="linux.html">Learn more {{ARROW}}</a>
             </div>
           </article>
           <article class="fit reveal" data-platform="android">
             <p class="yours">For this device</p>
             <div class="top"><img src="{{S_QUANTA}}" alt="" width="40" height="40"><h3>Quanta for Android</h3></div>
-            <p>In testing now. It will come to Google Play first, with Quanta Shield and Quanta PDF built in.</p>
+            <p>In testing now. It will come to Google Play first, with Quanta Shield, Quanta PDF, Quanta Scan and Exciton built in.</p>
             <div class="actions">
               <span class="chip chip-soon">{{CLOCK}} Coming soon</span>
               <a class="more" href="android.html">Learn more {{ARROW}}</a>
@@ -39,7 +66,7 @@
         <div class="head reveal" style="margin:clamp(3rem,6vw,4rem) 0 1.5rem;">
           <p class="eyebrow">Built in</p>
           <h2>Included with Quanta.</h2>
-          <p class="lede">You don't download these separately. Each will also be released as its own app later.</p>
+          <p class="lede">They come inside Quanta, so there's nothing extra to download. Each will also be released as its own app later.</p>
         </div>
         <div class="fits">
           <article class="fit reveal">
@@ -54,31 +81,22 @@
           </article>
           <article class="fit reveal">
             <div class="top">{{EXMARK}}<h3>Exciton</h3></div>
-            <p>The assistant that answers on your own computer. In development.</p>
+            <p>The assistant that can answer on your own device. In development.</p>
             <div class="actions"><a class="more" href="exciton.html">Learn more {{ARROW}}</a></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="linux" style="padding-top:0;" aria-labelledby="install-title">
-      <div class="wrap dl-grid">
+    <section class="section" style="padding-top:0;" aria-label="Help and privacy">
+      <div class="wrap help-duo">
         <div class="card reveal">
-          <div class="card-top">
-            <h3 id="install-title">Install Quanta for Linux</h3>
-            <span class="chip chip-ready">{{Y}} {{VERSION}}</span>
-          </div>
-{{INSTALL}}
+          <h3>Need a hand?</h3>
+          <p>See the <a class="link" href="help.html">help centre</a>, or <a class="link" href="{{REPO}}/issues">ask on GitHub</a>.</p>
         </div>
-        <aside class="side" aria-label="Help">
-          <div class="card reveal">
-            <h3>Need a hand?</h3>
-            <p>See the <a class="link" href="./#faq">common questions</a>, or <a class="link" href="{{REPO}}/issues">ask on GitHub</a>.</p>
-          </div>
-          <div class="card reveal">
-            <h3>Your privacy</h3>
-            <p>Quanta sends nothing about you anywhere. The <a class="link" href="privacy.html">privacy notice</a> lists the only traffic it makes.</p>
-          </div>
-        </aside>
+        <div class="card reveal">
+          <h3>Your privacy</h3>
+          <p>Quanta sends nothing about you anywhere. The <a class="link" href="privacy.html">privacy notice</a> explains what each app sends, and where.</p>
+        </div>
       </div>
     </section>

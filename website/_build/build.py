@@ -12,12 +12,13 @@ import pathlib
 import re
 
 # ---------- facts to keep current (one place) ----------
-SITE = 'https://quantasoftware.github.io/'
-REPO = ORG + '/quantasoftware.github.io'
+SITE = 'https://quantasoftware.github.io/'          # Quanta Software's GitHub organization (github.com/quantasoftware)
+ORG = 'https://github.com/quantasoftware'
+REPO = ORG + '/quantasoftware.github.io'              # this website's repository: issues and the security policy
+KOLAPATA_APK = ORG + '/kolapata/releases/latest'     # Kolapata's APK, attached to each GitHub release
 VERSION = '2.0 early preview'                       # the desktop .deb on the releases page
 VERSION_BN = '2.0 আর্লি প্রিভিউ'
 NOINDEX = True                                      # pre-launch: set False on launch day
-BANGLA = False                                      # Bangla pages are kept in _build/pages/bn/ but not built until reviewed
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
@@ -33,57 +34,69 @@ def svg(d, extra=''):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true"{extra}>{d}</svg>'
 
 
-EXMARK = ('<svg class="exmark" viewBox="0 0 24 24" aria-hidden="true"><path class="arcs" d="M2.335 7.181A10.800 10.800 0 0 1 21.665 7.181'
-          'L19.868 8.077A8.792 8.792 0 0 0 4.132 8.077ZM22.049 15.958A10.800 10.800 0 0 1 1.951 15.958L3.820 15.222A8.792 8.792 0 0 0 20.180 15.222Z"/>'
-          '<circle class="core" cx="12" cy="12" r="4.405"/></svg>')
+# Exciton's logo, v128 "The logo, matte" from the Exciton design file: thick matte arcs from azure to indigo,
+# lit from the upper left, and a matte red sphere. Colours come from CSS (--exa/--exb/--exc/--exsh) so the
+# light and dark versions match the design; ids are numbered per page by write().
+_EXARC = ('M20.191,56.100 A40,40 0 0 1 93.922,38.803 L81.032,46.858 A24.8,24.8 0 0 0 35.509,56.100 Z '
+          'M93.922,81.197 A40,40 0 0 1 20.191,63.900 L35.509,63.900 A24.8,24.8 0 0 0 81.032,73.142 Z')
+EXMARK = ('<svg class="exmark" viewBox="15.556 15.556 88.889 88.889" aria-hidden="true"><defs>'
+          '<linearGradient id="exh__N__" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="100" y2="0">'
+          '<stop offset="0" style="stop-color:var(--exa)"/><stop offset=".5" style="stop-color:var(--exb)"/>'
+          '<stop offset="1" style="stop-color:var(--exc)"/></linearGradient>'
+          '<linearGradient id="exv__N__" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="100">'
+          '<stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" style="stop-color:#000;stop-opacity:var(--exsh)"/></linearGradient>'
+          '<radialGradient id="ext__N__" gradientUnits="userSpaceOnUse" cx="60" cy="60" r="40"><stop offset=".62" stop-color="#000" stop-opacity=".16"/>'
+          '<stop offset=".81" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></radialGradient>'
+          '<radialGradient id="exl__N__" gradientUnits="userSpaceOnUse" cx="36" cy="32" r="44"><stop offset="0" stop-color="#fff" stop-opacity=".16"/>'
+          '<stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+          '<radialGradient id="exs__N__" gradientUnits="userSpaceOnUse" cx="52.4" cy="51.64" r="24.32"><stop offset="0" stop-color="#FF5A66"/>'
+          '<stop offset=".46" stop-color="#E61B2F"/><stop offset=".93" stop-color="#A10216"/><stop offset="1" stop-color="#85010C"/></radialGradient></defs>'
+          + ''.join(f'<path d="{_EXARC}" fill="url(#ex{g}__N__)"/>' for g in 'hvtl')
+          + '<circle cx="60" cy="60" r="15.2" fill="url(#exs__N__)"/></svg>')
 
-# small line icons for the feature cards (24px grid, drawn with the card's colour)
-ICONS = {
-    'sleep': '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-    'tabs': '<path d="M3 9h7l2-3h9v13H3z"/><path d="M3 9v10"/>',
-    'shield': '<path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    'popup': '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 13l4 4M14 13l-4 4"/>',
-    'palette': '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-1.4-1.2-1.6-1.2-3s1-2 2.4-2H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
-    'undo': '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
-    'grid': '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
-    'private': '<path d="M3 13c0-4 4-6.5 9-6.5s9 2.5 9 6.5"/><circle cx="8" cy="15.5" r="3"/><circle cx="16" cy="15.5" r="3"/><path d="M11 15.5h2"/>',
-    'bars': '<rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M8 6h8M8 18h8"/>',
-    'lock': '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
-    'link': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-    'trash': '<path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13"/>',
-    'access': '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5l-3 6M12 14.5l3 6"/>',
-    'find': '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
-    'book': '<path d="M4 5.5c3-1.5 5.5-1.5 8 0v14c-2.5-1.5-5-1.5-8 0z"/><path d="M12 5.5c2.5-1.5 5-1.5 8 0v14c-3-1.5-5.5-1.5-8 0"/>',
-    'pen': '<path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/>',
-    'sign': '<path d="M3 19c2-3 4-9 6-9s-1 8 1.5 8 3-5 5-5 1 3 2.5 3H21"/>',
-    'pages': '<rect x="4" y="3.5" width="10" height="13" rx="2"/><path d="M10 7.5h8.5a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H11a1.5 1.5 0 0 1-1.5-1.5"/>',
-    'merge': '<path d="M6 3v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3M12 14v7M8.5 17.5L12 21l3.5-3.5"/>',
-    'compress': '<path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/>',
-    'image': '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20 16l-5-5-8 8"/>',
-    'home': '<path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/>',
-    'corners': '<path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5"/>',
-    'kinds': '<rect x="3.5" y="5" width="7.5" height="10" rx="1.5"/><rect x="13" y="5" width="7.5" height="10" rx="1.5"/><path d="M6 19h12"/>',
-    'crop': '<path d="M7 3v13a1 1 0 0 0 1 1h13"/><path d="M3 7h13a1 1 0 0 1 1 1v13"/>',
-    'text': '<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>',
-    'save': '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
-    'phone': '<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18h2"/>',
-    'chip': '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21"/>',
-    'eye': '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
-    'quote': '<path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/><path d="M9 10h6"/>',
-    'nosave': '<path d="M4 4l16 16"/><path d="M8 4.5h8.5L19.5 7.5V16M19 19.5H5V5"/>',
-    'bulb': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
-    'mic': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
-    'hand': '<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7.5-6.5 7.5-2.5 0-4-1.5-5.5-3.5l-2-3a1.5 1.5 0 0 1 2.5-1.7L8 14"/>',
-    'engine': '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5M12 3.5C9.5 6 8.5 9 8.5 12s1 6 3.5 8.5"/>',
+# Lucide icons (lucide.dev, ISC licence), copied into _build/lucide/ so the build needs no network.
+# Every icon on the site comes from here, by Lucide name.
+LUCIDE = HERE / 'lucide'
+
+
+def lucide(name):
+    t = (LUCIDE / f'{name}.svg').read_text()
+    return re.sub(r'\s+', ' ', t[t.index('>', t.index('<svg')) + 1:t.rindex('</svg>')]).strip()
+
+
+ICON_NAMES = {
+    # feature cards
+    'sleep': 'moon', 'tabs': 'layers', 'shield': 'shield-check', 'popup': 'app-window', 'palette': 'palette',
+    'undo': 'undo-2', 'grid': 'layout-grid', 'private': 'glasses', 'bars': 'smartphone', 'lock': 'lock',
+    'link': 'link', 'trash': 'trash-2', 'access': 'accessibility', 'find': 'search', 'book': 'book-open',
+    'pen': 'pen-line', 'sign': 'signature', 'pages': 'files', 'merge': 'merge', 'compress': 'shrink',
+    'image': 'image', 'home': 'house', 'corners': 'scan', 'kinds': 'copy', 'crop': 'crop', 'text': 'scan-text',
+    'save': 'download', 'phone': 'smartphone', 'chip': 'cpu', 'eye': 'eye', 'quote': 'message-square-quote',
+    'nosave': 'ghost', 'bulb': 'lightbulb', 'mic': 'mic', 'hand': 'hand', 'engine': 'globe',
+    # inside the drawn app screens
+    'back': 'arrow-left', 'dots': 'ellipsis-vertical', 'plus': 'plus', 'share': 'share-2', 'bookmark': 'bookmark',
+    'x': 'x', 'chev': 'chevron-right', 'chevl': 'chevron-left', 'chevd': 'chevron-down', 'chevu': 'chevron-up',
+    'highlight': 'highlighter', 'underline': 'underline', 'strike': 'strikethrough', 'comment': 'message-square',
+    'gallery': 'images', 'flashoff': 'zap-off', 'retake': 'camera', 'rotate': 'rotate-cw', 'filter': 'blend',
+    'send': 'arrow-up', 'history': 'history', 'gear': 'settings', 'doc': 'file-text', 'folder': 'folder-open',
+    'docplus': 'file-plus-2', 'organise': 'file-stack', 'check': 'check', 'block': 'ban', 'ext': 'external-link',
+    'tabsq': 'square', 'reader': 'book-open-text', 'pagesicon': 'copy', 'cookie': 'cookie', 'pin': 'map-pin',
+    'mono': 'square', 'quit': 'log-out', 'image2': 'image', 'star': 'star', 'sig': 'signature', 'textedit': 'type',
+    'grid4': 'layout-grid', 'lockfill': 'lock', 'menu': 'menu', 'ghost': 'ghost', 'talk': 'audio-lines',
+    'camera': 'camera', 'pencil': 'square-pen', 'globe': 'globe', 'sparkles': 'sparkles', 'monitor': 'monitor',
+    'help': 'circle-help', 'bug': 'bug', 'lifebuoy': 'life-buoy', 'news': 'newspaper', 'rocket': 'rocket',
+    'clock': 'clock', 'scanline': 'scan-line', 'filelock': 'file-lock-2', 'arrowr': 'arrow-right', 'badge': 'badge-check',
+    'sliders': 'sliders-horizontal', 'filepen': 'file-pen', 'shieldplain': 'shield', 'sun': 'sun', 'moonicon': 'moon',
+    'play': 'play', 'calc': 'calculator', 'copy': 'copy', 'thumbsup': 'thumbs-up', 'refresh': 'refresh-cw', 'shareios': 'share',
 }
+ICONS = {k: lucide(v) for k, v in ICON_NAMES.items()}
 
-YES = svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')
-NO = svg('<path d="M7 7l10 10M17 7L7 17"/>')
-CLOCK = svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')
-ARROW = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
-         'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>')
-DOWNLOAD_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
-                 'stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>')
+YES = svg(lucide('check'))
+NO = svg(lucide('x'))
+CLOCK = svg(lucide('clock'))
+STROKED = ' fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'
+ARROW = svg(lucide('arrow-right'), STROKED)
+DOWNLOAD_ICON = svg(lucide('download'), STROKED)
 
 VALUES = {
     '{{F400}}': uri('geist-400.woff2', 'font/woff2'),
@@ -95,77 +108,45 @@ VALUES = {
     '{{M_PDF_D}}': uri('mark-pdfDark.webp', 'image/webp'),
     '{{M_SCAN}}': uri('mark-scan.webp', 'image/webp'),
     '{{M_SCAN_D}}': uri('mark-scanDark.webp', 'image/webp'),
+    '{{M_KOLAPATA}}': uri('mark-kolapata.webp', 'image/webp'),
+    '{{S_KOLAPATA}}': uri('mark-kolapata-sm.webp', 'image/webp'),
     '{{S_QUANTA}}': uri('mark-quanta-sm.webp', 'image/webp'),
     '{{S_PDF}}': uri('mark-pdf-sm.webp', 'image/webp'),
     '{{S_PDF_D}}': uri('mark-pdfDark-sm.webp', 'image/webp'),
     '{{S_SCAN}}': uri('mark-scan-sm.webp', 'image/webp'),
     '{{S_SCAN_D}}': uri('mark-scanDark-sm.webp', 'image/webp'),
     '{{EXMARK}}': EXMARK,
-    '{{CHEV}}': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    '{{EXORB}}': uri('exciton-orb.webp', 'image/webp'),
+    # Kolapata's screens, captured in English from its design canvas (prototype v6)
+    **{'{{KP_' + f.stem + '}}': uri('kp/' + f.name, 'image/webp') for f in sorted((HERE / 'src' / 'kp').glob('*.webp'))},
+    '{{CHEV}}': svg(lucide('chevron-down'), STROKED),
+    '{{IC_moon}}': svg(lucide('moon'), ' class="icon-moon"' + STROKED.replace('2.2', '2')),
+    '{{IC_sun}}': svg(lucide('sun'), ' class="icon-sun"' + STROKED.replace('2.2', '2')),
+    '{{IC_menu}}': svg(lucide('menu'), STROKED.replace('2.2', '2')),
     '{{Y}}': YES, '{{N}}': NO, '{{CLOCK}}': CLOCK, '{{ARROW}}': ARROW, '{{DL}}': DOWNLOAD_ICON,
-    '{{SITE}}': SITE, '{{REPO}}': REPO, '{{VERSION}}': VERSION, '{{VERSION_BN}}': VERSION_BN,
+    '{{SITE}}': SITE, '{{REPO}}': REPO, '{{ORG}}': ORG, '{{KOLAPATA_APK}}': KOLAPATA_APK, '{{VERSION}}': VERSION, '{{VERSION_BN}}': VERSION_BN,
 }
-# extra icons used inside the drawn app screens (24px grid, outline)
-ICONS.update({
-    'back': '<path d="M19 12H5M11 6l-6 6 6 6"/>',
-    'dots': '<circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/>',
-    'plus': '<path d="M12 5v14M5 12h14"/>',
-    'share': '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>',
-    'bookmark': '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>',
-    'x': '<path d="M6 6l12 12M18 6L6 18"/>',
-    'chev': '<path d="M9 6l6 6-6 6"/>',
-    'chevl': '<path d="M15 6l-6 6 6 6"/>',
-    'chevd': '<path d="M6 9l6 6 6-6"/>',
-    'chevu': '<path d="M6 15l6-6 6 6"/>',
-    'highlight': '<path d="M14 4l6 6-8 8H6v-6z"/><path d="M4 21h16"/>',
-    'underline': '<path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/>',
-    'strike': '<path d="M16.5 6.5C15.5 5 14 4.5 12 4.5c-2.6 0-4.5 1.4-4.5 3.4 0 1.7 1.2 2.6 3.2 3.1M4 12h16M8 16.5c.8 1.6 2.4 3 4.5 3 2.7 0 4.5-1.5 4.5-3.6"/>',
-    'comment': '<path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/><path d="M9 9.5h6M9 12.5h4"/>',
-    'gallery': '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20 16l-5-5-8 8"/>',
-    'flashoff': '<path d="M13 3L5 13h6l-1 8 4.5-5.5M15.5 12.5L19 9h-5M3 3l18 18"/>',
-    'retake': '<rect x="3.5" y="6.5" width="17" height="13" rx="3"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/><circle cx="12" cy="13" r="3.5"/>',
-    'rotate': '<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
-    'filter': '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 7.5l4.5 4.5M12 12.5l4.5 4.5"/>',
-    'send': '<path d="M12 19V5M6 11l6-6 6 6"/>',
-    'history': '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/>',
-    'gear': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
-    'doc': '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>',
-    'folder': '<path d="M3.5 7a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
-    'docplus': '<path d="M6 3.5h8l4 4v13H6z"/><path d="M12 10.5v6M9 13.5h6"/>',
-    'organise': '<rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="9" rx="1.5"/><path d="M7 16v4.5M17 16v4.5M4.5 18.5L7 21l2.5-2.5M14.5 18.5L17 21l2.5-2.5"/>',
-    'check': '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    'block': '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
-    'ext': '<path d="M14 4.5h5.5V10M19.5 4.5L11 13M17 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10"/>',
-    'tabsq': '<rect x="5" y="5" width="14" height="14" rx="3"/>',
-    'reader': '<path d="M5 5.5h14M5 9.5h14M5 13.5h9M5 17.5h11"/>',
-    'pagesicon': '<rect x="7" y="3.5" width="12" height="15" rx="2"/><path d="M4.5 7v12a2 2 0 0 0 2 2h9"/>',
-    'cookie': '<path d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 3.5 3.5 3 3 0 0 0 5.5 5.5z"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="15" r=".8"/><circle cx="9" cy="15.5" r=".8"/>',
-    'pin': '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
-    'mono': '<path d="M5 5h14v14H5z"/>',
-    'quit': '<rect x="3.5" y="5" width="11" height="14" rx="2"/><path d="M18 9l3 3-3 3M21 12h-9"/>',
-    'image2': '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M20 16l-5-5-8 8"/>',
-    'star': '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>',
-    'sig': '<path d="M3 17c2-3 4-9 6-9s-1 8 1.5 8 3-5 5-5 1 3 2.5 3H21"/>',
-    'textedit': '<path d="M4 7V5h11v2M9.5 5v12M7 17h5M15 14l4-4 2 2-4 4h-2z"/>',
-    'grid4': '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
-    'lockfill': '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
-})
 VALUES.update({'{{I_' + k + '}}': svg(v) for k, v in ICONS.items()})
 # drawn app screens: _build/parts/art/<name>.html becomes {{ART_<name>}}
+# every phone gets Android's status bar: the time, signal, Wi-Fi and battery
+SBAR = ('<div class="sbar" aria-hidden="true"><span>9:30</span><span class="sbi">'
+        + ''.join(svg(lucide(n)) for n in ('signal', 'wifi', 'battery-full')) + '</span></div>')
 for art in sorted((HERE / 'parts' / 'art').glob('*.html')):
-    VALUES['{{ART_' + art.stem + '}}'] = art.read_text().rstrip()
+    t = art.read_text().rstrip()
+    t = re.sub(r'(<div class="scr[^"]*">)', lambda m: m.group(1) + SBAR, t, count=1)
+    VALUES['{{ART_' + art.stem + '}}'] = t
 
 
 # ---------- pages: (file, title, description, social title) per language ----------
 PAGES = {
     'en': [
         ('index.html', 'Quanta — the independent browser, with PDF, Scan and Exciton built in',
-         'Quanta is a free, independent browser for Linux, with Android coming soon. Nothing about you leaves your device, '
+         'Quanta is an independent browser for Linux and Android, both coming soon. Nothing about you leaves your device, '
          'and PDF tools, a document scanner and the Exciton assistant are built right in.',
          "Quanta — browse freely, keep what's yours"),
-        ('linux.html', 'Quanta for Linux — made for your desktop',
+        ('linux.html', 'Quanta for Linux — made for your desktop, coming soon',
          'Quanta 2.0 for Ubuntu and other Debian-based systems: tabs that rest, your rules for every site, pop-ups only '
-         'when you click, and a look that follows GNOME.', 'Quanta for Linux'),
+         'when you click, and a look that follows GNOME. Coming soon.', 'Quanta for Linux'),
         ('android.html', 'Quanta for Android — private by default, coming soon',
          'Quanta for Android blocks ads and trackers with Quanta Shield, keeps private tabs private and comes with '
          'Quanta PDF built in. In testing now.', 'Quanta for Android'),
@@ -178,14 +159,19 @@ PAGES = {
         ('exciton.html', 'Exciton — the assistant that answers to you',
          'Exciton is the assistant inside Quanta: private answers on your own computer, or online with your own '
          'choice of model. It reads a page only when you ask. In development.', 'Exciton'),
-        ('download.html', 'Download Quanta — find the Quanta that fits you',
-         'Get Quanta for Linux today. Quanta for Android is coming soon, with Quanta PDF, Quanta Scan and Exciton '
-         'built in.', 'Download Quanta'),
+        ('download.html', 'Download — Quanta Software',
+         'Download Kolapata for Android. Quanta for Linux and Quanta for Android are coming soon, with Quanta PDF, '
+         'Quanta Scan and Exciton built in.', 'Download from Quanta Software'),
+        ('kolapata.html', 'Kolapata — the mess account, clear to everyone',
+         'Kolapata keeps a shared mess\'s meals, bazar, deposits and costs in one place, so every member sees the same '
+         'numbers. In Bangla and English, for Android.', 'Kolapata'),
         ('whats-new.html', "What's new in Quanta",
          'The highlights of each Quanta release, in plain words.', "What's new in Quanta"),
         ('help.html', 'Quanta help — how can we help?',
-         'Common tasks for Quanta for Linux, Quanta for Android and Quanta PDF, and answers to general questions.',
+         'Common tasks for Quanta for Linux, Quanta for Android, Quanta PDF and Kolapata, and answers to general questions.',
          'Quanta help'),
+        ('privacy.html', 'Privacy notice — Quanta', 'What Quanta and this website collect: nothing about you.', 'Quanta privacy notice'),
+        ('404.html', 'Page not found — Quanta', 'That page does not exist.', 'Page not found'),
     ],
     'bn': [
         ('index.html', 'Quanta — স্বাধীন ব্রাউজার, PDF, Scan আর Exciton ভেতরেই',
@@ -216,8 +202,10 @@ PAGES = {
     ],
 }
 LANG_NAMES = {'en': 'English', 'bn': 'বাংলা'}
-if not BANGLA:
-    PAGES = {'en': PAGES['en']}
+# GitHub Pages serves 404.html for any missing address, at any depth, so its links must start from the
+# site's root. Opened from disk the page keeps its plain relative links.
+BASE_404 = ('\n  <script>if (/^https?:$/.test(location.protocol)) document.write(\'<base hr\' + \'ef="'
+            + SITE.split('github.io', 1)[1] + '">\');</script>')
 
 # ---------- link-preview images per product (assets/og-<key>[.bn].png) ----------
 # JPEG, so previews stay small enough for WhatsApp and Messenger.
@@ -247,6 +235,11 @@ OG = {
                      'Finds the page, takes the photo and makes a searchable PDF. Nothing is uploaded.'),
                  bn=('Quanta Scan', 'কাগজ ঢুকবে, পরিষ্কার PDF বেরোবে।',
                      'পাতা খুঁজে নেয়, ছবি তোলে, বানায় খোঁজা যায় এমন PDF। কিছুই আপলোড হয় না।')),
+    'kolapata': dict(bg='#08301F', glow='rgba(22,141,100,.55)', glow2='rgba(143,217,179,.25)', mark='<img src="{{M_KOLAPATA}}" alt="" style="border-radius:18px">',
+                     art='<div class="phw" style="--s:.74">{{ART_kp-home}}</div>',
+                     en=('Kolapata · from Quanta Software', 'The mess account, clear to everyone.',
+                         'Meals, bazar, deposits and costs for a shared mess, in Bangla and English.'),
+                     bn=('Kolapata', 'মেসের হিসাব, সবার কাছে পরিষ্কার।', 'মিল, বাজার, জমা আর খরচ, এক জায়গায়।')),
     'exciton': dict(bg='#02183B', glow='rgba(3,90,254,.55)', glow2='rgba(61,123,255,.25)', mark='{{EXMARK}}',
                     art='<div class="phw" style="--s:.74">{{ART_exciton-answer}}</div>',
                     en=("Exciton, Quanta's assistant", 'An assistant that answers to you.',
@@ -265,21 +258,21 @@ def og_file(key, lang):
 STRINGS = {
     'en': dict(nav_label='Main', help='Help', theme='Switch colour theme', to_light='Switch to light theme',
                to_dark='Switch to dark theme', download='Download', skip='Skip to content',
-               about='The independent browser, with PDF, Scan and Exciton built in. Free software, made in the open.',
+               about='Quanta Software makes the Quanta browser, with PDF, Scan and Exciton built in, and Kolapata for shared messes.',
                language='Language', products='Products', helpcol='Help', helpcentre='Help centre',
                requirements='System requirements', bug='Report a bug', security='Report a security issue',
-               project='Project', whatsnew="What's new", source='Source code', licence='Licence',
-               privacy='Privacy notice', copyright='&copy; 2026 the Quanta contributors. Free software under GPL-3.0.',
+               project='Project', whatsnew="What's new", source='GitHub', licence='Licence',
+               privacy='Privacy notice', copyright='&copy; 2026 Quanta Software.',
                nocookies='This site sets no cookies and runs no analytics.',
                why='Why Quanta', resources='Resources', menu='Menu',
-               m_linux='Available now for Ubuntu and Debian', m_android='Private by default, coming soon',
+               m_linux='For Ubuntu and Debian, coming soon', m_android='Private by default, coming soon',
                m_pdf='Read, mark up and sign PDFs', m_scan='Paper in, clean PDF out', m_exciton='An assistant that answers to you',
-               m_download='Find the Quanta that fits you',
+               m_download='Kolapata now, Quanta coming soon', m_kolapata='The mess account, clear to everyone',
                w_privacy='Privacy by design', w_privacy_d='Nothing about you leaves your device',
                w_builtin='Built in', w_builtin_d='PDF, Scan and Exciton inside Quanta',
                w_compare='Compare', w_compare_d='Quanta next to Firefox, Chrome and Brave',
                r_help_d='Common tasks and answers', r_new_d='Highlights of each release',
-               r_privacy_d='What the apps and this site collect', r_source_d='Quanta is free and open source'),
+               r_privacy_d='What the apps and this site collect', r_source_d='Quanta Software on GitHub'),
     'bn': dict(nav_label='প্রধান মেনু', help='সাহায্য', theme='রঙের থিম বদলান', to_light='হালকা থিমে যান',
                to_dark='গাঢ় থিমে যান', download='ডাউনলোড', skip='মূল লেখায় যান',
                about='স্বাধীন ব্রাউজার — PDF, Scan আর Exciton ভেতরেই। ফ্রি সফটওয়্যার, খোলাখুলিভাবে তৈরি।',
@@ -290,7 +283,7 @@ STRINGS = {
                nocookies='এই সাইট কোনো কুকি রাখে না, কোনো অ্যানালিটিক্সও চালায় না।',
                why='কেন Quanta', resources='রিসোর্স', menu='মেনু',
                m_linux='এখনই Ubuntu ও Debian-এর জন্য', m_android='শুরু থেকেই প্রাইভেট, শিগগিরই আসছে',
-               m_pdf='PDF পড়ুন, দাগ দিন, সই করুন', m_scan='কাগজ থেকে পরিষ্কার PDF', m_exciton='যে সহকারী আপনার কথা শোনে',
+               m_pdf='PDF পড়ুন, দাগ দিন, সই করুন', m_scan='কাগজ থেকে পরিষ্কার PDF', m_kolapata='মেসের হিসাব, সবার কাছে পরিষ্কার', m_exciton='যে সহকারী আপনার কথা শোনে',
                m_download='আপনার জন্য ঠিক যে Quanta',
                w_privacy='নকশাতেই গোপনীয়তা', w_privacy_d='আপনার কোনো তথ্য ডিভাইসের বাইরে যায় না',
                w_builtin='ভেতরেই সব', w_builtin_d='Quanta-র ভেতরেই PDF, Scan আর Exciton',
@@ -298,7 +291,7 @@ STRINGS = {
                r_help_d='সাধারণ কাজ আর উত্তর', r_new_d='প্রতিটি রিলিজের মূল কথা',
                r_privacy_d='অ্যাপ আর এই সাইট কী সংগ্রহ করে', r_source_d='Quanta ফ্রি ও ওপেন সোর্স'),
 }
-LINK_KEYS = ['index', 'linux', 'android', 'pdf', 'scan', 'exciton', 'download', 'whatsnew', 'help', 'privacy']
+LINK_KEYS = ['index', 'linux', 'android', 'pdf', 'scan', 'exciton', 'kolapata', 'download', 'whatsnew', 'help', 'privacy']
 FILE_OF = {'index': 'index.html', 'whatsnew': 'whats-new.html', 'privacy': 'privacy.html'}
 
 
@@ -319,13 +312,15 @@ def page_url(lang, file):
     return SITE + ('' if lang == 'en' else lang + '/') + ('' if file == 'index.html' else file)
 
 
+# The site is English only for now. The Bangla pages stay in _build/pages/bn/ for later:
+# add 'bn' here to publish them again (the footer's language switch comes back with them).
+BUILD_LANGS = ['en']
+PAGES = {k: v for k, v in PAGES.items() if k in BUILD_LANGS}
 available = {lang: {f for f, *_ in pages} for lang, pages in PAGES.items()}
 
 layout = (PARTS / 'layout.html').read_text()
 nav = (PARTS / 'nav.html').read_text()
 footer = (PARTS / 'footer.html').read_text()
-if len(PAGES) == 1:
-    footer = re.sub(r'\s*<nav class="langs".*?</nav>', '', footer, flags=re.S)
 css = (HERE / 'site.css').read_text()
 js = (PARTS / 'site.js').read_text()
 jsonld = '  <script type="application/ld+json">\n' + (PARTS / 'jsonld.json').read_text() + '  </script>'
@@ -378,17 +373,13 @@ def dedupe_images(html):
 def write(path, text):
     if path.endswith('.html'):
         text = dedupe_images(text)
+        n = iter(range(1, 10_000))
+        text = re.sub(r'<svg class="exmark".*?</svg>', lambda m: m.group(0).replace('__N__', str(next(n))), text, flags=re.S)
     out = OUT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
     print(f"{path:16} {len(text) // 1024:4} KB")
 
-
-if not BANGLA:
-    import shutil
-    shutil.rmtree(OUT / 'bn', ignore_errors=True)
-    for old in (OUT / 'assets').glob('og-*.bn.jpg'):
-        old.unlink()
 
 for lang, pages in PAGES.items():
     T = STRINGS[lang]
@@ -415,7 +406,7 @@ for lang, pages in PAGES.items():
             alternates = []
 
         page_nav = nav
-        for k in ['linux', 'android', 'pdf', 'scan', 'exciton', 'download', 'help', 'whatsnew']:
+        for k in ['linux', 'android', 'pdf', 'scan', 'exciton', 'kolapata', 'download', 'help', 'whatsnew']:
             page_nav = page_nav.replace('{{CUR_' + k + '}}', ' aria-current="page"' if k == key else '')
         src = HERE / 'pages' / ('' if lang == 'en' else lang) / name
         if lang != 'en':
@@ -427,14 +418,17 @@ for lang, pages in PAGES.items():
                    .replace('{{INSTALL}}', part('install.html', lang))
                    .replace('{{FAQ}}', part('faq.html', lang)))
         html = (layout
-                .replace('{{NOINDEX}}', '  <meta name="robots" content="noindex, nofollow">' if NOINDEX else '')
+                .replace('{{NOINDEX}}', ('  <meta name="robots" content="noindex, nofollow">' if NOINDEX else '')
+                          + (BASE_404 if name == '404.html' else ''))
                 .replace('{{LANG}}', lang).replace('{{KEY}}', key).replace('{{ALTERNATES}}', '\n'.join(alternates))
                 .replace('{{TITLE}}', title).replace('{{DESC}}', desc).replace('{{OG_TITLE}}', og)
                 .replace('{{CANON}}', page_url(lang, name)).replace('{{OG_IMG}}', og_file(key, lang))
                 .replace('{{JSONLD}}', jsonld if (name == 'index.html' and lang == 'en') else '')
                 .replace('{{CSS}}', css).replace('{{NAV}}', page_nav).replace('{{FOOTER}}', footer)
                 .replace('{{JS}}', js).replace('{{CONTENT}}', content)
-                .replace('{{LANG_LINKS}}', '\n            '.join(lang_links)))
+                .replace('{{LANGS_NAV}}', '' if len(PAGES) < 2 else
+                          '          <nav class="langs" aria-label="{{T_language}}">\n            ' + svg(lucide('globe'), STROKED.replace('2.2', '1.9'))
+                          + '\n            ' + '\n            '.join(lang_links) + '\n          </nav>\n'))
         for k, v in links.items():
             html = html.replace(k, v)
         for k, v in T.items():
@@ -442,25 +436,8 @@ for lang, pages in PAGES.items():
         html = html.replace('{{R}}', R)
         write(('' if lang == 'en' else lang + '/') + name, fill(html))
 
-# ---------- privacy and 404 share the simple text shell ----------
-shell = (HERE / 'page_template.html').read_text()
-if not NOINDEX:
-    shell = shell.replace('  <meta name="robots" content="noindex, nofollow">\n', '')
-
-
-def text_page(name, title, desc, body, meta):
-    html = shell.replace('{{TITLE}}', title).replace('{{DESC}}', desc).replace('{{BODY}}', body).replace('{{META}}', meta)
-    write(name, fill(html))
-
-
-text_page('privacy.html', 'Privacy notice', 'What Quanta and this website collect: nothing about you.',
-          (HERE / 'pages' / 'privacy.body.html').read_text(),
-          f'Last updated October 2026. Questions or corrections: <a href="{REPO}/issues">open an issue on GitHub</a>.')
-text_page('404.html', 'Page not found', 'That page does not exist.', (HERE / 'pages' / '404.body.html').read_text(),
-          f'If a link on this site sent you here, please <a href="{REPO}/issues">report it</a>.')
-
 # ---------- crawler files ----------
-urls = [page_url(lang, f) for lang, pages in PAGES.items() for f, *_ in pages] + [SITE + 'privacy.html']
+urls = [page_url(lang, f) for lang, pages in PAGES.items() for f, *_ in pages if f != '404.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', ("User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n"))
@@ -487,7 +464,7 @@ if os.environ.get('QUANTA_OG'):
       body::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 75% at 8% 0%,var(--g1),transparent 70%),radial-gradient(50% 60% at 96% 30%,var(--g2),transparent 70%)}
       .c{position:absolute;left:80px;top:76px;width:620px}
       .m img,.m .exmark{width:76px;height:76px;display:block}
-      .m .exmark .arcs{fill:#E3E9F7}.m .exmark .core{fill:#3D7BFF}
+      .m .exmark{--exa:#00AAFF;--exb:#0462FD;--exc:#1B06D1;--exsh:.16}
       .e{margin:30px 0 0;font-size:21px;font-weight:600;color:rgba(244,245,255,.72)}
       h1{margin:12px 0 0;font-size:58px;line-height:1.06;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
       .l{margin:22px 0 0;font-size:24px;line-height:1.4;color:rgba(244,245,255,.78);max-width:560px}

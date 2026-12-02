@@ -6,9 +6,9 @@
 
   <!-- PRE-LAUNCH: keeps search engines away. Remove NOINDEX in _build/build.py on launch day. -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Quanta for Linux — made for your desktop</title>
-  <meta name="description" content="Quanta 2.0 for Ubuntu and other Debian-based systems: tabs that rest, your rules for every site, pop-ups only when you click, and a look that follows GNOME.">
-  <link rel="canonical" href="https://mehedi-hasan29.github.io/quanta/linux.html">
+  <title>Quanta for Linux — made for your desktop, coming soon</title>
+  <meta name="description" content="Quanta 2.0 for Ubuntu and other Debian-based systems: tabs that rest, your rules for every site, pop-ups only when you click, and a look that follows GNOME. Coming soon.">
+  <link rel="canonical" href="https://quantasoftware.github.io/linux.html">
 
   <meta name="theme-color" content="#F6F6FB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0E0F1A" media="(prefers-color-scheme: dark)">
@@ -16,9 +16,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quanta">
   <meta property="og:title" content="Quanta for Linux">
-  <meta property="og:description" content="Quanta 2.0 for Ubuntu and other Debian-based systems: tabs that rest, your rules for every site, pop-ups only when you click, and a look that follows GNOME.">
-  <meta property="og:url" content="https://mehedi-hasan29.github.io/quanta/linux.html">
-  <meta property="og:image" content="https://mehedi-hasan29.github.io/quanta/assets/og-linux.jpg">
+  <meta property="og:description" content="Quanta 2.0 for Ubuntu and other Debian-based systems: tabs that rest, your rules for every site, pop-ups only when you click, and a look that follows GNOME. Coming soon.">
+  <meta property="og:url" content="https://quantasoftware.github.io/linux.html">
+  <meta property="og:image" content="https://quantasoftware.github.io/assets/og-linux.jpg">
   <meta property="og:image:alt" content="Quanta for Linux">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -50,7 +50,8 @@
       --accent: #4361EE; --accent-hover: #3651D6; --accent-ink: #FFFFFF; --accent-tint: #E8ECFE;
       --c-pdf: #8E1626; --c-pdf-tint: #FBECEC;
       --c-scan: #06566A; --c-scan-tint: #E3F3F5;
-      --c-ex: #035AFE; --c-ex-tint: #E6ECFA; --ex-arc: #02183B; --ex-core: #035AFE;
+      --c-ex: #035AFE; --c-ex-tint: #E6ECFA; --ex-arc: #02183B; --ex-core: #035AFE; --exa: #0A86FF; --exb: #0446F2; --exc: #1A08C4; --exsh: .36;
+      --c-kp: #0F6E4F; --c-kp-tint: #E2F1E8;
       --shadow: 0 1px 2px rgba(20, 21, 43, .05), 0 12px 32px -18px rgba(20, 21, 43, .28);
       --show-light: block; --show-dark: none;
       color-scheme: light;
@@ -63,7 +64,8 @@
         --accent: #AEBBFF; --accent-hover: #C3CDFF; --accent-ink: #10154A; --accent-tint: #1F2550;
         --c-pdf: #F2645A; --c-pdf-tint: #2A171C;
         --c-scan: #1FC1C4; --c-scan-tint: #10272C;
-        --c-ex: #6F9BFF; --c-ex-tint: #1D2742; --ex-arc: #E3E9F7; --ex-core: #3D7BFF;
+        --c-ex: #6F9BFF; --c-ex-tint: #1D2742; --ex-arc: #E3E9F7; --ex-core: #3D7BFF; --exa: #00AAFF; --exb: #0462FD; --exc: #1B06D1; --exsh: .16;
+        --c-kp: #5CCB98; --c-kp-tint: #16291F;
         --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 36px -18px rgba(0, 0, 0, .7);
         --show-light: none; --show-dark: block;
         color-scheme: dark;
@@ -76,7 +78,8 @@
       --accent: #AEBBFF; --accent-hover: #C3CDFF; --accent-ink: #10154A; --accent-tint: #1F2550;
       --c-pdf: #F2645A; --c-pdf-tint: #2A171C;
       --c-scan: #1FC1C4; --c-scan-tint: #10272C;
-      --c-ex: #6F9BFF; --c-ex-tint: #1D2742; --ex-arc: #E3E9F7; --ex-core: #3D7BFF;
+      --c-ex: #6F9BFF; --c-ex-tint: #1D2742; --ex-arc: #E3E9F7; --ex-core: #3D7BFF; --exa: #00AAFF; --exb: #0462FD; --exc: #1B06D1; --exsh: .16;
+      --c-kp: #5CCB98; --c-kp-tint: #16291F;
       --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 36px -18px rgba(0, 0, 0, .7);
       --show-light: none; --show-dark: block;
       color-scheme: dark;
@@ -118,8 +121,8 @@
     .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
     .link { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
     .link:hover { color: var(--accent-hover); }
-    .theme-light { display: var(--show-light); }
-    .theme-dark { display: var(--show-dark); }
+    .theme-light { display: var(--show-light) !important; }   /* beats component rules such as .pick img */
+    .theme-dark { display: var(--show-dark) !important; }
 
     /* ---------- Buttons and chips ---------- */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px; padding: 0 1.35rem; border-radius: 999px; font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .16s var(--ease), border-color .16s var(--ease), transform .12s var(--ease); white-space: nowrap; }
@@ -227,8 +230,6 @@
     .product .mark { width: 88px; height: 88px; border-radius: var(--r-24); background: var(--t); display: grid; place-items: center; }
     .product .mark img { width: 72px; height: 72px; }
     .product .mark .exmark { width: 52px; height: 52px; }
-    .exmark .arcs { fill: var(--ex-arc); }
-    .exmark .core { fill: var(--ex-core); }
     .product h3 { font-size: 1.25rem; }
     .product h3 span { display: block; color: var(--c); }
     .product p { color: var(--ink-2); font-size: .9375rem; }
@@ -368,8 +369,9 @@
     .hero-mark { width: 96px; height: 96px; border-radius: var(--r-28); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); display: grid; place-items: center; margin-bottom: .5rem; }
     .hero-mark img { width: 80px; height: 80px; }
     .hero-mark .exmark { width: 56px; height: 56px; }
-    .stage .exmark .arcs { fill: #E3E9F7; }
-    .stage .exmark .core { fill: #3D7BFF; }
+    /* Exciton's logo: the dark version on dark grounds (heroes, the menu bar, dark screens) */
+    .exmark { display: block; }
+    .stage .exmark, .topbar .exmark, .panel-dark .exmark, .scr.dark .exmark, .closing .exmark { --exa: #00AAFF; --exb: #0462FD; --exc: #1B06D1; --exsh: .16; }
     .stage .chip { background: rgba(255, 255, 255, .1); color: var(--stage-ink); }
     .stage .chip-ready { background: #AEBBFF; color: #10154A; }
 
@@ -491,6 +493,7 @@
     body.p-pdf { --stage: #2A0A12; }
     body.p-scan { --stage: #03252C; }
     body.p-exciton { --stage: #02183B; }
+    body.p-kolapata { --stage: #08301F; }
 
     /* headlines in Geist, like the apps: one family, tighter tracking as size grows */
     h1, h2 { font-family: "Geist", ui-sans-serif, system-ui, sans-serif; font-weight: 600; }
@@ -531,8 +534,6 @@
     .menu-items b { display: block; font-weight: 600; font-size: .9375rem; }
     .menu-items small { display: block; color: var(--stage-ink-3); font-size: .8125rem; line-height: 1.35; }
     .menu-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .5rem; padding: .75rem .7rem .3rem; border-top: 1px solid rgba(255, 255, 255, .1); color: var(--stage-ink-3); font-size: .8125rem; }
-    .topbar .exmark .arcs { fill: #E3E9F7; }
-    .topbar .exmark .core { fill: #3D7BFF; }
     .bar-end { display: flex; align-items: center; gap: .375rem; }
     .topbar .icon-btn { color: var(--stage-ink-2); }
     .topbar .icon-btn:hover { color: var(--stage-ink); background: rgba(255, 255, 255, .08); }
@@ -560,6 +561,8 @@
     .values-overlap { position: relative; z-index: 2; margin-top: calc(-1 * clamp(4rem, 9vw, 7rem)); padding-top: 0; }
     .values-overlap .value { box-shadow: 0 30px 60px -32px rgba(11, 16, 48, .5); border-color: transparent; padding: 1.75rem 1.5rem; }
     .gloss { width: 72px; height: 72px; margin-bottom: .6rem; filter: drop-shadow(0 10px 18px rgba(123, 63, 242, .35)); }
+    .gloss-ex { display: block; filter: drop-shadow(0 10px 18px rgba(4, 70, 242, .38)); }
+    .gloss-ex .exmark { width: 100%; height: 100%; }
 
     /* ---------- step demo ---------- */
     .demo-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -786,28 +789,225 @@
     .scr svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     .scr b, .scr strong { font-weight: 600; }
     .scr p { margin: 0; max-width: none; }
+    .scr .mut { color: #6A6C84; }
+    .scr.dark { background: #15161F; color: #F1F1F8; }
+    .scr.dark .mut { color: #A3A6BF; }
     .row-c { display: flex; align-items: center; }
 
+    /* top bar used by app pages */
+    .ab { display: flex; align-items: center; gap: 12px; height: 64px; padding: 14px 16px 0; }
+    .ab .ib { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #E6E7F1; color: #16172E; }
+    .ab .ttl { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin-right: auto; }
+    .scr.dark .ab .ib { background: transparent; color: #E9EAF5; }
 
+    /* reading a page: the address pills and the floating bars */
+    .addr { display: flex; gap: 8px; padding: 12px 10px 8px; }
+    .pill { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 12px; border-radius: 999px; background: #fff; box-shadow: 0 2px 10px -6px rgba(20, 21, 43, .35); }
+    .pill .two { display: grid; line-height: 1.15; min-width: 0; }
+    .pill .two b { font-size: 13px; }
+    .pill .two span { font-size: 11px; color: #6A6C84; }
+    .pill .rd { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #E8ECFE; color: #4361EE; }
+    .pill .rd svg { width: 17px; height: 17px; }
+    .pill.sh { gap: 6px; font-size: 13px; }
+    .pill.sh .s { color: #1E8E4E; }
+    .pill.sh .s svg { width: 20px; height: 20px; fill: #1E8E4E; stroke: #fff; stroke-width: 2.2; }
+    .art-text { padding: 6px 18px 0; }
+    .art-text .src { font-size: 12px; color: #6A6C84; }
+    .art-text h6 { margin: 10px 0 6px; font: 600 22px/1.2 "Geist", sans-serif; letter-spacing: -.02em; }
+    .art-text h7, .art-text .h { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+    .art-text p { font-size: 14px; line-height: 1.55; color: #2B2D45; }
+    .bnav { position: absolute; left: 12px; right: 12px; bottom: 18px; display: flex; gap: 10px; align-items: center; }
+    .bnav .bar { flex: 1; height: 56px; border-radius: 999px; background: #fff; box-shadow: 0 8px 24px -10px rgba(20, 21, 43, .4); display: flex; align-items: center; justify-content: space-around; color: #3B3D57; }
+    .bnav .bar .on { width: 44px; height: 36px; border-radius: 999px; background: #E8ECFE; color: #4361EE; display: grid; place-items: center; }
+    .bnav .tc { width: 24px; height: 24px; border: 2px solid currentColor; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+    .bnav .fab { width: 56px; height: 56px; border-radius: 50%; background: #4361EE; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 22px -8px rgba(67, 97, 238, .8); }
+    .bnav .fab svg { width: 26px; height: 26px; stroke-width: 2.2; }
 
+    /* bottom sheets over a dimmed page */
+    .dim { position: absolute; inset: 0; background: rgba(22, 23, 46, .38); }
+    .under { filter: blur(1.5px); }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 30px 30px 0 0; background: #fff; padding: 10px 18px 22px; box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, .35); }
+    .sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: #C9CAD9; margin: 0 auto 16px; }
+    .site-row { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 44px; height: 44px; border-radius: 12px; background: #3B3D57; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 18px; flex: none; }
+    .site-row b { display: block; font-size: 16px; }
+    .site-row span { font-size: 13px; color: #6A6C84; }
+    .tg { margin-left: auto; width: 52px; height: 32px; border-radius: 999px; background: #4361EE; position: relative; flex: none; }
+    .tg::after { content: ""; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
+    .tg.off { background: #C9CAD9; }
+    .tg.off::after { right: auto; left: 4px; }
+    .count-row { display: flex; align-items: center; gap: 12px; margin: 18px 0 6px; }
+    .stack { display: flex; }
+    .stack i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 600; color: #fff; margin-left: -8px; }
+    .stack i:first-child { margin-left: 0; }
+    .count-row .n { font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+    .count-row .l { font-size: 13px; color: #3B3D57; margin-right: auto; }
+    .adv { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; color: #4361EE; font-weight: 600; font-size: 14px; border-bottom: 1px solid #ECECF4; }
+    .adv svg { width: 18px; height: 18px; }
+    .lrow { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; font-size: 15px; }
+    .fine { font-size: 12px; color: #6A6C84; text-align: center; line-height: 1.5; margin-top: 4px; }
+    .fine u { color: #4361EE; }
 
+    /* list cards (blocked list, site information, settings) */
+    .stat2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 16px; }
+    .stat2 div { background: #fff; border-radius: 18px; padding: 14px 16px; }
+    .stat2 b { display: block; font-size: 24px; letter-spacing: -.02em; }
+    .stat2 span { font-size: 13px; color: #6A6C84; }
+    .cap { padding: 14px 20px 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #6A6C84; text-transform: uppercase; }
+    .lc { margin: 0 16px; display: grid; gap: 6px; }
+    .lc > div { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border-radius: 16px; }
+    .lc > div > svg { color: #6A6C84; }
+    .lc .t { display: grid; line-height: 1.25; margin-right: auto; min-width: 0; }
+    .lc .t b { font-size: 15px; font-weight: 400; color: #16172E; }
+    .lc .t span { font-size: 12px; color: #6A6C84; }
+    .lc .num { color: #6A6C84; font-size: 14px; }
 
     /* tabs */
     .seg { display: grid; grid-template-columns: 1fr 1fr; margin: 6px 16px 12px; padding: 4px; border-radius: 999px; background: #E6E7F1; }
     .seg span { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 999px; font-size: 14px; color: #3B3D57; }
     .seg span.on { background: #fff; font-weight: 600; color: #16172E; box-shadow: 0 2px 8px -4px rgba(20, 21, 43, .3); }
     .seg span svg { width: 18px; height: 18px; }
+    .grp { display: flex; align-items: center; gap: 8px; margin: 0 16px 8px; height: 40px; padding: 0 14px; border-radius: 14px; background: #DFF4EF; color: #0D6B57; font-weight: 600; font-size: 14px; }
+    .grp i { width: 9px; height: 9px; border-radius: 50%; background: #1A9E80; }
+    .grp svg { margin-left: auto; width: 18px; height: 18px; }
+    .tcards { display: grid; gap: 8px; margin: 0 16px; }
+    .tcard { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 18px; background: #fff; border: 2px solid transparent; }
+    .tcard.g { background: #EAF7F3; }
+    .tcard.sel { border-color: #4361EE; }
+    .thumb { width: 92px; height: 74px; border-radius: 12px; background: #F3F3F9; padding: 7px; display: grid; align-content: start; gap: 4px; overflow: hidden; flex: none; }
+    .thumb i { height: 4px; border-radius: 2px; background: #D3D4E2; }
+    .thumb i.s { width: 60%; }
+    .thumb.vid { background: #1A1B26; }
+    .thumb.vid i { background: #3A3C50; }
+    .tcard .t { display: grid; gap: 2px; margin-right: auto; min-width: 0; }
+    .tcard .dom { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6A6C84; }
     .fav { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 600; font-style: normal; }
+    .tcard b { font-size: 15px; line-height: 1.25; }
+    .tcard > svg { color: #3B3D57; width: 20px; height: 20px; }
+    .newtab { position: absolute; right: 18px; bottom: 26px; display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 22px; border-radius: 20px; background: #4361EE; color: #fff; font-weight: 600; font-size: 15px; box-shadow: 0 10px 22px -8px rgba(67, 97, 238, .8); }
 
+    /* private browsing */
+    .scr.priv { background: linear-gradient(180deg, #2A1F5C 0%, #1A1540 60%, #16123A 100%); color: #F1EEFF; }
+    .priv .hero { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 100px 26px 0; }
+    .priv .hero img, .priv .hero .du { width: 72px; height: 72px; filter: grayscale(1) brightness(1.6) sepia(1) hue-rotate(205deg) saturate(2.4); }
+    .priv .hero b { font-size: 24px; letter-spacing: -.02em; }
+    .priv .hero span { color: #C9C2EE; font-size: 14px; }
+    .priv .srch { margin: 26px 16px 14px; height: 52px; border-radius: 999px; background: rgba(255, 255, 255, .08); display: flex; align-items: center; gap: 12px; padding: 0 18px; color: #C9C2EE; }
+    .priv .pt { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 10px 22px; }
+    .priv .pt svg { color: #B7A8FF; }
+    .priv .pt b { display: block; font-size: 15px; }
+    .priv .pt span { font-size: 12px; color: #B9B2DF; }
+    .priv .bnav .bar { background: rgba(255, 255, 255, .09); color: #D8D2FF; box-shadow: none; }
+    .priv .bnav .bar .on { background: rgba(255, 255, 255, .14); color: #fff; }
+    .priv .bnav .fab { background: #B7A8FF; color: #1A1540; }
 
+    /* delete browsing data */
+    .chips { display: flex; gap: 8px; padding: 6px 16px 12px; }
+    .chips span { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid #D3D4E2; display: flex; align-items: center; gap: 6px; font-size: 14px; background: #fff; }
+    .chips span.on { background: #16172E; color: #fff; border-color: #16172E; }
+    .chips svg { width: 16px; height: 16px; }
+    .cb { width: 22px; height: 22px; border-radius: 6px; border: 2px solid #B9BBCE; flex: none; display: grid; place-items: center; }
+    .cb.on { background: #4361EE; border-color: #4361EE; color: #fff; }
+    .cb svg { width: 15px; height: 15px; stroke-width: 3; }
+    .bigbtn { margin: 14px 16px 10px; height: 56px; border-radius: 999px; background: #C62828; color: #fff; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 
+    /* PDF viewer */
+    .pv-top { display: flex; align-items: center; gap: 14px; height: 58px; padding: 0 14px; background: #1E1F2B; color: #EDEEF7; }
+    .scr.dark .sbar { background: #1E1F2B; color: #EDEEF7; }
+    .pv-top .two { display: grid; line-height: 1.2; margin-right: auto; min-width: 0; }
+    .pv-top .two b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
+    .pv-top .two span { font-size: 12px; color: #A3A6BF; }
+    .pv-top svg { width: 21px; height: 21px; }
+    .pv-body { position: absolute; top: 88px; left: 0; right: 0; bottom: 0; background: #2A2B37; padding: 14px 12px 0; display: grid; align-content: start; gap: 12px; }
+    .pdfpg { background: #fff; color: #1B1B1F; border-radius: 3px; padding: 26px 22px; font-family: Georgia, "Times New Roman", serif; box-shadow: 0 6px 20px -8px rgba(0, 0, 0, .5); }
+    .pdfpg .pt { text-align: center; font-size: 12.5px; font-weight: 700; }
+    .pdfpg .au { text-align: center; font-size: 7px; color: #555; margin: 3px 0 8px; }
+    .pdfpg .au u { color: #2948C9; }
+    .pdfpg .hd { font-size: 7.5px; font-weight: 700; margin: 7px 0 3px; }
+    .pdfpg .ln { height: 3px; border-radius: 1px; background: #CACBD3; margin: 3.5px 0; }
+    .pdfpg .ln.s { width: 72%; }
+    .pdfpg .ln.hl { background: #F2C230; height: 6px; margin: 2px 0; box-shadow: 0 0 0 1px #F2C230; }
+    .pdfpg .ln.sel { background: #9EB3FF; height: 6px; margin: 2px 0; }
+    .pdfpg .fig { height: 50px; margin: 10px 18px 0; border-radius: 2px; background: #DADBE3; }
+    .pdfpg.p2 { height: 140px; }
+    .pv-tools { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: #1E1F2B; color: #E1E2EE; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; padding: 0 6px 12px; }
+    .pv-tools span { display: grid; justify-items: center; gap: 6px; font-size: 10.5px; color: #C9CBDD; }
+    .pv-tools svg { width: 22px; height: 22px; }
+    .selmenu { position: absolute; left: 14px; right: 14px; top: 200px; height: 50px; border-radius: 16px; background: #fff; color: #16172E; display: flex; align-items: center; justify-content: space-around; font-size: 13.5px; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .6); }
+    .pv-tools.mark { grid-template-columns: 34px 34px 34px 34px 1fr auto; gap: 8px; padding: 0 14px 12px; }
+    .pv-tools.mark .dot { width: 28px; height: 28px; border-radius: 50%; background: #F2C230; justify-self: center; }
+    .pv-tools.mark .hint { font-size: 12px; color: #A3A6BF; line-height: 1.3; justify-items: start; }
+    .pv-tools.mark .done { height: 44px; padding: 0 20px; border-radius: 999px; background: #AEBBFF; color: #10154A; font-weight: 600; font-size: 14px; display: grid; place-items: center; }
 
+    /* Quanta PDF home */
+    .tools4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px 12px 6px; text-align: center; }
+    .tools4 span { display: grid; justify-items: center; gap: 6px; font-size: 12px; line-height: 1.25; }
+    .tools4 i { width: 62px; height: 62px; border-radius: 20px; display: grid; place-items: center; }
+    .tools4 svg { width: 26px; height: 26px; }
+    .tabs3 { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 12px 16px 10px; border-bottom: 1px solid #E1E2EC; font-size: 14px; color: #6A6C84; }
+    .tabs3 span { padding: 10px 0 12px; }
+    .tabs3 span.on { color: #16172E; font-weight: 600; box-shadow: inset 0 -3px 0 #4361EE; }
+    .files { display: grid; gap: 8px; margin: 0 14px; }
+    .files > div { display: flex; align-items: center; gap: 14px; padding: 10px 12px; background: #fff; border-radius: 16px; }
+    .fthumb { width: 40px; height: 50px; border-radius: 4px; background: #fff; border: 1px solid #E1E2EC; padding: 6px 6px; display: grid; align-content: start; gap: 3px; flex: none; }
+    .fthumb i { height: 3px; background: #D3D4E2; border-radius: 1px; }
+    .fthumb i:first-child { background: var(--fc, #8E1626); height: 5px; }
+    .files .t { display: grid; margin-right: auto; line-height: 1.3; min-width: 0; }
+    .files .t b { font-weight: 400; font-size: 15px; }
+    .files .t span { font-size: 12px; color: #6A6C84; }
+    .files .t .st { color: #E0A200; }
 
+    /* Scan */
+    .scr.cam { background: #0E0F14; color: #fff; }
+    .cam-top { display: flex; align-items: center; gap: 14px; height: 68px; padding: 16px 18px 0; font-size: 15px; font-weight: 600; }
+    .cam-top .auto { margin-left: auto; height: 30px; padding: 0 12px; border-radius: 999px; background: #AEBBFF; color: #10154A; font-size: 13px; display: grid; place-items: center; }
+    .vfnd { position: relative; margin: 8px 10px 0; height: 470px; border-radius: 22px; background: radial-gradient(80% 70% at 50% 40%, #6D5A43, #3E3226 80%); overflow: hidden; }
+    .paper { position: absolute; left: 50px; top: 62px; width: 220px; height: 300px; background: #F4F1E6; transform: rotate(-4deg); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .6); padding: 22px 18px; display: grid; align-content: start; gap: 6px; }
+    .paper i { height: 5px; background: #8A8778; border-radius: 2px; }
+    .paper i.s { width: 70%; }
+    .paper .blk { height: 150px; margin: 6px 0; background: #B9D1EE; border-radius: 2px; }
+    .vcorners { position: absolute; left: 40px; top: 50px; width: 244px; height: 324px; transform: rotate(-4deg); }
+    .vcorners i { position: absolute; width: 30px; height: 30px; border: 3.5px solid #4FD9DB; }
+    .vcorners i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+    .vcorners i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+    .vcorners i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+    .vcorners i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+    .looking { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(0, 0, 0, .55); font-size: 13px; white-space: nowrap; }
+    .looking .spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; }
+    .modes { display: flex; justify-content: center; gap: 6px; margin-top: 16px; font-size: 13px; color: #C9CBDD; }
+    .modes span { height: 32px; padding: 0 12px; border-radius: 999px; display: grid; place-items: center; }
+    .modes span.on { background: #30324A; color: #fff; font-weight: 600; }
+    .cam-hint { text-align: center; font-size: 12px; color: #A3A6BF; margin-top: 8px; }
+    .shutter { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; display: grid; place-items: center; }
+    .shutter::after { content: ""; width: 60px; height: 60px; border-radius: 50%; background: #fff; }
+    .galbtn { position: absolute; left: 30px; bottom: 50px; color: #fff; }
+    .rv-page { margin: 38px auto 0; width: 190px; height: 250px; background: #fff; padding: 16px 14px; display: grid; align-content: start; gap: 5px; box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .7); }
+    .rv-page i { height: 4px; background: #8A8D9C; border-radius: 1px; }
+    .rv-page i.s { width: 65%; }
+    .rv-page i.t { height: 6px; width: 55%; background: #3F4150; }
+    .rv-page .blk { height: 120px; background: #CFE1F7; margin: 6px 0; position: relative; }
+    .rv-page .blk::after { content: ""; position: absolute; right: 18px; bottom: 16px; width: 40px; height: 22px; border-radius: 50%; background: radial-gradient(#6B5847, transparent 70%); }
+    .pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 40px; }
+    .pager span { height: 38px; padding: 0 14px; border-radius: 999px; background: #2A2C3D; display: grid; place-items: center; font-size: 13px; }
+    .pager .circ { width: 38px; padding: 0; border-radius: 50%; }
+    .rv-tools { position: absolute; left: 0; right: 0; bottom: 92px; display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; font-size: 11px; color: #C9CBDD; border-top: 1px solid #262838; padding-top: 14px; }
+    .rv-tools span { display: grid; justify-items: center; gap: 6px; line-height: 1.2; }
+    .rv-btns { position: absolute; left: 12px; right: 12px; bottom: 22px; display: flex; gap: 10px; }
+    .rv-btns span { flex: 1; height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; }
+    .rv-btns .o { border: 1.5px solid #4A4D66; }
+    .rv-btns .p { background: #AEBBFF; color: #10154A; flex: 1.2; }
 
     /* Exciton */
+    .exs { position: absolute; left: 0; right: 0; bottom: 0; top: 64px; border-radius: 30px 30px 0 0; background: #fff; padding: 10px 18px 18px; box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, .35); }
     .ex-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: #3B3D57; }
     .ex-word { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 600; font-size: 14px; letter-spacing: .38em; color: #02183B; }
     .ex-word svg { width: 26px; height: 26px; stroke: none; }
+    .ex-word .arcs { fill: #02183B; }
+    .ex-word .core { fill: #035AFE; }
+    .ex-q { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 22px 0 6px; }
+    .ex-note { font-size: 13px; color: #6A6C84; margin-bottom: 18px; }
+    .sugg { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 4px; border-bottom: 1px solid #ECECF4; font-size: 15px; color: #2B2D45; }
+    .sugg svg { width: 18px; height: 18px; color: #6A6C84; }
     .ask { position: absolute; left: 14px; right: 14px; bottom: 44px; border-radius: 20px; border: 1px solid #DCDDE8; background: #fff; padding: 14px 14px 12px; }
     .ask .ph2 { color: #6A6C84; font-size: 15px; margin-bottom: 14px; }
     .ask .row-c { gap: 10px; }
@@ -823,14 +1023,16 @@
     .srcs span { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: #E6ECFA; color: #1E2F8A; font-size: 12px; font-weight: 600; }
     .srcs i { width: 16px; height: 16px; border-radius: 4px; background: #3B3D57; color: #fff; font-style: normal; font-size: 10px; display: grid; place-items: center; }
 
-
-    /* drawings traced from the Quanta for Android design (v46): a 390 x 844 stage scaled to the 360 px screen */
-    .scr.v46s { background: #F4F3F9; }
-    .v46 { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(.923077); transform-origin: 0 0; font-family: "Geist", sans-serif; }
-    .v46 x-b, .v46 .t { position: absolute; display: block; box-sizing: border-box; margin: 0; }
-    .v46 svg.t { overflow: visible; }
-    .v46 svg { width: auto; height: auto; fill: none; }
-    .v46 svg, .v46 svg * { stroke: none; }   /* the trace writes every real stroke inline */
+    /* site information sheet */
+    .si-card { margin-top: 14px; border-radius: 18px; background: #F3F3F9; }
+    .si-card > div { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border-top: 1px solid #E6E7F0; }
+    .si-card > div:first-child { border-top: 0; }
+    .si-card .t { display: grid; margin-right: auto; line-height: 1.3; }
+    .si-card .t b { font-weight: 400; font-size: 15px; }
+    .si-card .t span { font-size: 12px; color: #6A6C84; }
+    .si-card .ok { width: 32px; height: 32px; border-radius: 10px; background: #E1F4E8; color: #1E7A4A; display: grid; place-items: center; }
+    .si-card .ok svg { width: 18px; height: 18px; }
+    .ss-btn { margin-top: 12px; height: 50px; border-radius: 16px; background: #EDEDF5; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
 
     /* where phones sit on the product pages */
     .phone-stage { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 3vw, 2rem); }
@@ -881,18 +1083,19 @@
     .dk-url { flex: 1; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 6px; border-radius: 999px; background: #E8EAF5; color: #3B3D57; }
     .dk-sh { position: relative; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 8px; border-radius: 999px; background: #4361EE; color: #fff; font-size: 11.5px; font-weight: 600; }
     .dk-sh svg { width: 14px; height: 14px; stroke-width: 2.4; }
-    .dk-sh.ring::after { content: ""; position: absolute; inset: -6px; border-radius: 999px; box-shadow: 0 0 0 3px rgba(255, 181, 71, .95); }
+    .dk-sh.pressed { background: #2A47C9; box-shadow: 0 0 0 4px rgba(67, 97, 238, .28); }
     .dk-body { position: absolute; top: 90px; left: 0; right: 0; bottom: 0; display: flex; }
     .dk-page { flex: 1; padding: 26px 56px; overflow: hidden; }
     .dk-page .src { font-size: 11.5px; color: #6A6C84; }
     .dk-page .h1 { font-size: 26px; font-weight: 600; letter-spacing: -.02em; margin: 6px 0 10px; }
     .dk-page .h2 { font-size: 16px; font-weight: 600; margin: 16px 0 6px; }
     .dk-page p { font-size: 13px; line-height: 1.65; color: #2B2D45; max-width: 560px; }
-    .dk-pop { position: absolute; top: 4px; left: 16px; width: 290px; padding: 14px; border-radius: 18px; background: #fff; border: 1px solid #E1E2EC; box-shadow: 0 22px 50px -18px rgba(20, 21, 43, .5); }
+    .dk-pop::before { content: ""; position: absolute; top: -7px; left: 118px; width: 12px; height: 12px; background: #fff; border-left: 1px solid #E1E2EC; border-top: 1px solid #E1E2EC; transform: rotate(45deg); }
+    .dk-pop { position: absolute; top: 8px; left: 16px; width: 290px; padding: 14px; border-radius: 18px; background: #fff; border: 1px solid #E1E2EC; box-shadow: 0 22px 50px -18px rgba(20, 21, 43, .5); }
     .dk-pop .hd { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #EEEEF6; }
     .dk-pop .hd b { display: block; font-size: 14px; }
     .dk-pop .hd span { font-size: 11.5px; color: #1E7A4A; }
-    .dk-pop .av { width: 32px; height: 32px; border-radius: 9px; background: #3B3D57; color: #fff; display: grid; place-items: center; font-weight: 600; }
+    .dk-pop .av { width: 32px; height: 32px; border-radius: 9px; background: #fff; color: #111; border: 1px solid #DADCE8; display: grid; place-items: center; font: 600 17px/1 Georgia, 'Times New Roman', serif; }
     .dk-pop .r { display: flex; align-items: center; gap: 10px; padding: 9px 2px; font-size: 13px; }
     .dk-pop .r > svg { color: #6A6C84; }
     .dk-pop .r span.l { margin-right: auto; }
@@ -943,6 +1146,261 @@
     h1, h2, h3 { text-wrap: balance; }
     .demo-stage.phones { height: clamp(460px, 44vw, 560px); }
 
+    /* ============================================================
+       Build 7: status bar on every phone, a finer phone frame, and
+       Exciton's own screens (Exciton design file, v120–v129)
+       ============================================================ */
+    .sbar { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 6px 26px 0 30px; font-size: 13px; font-weight: 600; letter-spacing: .01em; position: relative; z-index: 4; }
+    .sbar .sbi { display: flex; gap: 5px; align-items: center; }
+    .scr .sbar svg { width: 14px; height: 14px; stroke-width: 2.3; }
+    .ph { position: relative; background: linear-gradient(145deg, #3A3D4C 0%, #14151E 18%, #0A0B12 60%, #2A2C38 100%); padding: 8px; box-shadow: 0 50px 90px -34px rgba(0, 0, 0, .7), 0 18px 36px -18px rgba(0, 0, 0, .45), inset 0 0 0 1.5px rgba(255, 255, 255, .16), inset 0 0 0 3px #05060A; }
+    .ph::after { content: ""; position: absolute; top: 19px; left: 50%; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2B3550, #05060A 70%); box-shadow: 0 0 0 1.5px #000; z-index: 5; }
+    .ph::before { content: ""; position: absolute; right: -3px; top: 150px; width: 3px; height: 64px; border-radius: 0 3px 3px 0; background: linear-gradient(#41444F, #1A1B23); box-shadow: 0 90px 0 0 #2A2C36; }
+
+    /* Exciton's app */
+    .scr.xa { background-color: #EEEEF8; background-image: linear-gradient(170deg, #ECEEF8 0%, #F4F2FA 45%, #EEEAF7 100%); color: #14161C; display: flex; flex-direction: column; }
+    .scr.xa svg { width: 22px; height: 22px; stroke-width: 2.1; }
+    .xa-top { display: flex; align-items: center; gap: 8px; height: 56px; padding: 6px 12px 0; }
+    .xa-top > :last-child { margin-left: auto; }
+    .xa-ib { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #2A2D3A; flex: none; }
+    .xa-hi { font-size: 17px; font-weight: 600; margin-left: 4px; }
+    .xa-name { height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(20, 22, 40, .07); font-size: 14px; font-weight: 600; display: grid; place-items: center; white-space: nowrap; }
+    .xa-top .xa-name + .xa-ib { margin-left: auto; }
+    .xa-home { flex: 1; display: grid; place-content: center; justify-items: center; gap: 14px; padding-bottom: 40px; }
+    .xa-orb { width: 128px; height: 128px; filter: drop-shadow(0 14px 18px rgba(70, 76, 120, .22)); }
+    .xa-home b { font-size: 27px; letter-spacing: -.02em; }
+    .xa-chips { display: flex; gap: 8px; margin-top: 2px; }
+    .xa-chips span { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 15px; border-radius: 999px; background: #fff; font-size: 14px; box-shadow: 0 1px 2px rgba(20, 22, 40, .08), inset 0 0 0 1px rgba(20, 22, 40, .06); }
+    .scr.xa .xa-chips svg { width: 17px; height: 17px; }
+    .xa-foot { padding: 10px 12px 30px; }
+    .xa-foot.halo { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(240, 238, 249, .92) 40%, #EFEDF8); padding-top: 34px; }
+    .xa-pill { display: flex; align-items: center; gap: 2px; height: 56px; padding: 0 6px 0 4px; border-radius: 999px; background: #fff; box-shadow: 0 10px 26px -12px rgba(20, 22, 60, .35), inset 0 0 0 1px rgba(20, 22, 40, .05); }
+    .xa-pill .ph-t { flex: 1; color: #62657A; font-size: 15px; padding-left: 4px; }
+    .xa-go { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #0259FE; color: #fff; flex: none; box-shadow: 0 8px 16px -8px rgba(2, 89, 254, .8); }
+    .scr.xa .xa-go svg { width: 21px; height: 21px; stroke-width: 2.4; }
+    .xa-gest { position: absolute; left: 50%; bottom: 9px; width: 110px; height: 4px; margin-left: -55px; border-radius: 4px; background: #23252E; opacity: .85; }
+    /* typing, with the page added */
+    .xa-kbwrap { margin-top: auto; }
+    .xa-box { margin: 0 10px 10px; padding: 10px 10px 8px; border-radius: 26px; background: #fff; box-shadow: 0 12px 28px -14px rgba(20, 22, 60, .4), inset 0 0 0 1px rgba(20, 22, 40, .05); }
+    .xa-page { display: flex; align-items: center; gap: 9px; padding: 7px 8px 7px 7px; border-radius: 14px; background: #F1F2F8; width: max-content; max-width: 100%; }
+    .xa-page i, .xa-src i { width: 26px; height: 26px; border-radius: 7px; background: #fff; border: 1px solid #DADCE8; display: grid; place-items: center; font: 600 15px/1 Georgia, "Times New Roman", serif; font-style: normal; color: #111; flex: none; }
+    .xa-page b { display: block; font-size: 12.5px; }
+    .xa-page small { display: block; font-size: 11px; color: #6A6C84; }
+    .scr.xa .xa-page svg { width: 15px; height: 15px; color: #6A6C84; margin-left: 6px; }
+    .xa-q { font-size: 15.5px; line-height: 1.4; padding: 12px 6px 6px; }
+    .xa-caret { display: inline-block; width: 2px; height: 19px; background: #0259FE; vertical-align: -4px; margin-left: 1px; border-radius: 2px; }
+    .xa-row { display: flex; align-items: center; gap: 4px; }
+    .xa-model { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #4A4D60; }
+    .scr.xa .xa-model svg { width: 15px; height: 15px; }
+    .xa-kb { background: #E3E4EC; padding: 8px 4px 30px; display: grid; gap: 9px; }
+    .xa-kb div { display: flex; justify-content: center; gap: 5px; }
+    .xa-kb div.in { padding: 0 16px; }
+    .xa-kb i { font-style: normal; flex: 1; max-width: 30px; height: 42px; border-radius: 7px; background: #fff; display: grid; place-items: center; font-size: 17px; color: #1A1C24; box-shadow: 0 1px 0 rgba(0, 0, 0, .14); }
+    .xa-kb i.w { max-width: 46px; flex: 1.5; background: #CBCDD8; font-size: 14px; }
+    .xa-kb i.sp { max-width: none; flex: 5; font-size: 12px; color: #6A6C84; }
+    .xa-kb i.go { background: #0259FE; color: #fff; }
+    /* an answer */
+    .xa-chat { grid-template-columns: minmax(0, 1fr); padding: 4px 18px 120px; font-size: 14px; line-height: 1.55; display: grid; gap: 10px; align-content: start; }
+    .xa-you { padding: 11px 14px; border-radius: 18px; background: rgba(20, 22, 40, .07); font-size: 14px; }
+    .xa-lead { font-size: 15.5px; font-weight: 600; line-height: 1.45; letter-spacing: -.005em; }
+    .xa-tb { border-collapse: collapse; width: 100%; min-width: 0; table-layout: fixed; font-size: 13px; }
+    .xa-tb th { text-align: left; font-weight: 400; color: #6A6C84; padding: 7px 0; border-bottom: 1px solid #DCDDE8; }
+    .xa-tb td { padding: 8px 0; border-bottom: 1px solid #DCDDE8; }
+    .xa-src { display: flex; align-items: center; gap: 8px; width: max-content; height: 34px; padding: 0 12px 0 5px; border-radius: 999px; background: #fff; font-size: 12.5px; box-shadow: inset 0 0 0 1px rgba(20, 22, 40, .08); }
+    .xa-src i { width: 24px; height: 24px; border-radius: 50%; font-size: 13px; }
+    .xa-acts { display: flex; align-items: center; gap: 16px; color: #5A5D70; padding-top: 2px; }
+    .scr.xa .xa-acts svg { width: 18px; height: 18px; }
+    .xa-acts small { margin-left: auto; font-size: 11.5px; color: #7A7D90; }
+
+    /* ============================================================
+       Build 7: premium layer
+       ============================================================ */
+    /* feature cards: a tinted glow in the product's colour, a lit icon tile, a gentle lift */
+    .feat, .famc, .nf-card, .pick, .fit, .value, .product { transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease); }
+    .feat { position: relative; overflow: hidden; isolation: isolate; }
+    .feat::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c) 10%, transparent), transparent 60%); }
+    .feat .ico { background: linear-gradient(150deg, color-mix(in srgb, var(--c) 24%, var(--surface)), color-mix(in srgb, var(--c) 8%, var(--surface))); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 26%, transparent), 0 10px 20px -12px color-mix(in srgb, var(--c) 80%, transparent); }
+    .feat .ico svg { stroke-width: 2; }
+    .feat h3 { letter-spacing: -.012em; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .feat:hover, .famc:hover, .nf-card:hover, .fit:hover, .value:hover, .product:hover { transform: translateY(-4px); }
+    }
+    .feat:hover, .famc:hover, .nf-card:hover { border-color: color-mix(in srgb, var(--c, var(--accent)) 45%, var(--line)); box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--c, var(--accent)) 70%, transparent); }
+    /* a short accent line before section eyebrows */
+    .head .eyebrow { display: inline-flex; align-items: center; gap: .6rem; }
+    .head .eyebrow::before { content: ""; width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), #9B5CF6); }
+    .head.center .eyebrow::after { content: ""; width: 20px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #9B5CF6, var(--accent)); }
+    /* roadmap rows */
+    .roadmap li { transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+    .roadmap li:hover { border-color: var(--line-hi); }
+    /* the closing band: two glows and a faint grid */
+    .closing::before { background: radial-gradient(50% 70% at 50% 0%, rgba(67, 97, 238, .5), transparent 70%), radial-gradient(40% 60% at 100% 100%, rgba(123, 63, 242, .32), transparent 70%), radial-gradient(35% 55% at 0% 100%, rgba(255, 45, 122, .18), transparent 70%); }
+    .closing::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(60% 80% at 50% 30%, #000, transparent 75%); mask-image: radial-gradient(60% 80% at 50% 30%, #000, transparent 75%); }
+    /* help picker */
+    .pick { position: relative; overflow: hidden; padding: 1.6rem .9rem 1.4rem; }
+    .pick::before { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); opacity: .7; transition: opacity .25s var(--ease); }
+    .pick:hover::before { opacity: 1; }
+    .pick > * { position: relative; }
+    .pick:hover { box-shadow: 0 22px 44px -28px color-mix(in srgb, var(--accent) 80%, transparent); }
+
+    /* phones in the step demos: the whole phone, centred */
+    .demo-stage.phones { height: clamp(540px, 44vw, 590px); padding-block: 0; align-items: center; }
+    .demo-stage.phones .demo-panel { align-items: center; }
+    .demo-stage.phones .phw { margin-bottom: 0; }
+
+    /* ---------- Android hero: three phones fanned out ---------- */
+    .and-hero { padding-bottom: 0; }
+    .and-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: end; }
+    .and-copy { display: grid; justify-items: start; text-align: left; gap: 1.15rem; padding-bottom: clamp(3rem, 6vw, 5rem); }
+    .and-copy h1 { max-width: 13ch; }
+    .and-cta { display: grid; gap: .8rem; justify-items: start; margin-top: .4rem; }
+    .play-pill { display: inline-flex; align-items: center; gap: .75rem; height: 56px; padding: 0 1.25rem 0 .9rem; border-radius: 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); color: var(--stage-ink); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+    .play-pill svg { width: 26px; height: 26px; fill: currentColor; stroke: none; }
+    .play-pill span { display: grid; line-height: 1.15; }
+    .play-pill small { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--stage-ink-2); }
+    .play-pill b { font-size: 1.125rem; font-weight: 600; }
+    .and-fan { position: relative; height: calc(792px * .62 * .86); display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding-top: 10px; }
+    .and-fan::before { content: ""; position: absolute; left: 10%; right: 10%; top: 12%; height: 70%; background: radial-gradient(closest-side, rgba(123, 63, 242, .55), rgba(67, 97, 238, .25) 55%, transparent); filter: blur(10px); }
+    .and-fan .phw { position: relative; }
+    .and-fan .f-c { z-index: 2; }
+    .and-fan .f-l { transform: translate(34%, 46px) rotate(-8deg); z-index: 1; opacity: .96; }
+    .and-fan .f-r { transform: translate(-34%, 46px) rotate(8deg); z-index: 1; opacity: .96; }
+    @media (max-width: 900px) {
+      .and-grid { grid-template-columns: 1fr; }
+      .and-copy { padding-bottom: 0; }
+      .and-fan { height: calc(792px * .55 * .8); }
+    }
+    @media (max-width: 600px) { .and-fan .f-l, .and-fan .f-r { display: none; } }
+
+    /* family cards (Android page) */
+    .fam3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .famc { --c: var(--accent); position: relative; display: grid; gap: .45rem; align-content: start; padding: 1.5rem; border-radius: var(--r-24); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); overflow: hidden; isolation: isolate; }
+    .famc::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); }
+    .famc::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 60% at 100% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
+    .famc.pdf { --c: var(--c-pdf); } .famc.scan { --c: var(--c-scan); } .famc.ex { --c: var(--c-ex); }
+    .famc .fm { width: 64px; height: 64px; border-radius: var(--r-20); display: grid; place-items: center; background: color-mix(in srgb, var(--c) 10%, var(--surface)); margin-bottom: .4rem; }
+    .famc .fm img { width: 52px; height: 52px; }
+    .famc .fm .exmark { width: 44px; height: 44px; }
+    .famc b { font-size: 1.125rem; }
+    .famc > span:not(.fm) { color: var(--ink-2); font-size: .9375rem; }
+    .famc em { font-style: normal; font-weight: 600; font-size: .9375rem; color: var(--accent); display: inline-flex; align-items: center; gap: .4rem; margin-top: .4rem; }
+    .famc em svg { width: 16px; height: 16px; }
+    @media (max-width: 800px) { .fam3 { grid-template-columns: 1fr; } }
+
+    /* ---------- 404 ---------- */
+    .stage.nf { padding-bottom: clamp(4rem, 8vw, 6rem); }
+    .nf-code { font-size: clamp(6rem, 4rem + 10vw, 11rem); font-weight: 600; letter-spacing: -.07em; line-height: .9; margin: 0 0 .5rem;
+      background: linear-gradient(180deg, #FFFFFF 10%, rgba(174, 187, 255, .55) 70%, rgba(174, 187, 255, .1)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 18px 40px rgba(123, 63, 242, .45)); }
+    .stage .btn svg, .nf-card svg { width: 18px; height: 18px; }
+    .nf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .nf-card { --c: var(--accent); display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.2rem; border-radius: var(--r-20); background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+    .nf-card > span:not(.nf-ex):not(.nf-ic):not(.du) { flex: 1; display: grid; }
+    .nf-card b { font-weight: 600; }
+    .nf-card small { color: var(--ink-2); font-size: .875rem; }
+    .nf-card > svg { color: var(--ink-3); flex: none; transition: transform .2s var(--ease); }
+    .nf-card:hover > svg { transform: translateX(3px); color: var(--accent); }
+    .nf-card img { flex: none; }
+    .nf-ex, .nf-ic { width: 44px; height: 44px; flex: none; display: grid; place-items: center; }
+    .nf-ex .exmark { width: 40px; height: 40px; }
+    .nf-ic { border-radius: 12px; background: var(--accent-tint); color: var(--accent); }
+    .nf-ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nf-note { text-align: center; color: var(--ink-2); margin-top: 2rem; font-size: .9375rem; }
+    @media (max-width: 900px) { .nf-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .nf-grid { grid-template-columns: 1fr; } }
+    /* any Lucide icon without its own rule draws as a line icon in the text colour */
+    :where(svg[viewBox="0 0 24 24"]) { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    /* home: Exciton's card shows Exciton's own home */
+    .exmini { align-self: end; width: 72%; height: 142px; display: grid; justify-items: center; align-content: end; gap: 6px; padding: 10px 12px 12px; border-radius: 16px 16px 0 0; background-color: #EEEEF8; background-image: linear-gradient(170deg, #ECEEF8, #EEEAF7); color: #14161C; box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, .5); }
+    .exmini img { width: 50px; height: 50px; filter: drop-shadow(0 8px 10px rgba(70, 76, 120, .25)); }
+    .exmini b { font-size: 13px; }
+    .exm-pill { width: 100%; display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 3px 0 12px; border-radius: 999px; background: #fff; font-size: 10.5px; color: #62657A; box-shadow: 0 4px 10px -6px rgba(20, 22, 60, .4); }
+    .exm-pill i { width: 24px; height: 24px; border-radius: 50%; background: #0259FE; color: #fff; display: grid; place-items: center; }
+    .exm-pill svg { width: 13px; height: 13px; stroke-width: 2.4; }
+    /* privacy notice: a readable column on a card */
+    .prose { max-width: 760px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-28); box-shadow: 0 30px 60px -40px rgba(20, 21, 43, .35); }
+    .prose h2 { font-size: 1.25rem; margin: 2rem 0 .6rem; }
+    .prose h2:first-child { margin-top: 0; }
+    .prose p, .prose li { color: var(--ink-2); }
+    .prose p + p { margin-top: .7rem; }
+    .prose ul { padding-left: 1.2rem; margin: .5rem 0 0; display: grid; gap: .45rem; }
+    .prose-meta { margin-top: 2rem !important; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .875rem; }
+    .prose ul + p { margin-top: .7rem; }
+
+    /* ============================================================
+       Build 8: Kolapata, and Quanta "coming soon"
+       ============================================================ */
+    .stage.kp { --stage: #08301F; }
+    .stage.kp::before { background: radial-gradient(60% 55% at 18% 5%, rgba(22, 141, 100, .55), transparent 70%), radial-gradient(45% 50% at 92% 30%, rgba(143, 217, 179, .22), transparent 70%); }
+    .feats.kp .feat, .product.kp, .famc.kp { --c: var(--c-kp); --t: var(--c-kp-tint); }
+    .btn-kp { background: linear-gradient(180deg, #168D64, #0F6E4F); color: #fff; border: 0; box-shadow: 0 12px 26px -12px rgba(15, 110, 79, .8), inset 0 1px 0 rgba(255, 255, 255, .18); }
+    .btn-kp:hover { background: linear-gradient(180deg, #1A9A6E, #0C5E43); color: #fff; }
+    .btn-kp svg { width: 18px; height: 18px; }
+    .stage .btn-kp { background: linear-gradient(180deg, #CDF5DF, #8FD9B3); color: #052016; box-shadow: 0 14px 30px -14px rgba(143, 217, 179, .7); }
+    .stage .btn-kp:hover { background: linear-gradient(180deg, #DBF8E8, #9EE0BE); color: #052016; }
+    /* Kolapata screens are images from its design canvas, in the same phone frame */
+    .kpscr { width: 360px; height: 776px; border-radius: 40px; overflow: hidden; background: #F4F7F3; }
+    .kpscr img { width: 360px; height: auto; display: block; }
+
+    /* home: the Kolapata band */
+    .kp-band { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem) 0; border-radius: var(--r-28); overflow: hidden; isolation: isolate;
+      background: radial-gradient(70% 90% at 100% 0%, rgba(143, 217, 179, .22), transparent 60%), linear-gradient(160deg, #0F3D2B, #08301F 55%, #062418); color: #EAF2ED; }
+    .kp-band::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(70% 70% at 80% 40%, #000, transparent 75%); mask-image: radial-gradient(70% 70% at 80% 40%, #000, transparent 75%); }
+    .kp-copy { display: grid; gap: 1rem; justify-items: start; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+    .kp-new { display: inline-flex; align-items: center; gap: .5rem; height: 30px; padding: 0 .85rem; border-radius: 999px; background: rgba(143, 217, 179, .16); color: #CDF5DF; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; box-shadow: inset 0 0 0 1px rgba(143, 217, 179, .3); }
+    .kp-brand { display: flex; align-items: center; gap: .8rem; }
+    .kp-brand img { border-radius: 14px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .55); }
+    .kp-brand b { font-size: 1.375rem; font-weight: 600; letter-spacing: -.01em; }
+    .kp-brand span { display: grid; }
+    .kp-brand small { color: var(--ink-2); font-size: .9375rem; }
+    .kp-band h2 { color: #fff; max-width: 16ch; }
+    .kp-band p { color: #B9CCC1; max-width: 46ch; }
+    .kp-points { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; color: #DCE9E1; }
+    .kp-points li { display: flex; gap: .6rem; align-items: flex-start; }
+    .kp-points svg { width: 18px; height: 18px; color: #8FD9B3; flex: none; margin-top: 3px; }
+    .kp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; margin-top: .4rem; }
+    .kp-band .more { color: #CDF5DF; }
+    .kp-band .btn-kp { background: linear-gradient(180deg, #CDF5DF, #8FD9B3); color: #052016; }
+    .kp-phones { position: relative; align-self: end; display: flex; justify-content: center; align-items: flex-start; height: calc(792px * .62 * .9); overflow: hidden; padding-top: 6px; }
+    .kp-phones::before { content: ""; position: absolute; inset: 10% 10% 0; background: radial-gradient(closest-side, rgba(143, 217, 179, .38), transparent); filter: blur(12px); }
+    .kp-phones .phw { position: relative; }
+    .kp-phones .kp-b { transform: translate(30%, 54px) rotate(-6deg); opacity: .95; }
+    .kp-phones .kp-f { z-index: 1; transform: translate(-12%, 0); }
+    @media (max-width: 900px) { .kp-band { grid-template-columns: 1fr; } .kp-copy { padding-bottom: 0; } }
+    @media (max-width: 600px) { .kp-phones .kp-b { display: none; } .kp-phones .kp-f { transform: none; } }
+
+    /* download: Kolapata's card */
+    .kp-dl { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--r-28); background: var(--surface); border: 1px solid var(--line); position: relative; overflow: hidden; isolation: isolate; }
+    .kp-dl::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 0% 0%, color-mix(in srgb, var(--c-kp) 12%, transparent), transparent 60%); }
+    .kp-dl-main { display: grid; gap: 1rem; align-content: start; }
+    .kp-dl-main p { color: var(--ink-2); max-width: 46ch; }
+    .kp-dl .kp-brand img { width: 72px; height: 72px; border-radius: 18px; }
+    .kp-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 1rem; }
+    .kp-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: .9rem; }
+    .kp-steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; color: var(--c-kp); background: var(--c-kp-tint); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-kp) 30%, transparent); }
+    .kp-steps b { font-weight: 600; }
+    .kp-steps span { color: var(--ink-2); font-size: .9375rem; }
+    @media (max-width: 800px) { .kp-dl { grid-template-columns: 1fr; } }
+    .help-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 700px) { .help-duo { grid-template-columns: 1fr; } }
+    .soon-card p { color: var(--ink-2); margin-top: .6rem; }
+
+    /* 404: logos keep their size (repeated images become shared spans) */
+    .nf-card > .du, .nf-card > img { width: 44px; height: 44px; flex: none; }
+    .kp-fan::before { background: radial-gradient(closest-side, rgba(143, 217, 179, .45), rgba(22, 141, 100, .25) 55%, transparent); }
+    .kp-fan .f-l { transform: translate(18%, 46px) rotate(-7deg); }
+    .kp-fan .f-c { transform: translate(-14%, 0); }
+    @media (max-width: 600px) { .kp-fan .f-c { transform: none; } }
+    body.p-kolapata .closing::before { background: radial-gradient(50% 70% at 50% 0%, rgba(22, 141, 100, .55), transparent 70%), radial-gradient(40% 60% at 100% 100%, rgba(143, 217, 179, .22), transparent 70%); }
+    body.p-kolapata .shelf { background: radial-gradient(80% 70% at 50% 0%, rgba(22, 141, 100, .5), transparent 70%), #08301F; }
+    body.p-kolapata .demo-stage.phones { background: radial-gradient(60% 60% at 30% 0%, rgba(22, 141, 100, .55), transparent 70%), radial-gradient(50% 50% at 100% 100%, rgba(143, 217, 179, .2), transparent 70%), #08301F; }
+    /* solid colours under the gradients, for contrast checks and old browsers */
+    .btn-kp { background-color: #0F6E4F; }
+    .stage .btn-kp, .kp-band .btn-kp { background-color: #A9E5C6; }
+    .kp-band { background-color: #08301F; }
+    .stage.kp .hero-mark { background: none; border: 0; box-shadow: none; padding: 0; }
+    .stage.kp .hero-mark img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6); }
+
   .du{display:inline-block;background:center/contain no-repeat;vertical-align:middle;flex:none}.du0{background-image:url("data:image/webp;base64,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")}.du1{background-image:url("data:image/webp;base64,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")}
   </style>
 </head>
@@ -956,36 +1414,37 @@
       <nav class="menus" id="menus" aria-label="Main">
         <ul class="menu-list">
           <li class="menu">
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-products">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-products">Products <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
             <div class="menu-panel wide" id="m-products" hidden>
               <ul class="menu-items">
-                <li><a href="linux.html" aria-current="page"><span class="du du1" style="width:32px;height:32px" aria-hidden="true"></span><span><b>Quanta for Linux</b><small>Available now for Ubuntu and Debian</small></span></a></li>
+                <li><a href="linux.html" aria-current="page"><span class="du du1" style="width:32px;height:32px" aria-hidden="true"></span><span><b>Quanta for Linux</b><small>For Ubuntu and Debian, coming soon</small></span></a></li>
                 <li><a href="android.html"><span class="du du1" style="width:32px;height:32px" aria-hidden="true"></span><span><b>Quanta for Android</b><small>Private by default, coming soon</small></span></a></li>
                 <li><a href="pdf.html"><img src="data:image/webp;base64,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" alt="" width="32" height="32"><span><b>Quanta PDF</b><small>Read, mark up and sign PDFs</small></span></a></li>
                 <li><a href="scan.html"><img src="data:image/webp;base64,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" alt="" width="32" height="32"><span><b>Quanta Scan</b><small>Paper in, clean PDF out</small></span></a></li>
-                <li><a href="exciton.html"><svg class="exmark" viewBox="0 0 24 24" aria-hidden="true"><path class="arcs" d="M2.335 7.181A10.800 10.800 0 0 1 21.665 7.181L19.868 8.077A8.792 8.792 0 0 0 4.132 8.077ZM22.049 15.958A10.800 10.800 0 0 1 1.951 15.958L3.820 15.222A8.792 8.792 0 0 0 20.180 15.222Z"/><circle class="core" cx="12" cy="12" r="4.405"/></svg><span><b>Exciton</b><small>An assistant that answers to you</small></span></a></li>
-                <li><a href="download.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></span><span><b>Download</b><small>Find the Quanta that fits you</small></span></a></li>
+                <li><a href="exciton.html"><svg class="exmark" viewBox="15.556 15.556 88.889 88.889" aria-hidden="true"><defs><linearGradient id="exh1" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="100" y2="0"><stop offset="0" style="stop-color:var(--exa)"/><stop offset=".5" style="stop-color:var(--exb)"/><stop offset="1" style="stop-color:var(--exc)"/></linearGradient><linearGradient id="exv1" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="100"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" style="stop-color:#000;stop-opacity:var(--exsh)"/></linearGradient><radialGradient id="ext1" gradientUnits="userSpaceOnUse" cx="60" cy="60" r="40"><stop offset=".62" stop-color="#000" stop-opacity=".16"/><stop offset=".81" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/></radialGradient><radialGradient id="exl1" gradientUnits="userSpaceOnUse" cx="36" cy="32" r="44"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="exs1" gradientUnits="userSpaceOnUse" cx="52.4" cy="51.64" r="24.32"><stop offset="0" stop-color="#FF5A66"/><stop offset=".46" stop-color="#E61B2F"/><stop offset=".93" stop-color="#A10216"/><stop offset="1" stop-color="#85010C"/></radialGradient></defs><path d="M20.191,56.100 A40,40 0 0 1 93.922,38.803 L81.032,46.858 A24.8,24.8 0 0 0 35.509,56.100 Z M93.922,81.197 A40,40 0 0 1 20.191,63.900 L35.509,63.900 A24.8,24.8 0 0 0 81.032,73.142 Z" fill="url(#exh1)"/><path d="M20.191,56.100 A40,40 0 0 1 93.922,38.803 L81.032,46.858 A24.8,24.8 0 0 0 35.509,56.100 Z M93.922,81.197 A40,40 0 0 1 20.191,63.900 L35.509,63.900 A24.8,24.8 0 0 0 81.032,73.142 Z" fill="url(#exv1)"/><path d="M20.191,56.100 A40,40 0 0 1 93.922,38.803 L81.032,46.858 A24.8,24.8 0 0 0 35.509,56.100 Z M93.922,81.197 A40,40 0 0 1 20.191,63.900 L35.509,63.900 A24.8,24.8 0 0 0 81.032,73.142 Z" fill="url(#ext1)"/><path d="M20.191,56.100 A40,40 0 0 1 93.922,38.803 L81.032,46.858 A24.8,24.8 0 0 0 35.509,56.100 Z M93.922,81.197 A40,40 0 0 1 20.191,63.900 L35.509,63.900 A24.8,24.8 0 0 0 81.032,73.142 Z" fill="url(#exl1)"/><circle cx="60" cy="60" r="15.2" fill="url(#exs1)"/></svg><span><b>Exciton</b><small>An assistant that answers to you</small></span></a></li>
+                <li><a href="kolapata.html"><img src="data:image/webp;base64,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" alt="" width="32" height="32"><span><b>Kolapata</b><small>The mess account, clear to everyone</small></span></a></li>
+                <li><a href="download.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <polyline points="7 10 12 15 17 10" /> <line x1="12" x2="12" y1="15" y2="3" /></svg></span><span><b>Download</b><small>Kolapata now, Quanta coming soon</small></span></a></li>
               </ul>
             </div>
           </li>
           <li class="menu">
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-why">Why Quanta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-why">Why Quanta <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
             <div class="menu-panel" id="m-why" hidden>
               <ul class="menu-items">
-                <li><a href="./#values"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span><b>Privacy by design</b><small>Nothing about you leaves your device</small></span></a></li>
-                <li><a href="./#family"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><span><b>Built in</b><small>PDF, Scan and Exciton inside Quanta</small></span></a></li>
-                <li><a href="./#compare"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="7.5" height="10" rx="1.5"/><rect x="13" y="5" width="7.5" height="10" rx="1.5"/><path d="M6 19h12"/></svg></span><span><b>Compare</b><small>Quanta next to Firefox, Chrome and Brave</small></span></a></li>
+                <li><a href="./#values"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span><span><b>Privacy by design</b><small>Nothing about you leaves your device</small></span></a></li>
+                <li><a href="./#family"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /></svg></span><span><b>Built in</b><small>PDF, Scan and Exciton inside Quanta</small></span></a></li>
+                <li><a href="./#compare"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></span><span><b>Compare</b><small>Quanta next to Firefox, Chrome and Brave</small></span></a></li>
               </ul>
             </div>
           </li>
           <li class="menu">
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-res">Resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-res">Resources <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg></button>
             <div class="menu-panel" id="m-res" hidden>
               <ul class="menu-items">
-                <li><a href="help.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></span><span><b>Help centre</b><small>Common tasks and answers</small></span></a></li>
-                <li><a href="whats-new.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span><b>What's new</b><small>Highlights of each release</small></span></a></li>
-                <li><a href="privacy.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Privacy notice</b><small>What the apps and this site collect</small></span></a></li>
-                <li><a href="https://github.com/mehedi-hasan29/quanta"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span><b>Source code</b><small>Quanta is free and open source</small></span></a></li>
+                <li><a href="help.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg></span><span><b>Help centre</b><small>Common tasks and answers</small></span></a></li>
+                <li><a href="whats-new.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg></span><span><b>What's new</b><small>Highlights of each release</small></span></a></li>
+                <li><a href="privacy.html"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><span><b>Privacy notice</b><small>What the apps and this site collect</small></span></a></li>
+                <li><a href="https://github.com/quantasoftware"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg></span><span><b>GitHub</b><small>Quanta Software on GitHub</small></span></a></li>
               </ul>
             </div>
           </li>
@@ -994,12 +1453,12 @@
 
       <div class="bar-end">
         <button class="icon-btn" type="button" id="theme" aria-label="Switch colour theme" data-to-light="Switch to light theme" data-to-dark="Switch to dark theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-moon" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></svg>
         </button>
         <a class="btn btn-cta btn-sm hide-xs" href="download.html">Download</a>
         <button class="icon-btn menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menus" aria-label="Menu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg>
         </button>
       </div>
     </div>
@@ -1015,10 +1474,9 @@
         <p class="lede">Quanta looks and feels like part of GNOME, keeps a long day of tabs light, and lets you decide what every site can do.</p>
         <div class="hero-cta">
           <div class="row">
-            <a class="btn btn-primary" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download for Linux</a>
-            <span class="chip chip-ready"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 2.0 early preview</span>
+            <span class="soon-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg> Linux version: coming soon</span>
           </div>
-          <p class="hero-small">Free and open source &middot; 64-bit Ubuntu and Debian-based systems</p>
+          <p class="hero-small">For 64-bit Ubuntu and Debian-based systems</p>
         </div>
       </div>
       <!-- drawn illustration of Quanta 2.0, not a screenshot -->
@@ -1032,10 +1490,10 @@
       <span class="dk-grp o">Reading</span>
       <span class="dk-tab zz"><i class="fv" style="background:#1A56DB">P</i>Prothom Alo</span>
       <span class="dk-tab"><i class="fv" style="background:#0F7A63">D</i>Daily Star</span>
-      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
     </div>
-    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span class="dk-url"><span class="dk-sh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></div>
-    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia, the free encyclopedia</p><p class="h1">Exciton</p>
+    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /></svg><span class="dk-url"><span class="dk-sh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1" /> <circle cx="12" cy="5" r="1" /> <circle cx="12" cy="19" r="1" /></svg></div>
+    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia</p><p class="h1">Exciton</p>
         <p>An exciton is an electron and a hole bound together by their mutual attraction. It moves energy through a material without moving any charge, which is why excitons matter in solar cells and light-emitting diodes.</p>
         <p class="h2">Frenkel and Wannier–Mott excitons</p>
         <p>In organic crystals the pair stays tightly bound on a single molecule. In inorganic semiconductors it spreads across many lattice sites, and the binding is much weaker.</p>
@@ -1051,12 +1509,12 @@
           <h2 id="feats-title">A browser that respects your attention, and your laptop.</h2>
         </div>
         <div class="feats">
-          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div><h3>Tabs that rest</h3><p>Idle tabs sleep after 15 minutes, an hour or four hours, your choice. They wake with their scroll position, history and typed text intact. Pinned, playing and active tabs never sleep.</p></article>
-          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h7l2-3h9v13H3z"/><path d="M3 9v10"/></svg></div><h3>Pinned tabs and groups</h3><p>Keep the sites you live in pinned at the start of the strip, and gather the rest into named, coloured groups.</p></article>
-          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Your rules for every site</h3><p>The shield button opens the site panel. See what a site can use and change camera, microphone or location in one tap.</p></article>
-          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></div><h3>Undo, not "are you sure"</h3><p>Changes to a site's settings take effect at once, with an Undo right there if you change your mind.</p></article>
-          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 13l4 4M14 13l-4 4"/></svg></div><h3>Pop-ups only when you click</h3><p>Windows a page tries to open by itself are held back with a quiet note, so only the ones you asked for appear.</p></article>
-          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-2 0-1.4-1.2-1.6-1.2-3s1-2 2.4-2H18a3 3 0 0 0 3-3c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></div><h3>Follows your system</h3><p>Your GNOME icon theme, fonts, text size and accent colour carry into Quanta, and change with it. Prefer Quanta's own look? Switch it in Settings.</p></article>
+          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg></div><h3>Tabs that rest</h3><p>Idle tabs sleep after 15 minutes, an hour or four hours, your choice. They wake with their scroll position, history and typed text intact. Pinned, playing and active tabs never sleep.</p></article>
+          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></svg></div><h3>Pinned tabs and groups</h3><p>Keep the sites you live in pinned at the start of the strip, and gather the rest into named, coloured groups.</p></article>
+          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div><h3>Your rules for every site</h3><p>The shield button opens the site panel. See what a site can use and change camera, microphone or location in one tap.</p></article>
+          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg></div><h3>Undo, not "are you sure"</h3><p>Changes to a site's settings take effect at once, with an Undo right there if you change your mind.</p></article>
+          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /></svg></div><h3>Pop-ups only when you click</h3><p>Windows a page tries to open by itself are held back with a quiet note, so only the ones you asked for appear.</p></article>
+          <article class="feat reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg></div><h3>Follows your system</h3><p>Your GNOME icon theme, fonts, text size and accent colour carry into Quanta, and change with it. Prefer Quanta's own look? Switch it in Settings.</p></article>
         </div>
       </div>
     </section>
@@ -1071,7 +1529,7 @@
           <div class="demo-tabs" role="tablist" aria-label="Changing what a site can use" aria-orientation="vertical">
             <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
-              <span><b>Click the shield</b><span class="d">It sits at the right end of the address bar and opens the site panel.</span></span>
+              <span><b>Click the shield</b><span class="d">It sits at the start of the address bar and shows what was blocked.</span></span>
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
@@ -1094,15 +1552,15 @@
       <span class="dk-grp o">Reading</span>
       <span class="dk-tab zz"><i class="fv" style="background:#1A56DB">P</i>Prothom Alo</span>
       <span class="dk-tab"><i class="fv" style="background:#0F7A63">D</i>Daily Star</span>
-      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
     </div>
-    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span class="dk-url"><span class="dk-sh ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></div>
-    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia, the free encyclopedia</p><p class="h1">Exciton</p>
+    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /></svg><span class="dk-url"><span class="dk-sh pressed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1" /> <circle cx="12" cy="5" r="1" /> <circle cx="12" cy="19" r="1" /></svg></div>
+    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia</p><p class="h1">Exciton</p>
         <p>An exciton is an electron and a hole bound together by their mutual attraction. It moves energy through a material without moving any charge, which is why excitons matter in solar cells and light-emitting diodes.</p>
         <p class="h2">Frenkel and Wannier–Mott excitons</p>
         <p>In organic crystals the pair stays tightly bound on a single molecule. In inorganic semiconductors it spreads across many lattice sites, and the binding is much weaker.</p>
         <p class="h2">Charge-transfer excitons</p>
-        <p>When the electron and the hole sit on neighbouring molecules, the exciton lies between the two limits.</p></div></div><span class="cursor" style="left:152px;top:86px"><svg viewBox="0 0 18 22"><path d="M1 1l15 11-7 1.2 4 7.5-2.6 1.3-4-7.5L1 19z"/></svg></span>
+        <p>When the electron and the hole sit on neighbouring molecules, the exciton lies between the two limits.</p></div></div><span class="cursor" style="left:160px;top:70px"><svg viewBox="0 0 18 22"><path d="M1 1l15 11-7 1.2 4 7.5-2.6 1.3-4-7.5L1 19z"/></svg></span>
   </div></div>
             </div>
             <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
@@ -1116,20 +1574,20 @@
       <span class="dk-grp o">Reading</span>
       <span class="dk-tab zz"><i class="fv" style="background:#1A56DB">P</i>Prothom Alo</span>
       <span class="dk-tab"><i class="fv" style="background:#0F7A63">D</i>Daily Star</span>
-      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
     </div>
-    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span class="dk-url"><span class="dk-sh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></div>
-    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia, the free encyclopedia</p><p class="h1">Exciton</p>
+    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /></svg><span class="dk-url"><span class="dk-sh pressed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1" /> <circle cx="12" cy="5" r="1" /> <circle cx="12" cy="19" r="1" /></svg></div>
+    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia</p><p class="h1">Exciton</p>
         <p>An exciton is an electron and a hole bound together by their mutual attraction. It moves energy through a material without moving any charge, which is why excitons matter in solar cells and light-emitting diodes.</p>
         <p class="h2">Frenkel and Wannier–Mott excitons</p>
         <p>In organic crystals the pair stays tightly bound on a single molecule. In inorganic semiconductors it spreads across many lattice sites, and the binding is much weaker.</p>
         <p class="h2">Charge-transfer excitons</p>
         <p>When the electron and the hole sit on neighbouring molecules, the exciton lies between the two limits.</p></div><div class="dk-pop">
           <div class="hd"><span class="av">W</span><span><b>en.wikipedia.org</b><span>Connection is secure</span></span></div>
-          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="13" rx="3"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/><circle cx="12" cy="13" r="3.5"/></svg><span class="l">Camera</span><span class="dk-sel">Ask <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
-          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span class="l">Microphone</span><span class="dk-sel">Ask <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
-          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="l">Location</span><span class="dk-sel changed">Block <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
-          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M10 13l4 4M14 13l-4 4"/></svg><span class="l">Pop-ups</span><span class="dk-sel">Blocked <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
+          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></svg><span class="l">Camera</span><span class="dk-sel">Ask <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></div>
+          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></svg><span class="l">Microphone</span><span class="dk-sel">Ask <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></div>
+          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span class="l">Location</span><span class="dk-sel changed">Block <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></div>
+          <div class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /></svg><span class="l">Pop-ups</span><span class="dk-sel">Blocked <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></div>
           <div class="foot"><span>Site settings</span><span>12 trackers blocked</span></div>
         </div></div>
   </div></div>
@@ -1145,10 +1603,10 @@
       <span class="dk-grp o">Reading</span>
       <span class="dk-tab zz"><i class="fv" style="background:#1A56DB">P</i>Prothom Alo</span>
       <span class="dk-tab"><i class="fv" style="background:#0F7A63">D</i>Daily Star</span>
-      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="dk-ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
     </div>
-    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><span class="dk-url"><span class="dk-sh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5-4.5-1-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></div>
-    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia, the free encyclopedia</p><p class="h1">Exciton</p>
+    <div class="dk-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /></svg><span class="dk-url"><span class="dk-sh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>12</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> en.wikipedia.org/wiki/Exciton</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1" /> <circle cx="12" cy="5" r="1" /> <circle cx="12" cy="19" r="1" /></svg></div>
+    <div class="dk-body"><div class="dk-page"><p class="src">From Wikipedia</p><p class="h1">Exciton</p>
         <p>An exciton is an electron and a hole bound together by their mutual attraction. It moves energy through a material without moving any charge, which is why excitons matter in solar cells and light-emitting diodes.</p>
         <p class="h2">Frenkel and Wannier–Mott excitons</p>
         <p>In organic crystals the pair stays tightly bound on a single molecule. In inorganic semiconductors it spreads across many lattice sites, and the binding is much weaker.</p>
@@ -1169,49 +1627,24 @@
           <p class="lede">These are being built now or planned next. Each arrives in a release note when it's ready.</p>
         </div>
         <ul class="roadmap reveal">
-          <li><div><b>Quanta Shield</b><span class="d">Ad and tracker blocking, as on Android</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Planned</span></li>
-          <li><div><b>Exciton beside the page</b><span class="d">The assistant in a sidebar, private or online</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> In development</span></li>
-          <li><div><b>Quanta Guard</b><span class="d">Warnings for dangerous sites, lookalike addresses and risky downloads</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Planned</span></li>
-          <li><div><b>Extensions</b><span class="d">Install extensions from the Chrome Web Store</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Planned</span></li>
-          <li><div><b>Sync</b><span class="d">Your bookmarks and tabs on your other devices</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Planned</span></li>
-          <li><div><b>Tor windows and casting</b><span class="d">Browse through Tor in its own window, and send a tab to your TV</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg> Planned</span></li>
+          <li><div><b>Quanta Shield</b><span class="d">Ad and tracker blocking, as on Android</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> Planned</span></li>
+          <li><div><b>Exciton beside the page</b><span class="d">The assistant in a sidebar, private or online</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> In development</span></li>
+          <li><div><b>Quanta Guard</b><span class="d">Warnings for dangerous sites, lookalike addresses and risky downloads</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> Planned</span></li>
+          <li><div><b>Extensions</b><span class="d">Install extensions from the Chrome Web Store</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> Planned</span></li>
+          <li><div><b>Sync</b><span class="d">Your bookmarks and tabs on your other devices</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> Planned</span></li>
+          <li><div><b>Tor windows and casting</b><span class="d">Browse through Tor in its own window, and send a tab to your TV</span></div><span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> Planned</span></li>
         </ul>
       </div>
     </section>
 
     <section class="section" id="install" style="padding-top:0;" aria-labelledby="install-title">
       <div class="wrap dl-grid">
-        <div class="card reveal">
+        <div class="card soon-card reveal">
           <div class="card-top">
-            <h3 id="install-title">Install Quanta</h3>
-            <span class="chip chip-ready"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> 2.0 early preview</span>
+            <h3 id="install-title">Quanta for Linux</h3>
+            <span class="chip chip-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg> Coming soon</span>
           </div>
-            <ol class="steps">
-              <li><div>
-                <h4>Download the package</h4>
-                <p>Take the <code>.deb</code> file from the <a class="link" href="https://github.com/mehedi-hasan29/quanta/releases/latest">latest release</a>.</p>
-              </div></li>
-              <li><div>
-                <h4>Install it</h4>
-                <p>apt installs everything Quanta needs.</p>
-                <div class="code">
-                  <pre><code><span class="p">$ </span>cd ~/Downloads
-<span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre>
-                  <button class="copy" type="button" data-copied="Copied" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">Copy</button>
-                </div>
-              </div></li>
-              <li><div>
-                <h4>Open Quanta</h4>
-                <p>It appears in your applications. To open links from other apps in Quanta, make it your default browser in Settings.</p>
-              </div></li>
-            </ol>
-            <dl class="facts">
-              <dt>Version</dt><dd>2.0 early preview</dd>
-              <dt>Works on</dt><dd>Ubuntu 26.04 LTS and other Debian-based systems, 64-bit</dd>
-              <dt>Check the file</dt><dd>Compare <code>sha256sum quanta*.deb</code> with the release page</dd>
-              <dt>Release notes</dt><dd><a class="link" href="https://github.com/mehedi-hasan29/quanta/releases">All versions</a></dd>
-            </dl>
-
+          <p>The Linux version is being finished now. It will come as a <code>.deb</code> package for Ubuntu and other Debian-based systems, and every release will be listed on <a class="link" href="whats-new.html">What's new</a>.</p>
         </div>
         <aside class="side" aria-label="Requirements" id="requirements">
           <div class="card reveal">
@@ -1221,7 +1654,7 @@
           </div>
           <div class="card reveal">
             <h3>Other distributions</h3>
-            <p>Only the .deb is ready today. Packages for other systems will follow.</p>
+            <p>The .deb comes first. Packages for other systems will follow.</p>
           </div>
         </aside>
       </div>
@@ -1229,8 +1662,8 @@
 
     <section class="closing reveal" aria-labelledby="closing-title">
       <h2 id="closing-title">Your browser should work for you, not watch you.</h2>
-      <p>Free, open source and made in the open.</p>
-      <a class="btn btn-primary" href="#install" style="background:#AEBBFF;color:#10154A;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download for Linux</a>
+      <p>The Linux version is coming soon. Follow along on the roadmap.</p>
+      <a class="btn btn-primary" href="whats-new.html" style="background:#AEBBFF;color:#10154A;">See what's coming <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
     </section>
 
   </main>
@@ -1240,7 +1673,7 @@
       <div class="footer-cols">
         <div class="footer-about">
           <a class="brand" href="./"><span class="du du0" style="width:26px;height:26px" aria-hidden="true"></span> Quanta</a>
-          <p>The independent browser, with PDF, Scan and Exciton built in. Free software, made in the open.</p>
+          <p>Quanta Software makes the Quanta browser, with PDF, Scan and Exciton built in, and Kolapata for shared messes.</p>
         </div>
         <nav aria-label="Products">
           <h3>Products</h3>
@@ -1250,6 +1683,7 @@
             <li><a href="pdf.html">Quanta PDF</a></li>
             <li><a href="scan.html">Quanta Scan</a></li>
             <li><a href="exciton.html">Exciton</a></li>
+            <li><a href="kolapata.html">Kolapata</a></li>
           </ul>
         </nav>
         <nav aria-label="Help">
@@ -1258,22 +1692,21 @@
             <li><a href="help.html">Help centre</a></li>
             <li><a href="download.html">Download</a></li>
             <li><a href="linux.html#requirements">System requirements</a></li>
-            <li><a href="https://github.com/mehedi-hasan29/quanta/issues">Report a bug</a></li>
-            <li><a href="https://github.com/mehedi-hasan29/quanta/security/policy">Report a security issue</a></li>
+            <li><a href="https://github.com/quantasoftware/quantasoftware.github.io/issues">Report a bug</a></li>
+            <li><a href="https://github.com/quantasoftware/quantasoftware.github.io/security/policy">Report a security issue</a></li>
           </ul>
         </nav>
         <nav aria-label="Project">
           <h3>Project</h3>
           <ul>
             <li><a href="whats-new.html">What's new</a></li>
-            <li><a href="https://github.com/mehedi-hasan29/quanta">Source code</a></li>
-            <li><a href="https://github.com/mehedi-hasan29/quanta/blob/main/LICENSE">Licence</a></li>
+            <li><a href="https://github.com/quantasoftware">GitHub</a></li>
             <li><a href="privacy.html">Privacy notice</a></li>
           </ul>
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 the Quanta contributors. Free software under GPL-3.0.</p>
+        <p>&copy; 2026 Quanta Software.</p>
         <p>This site sets no cookies and runs no analytics.</p>
       </div>
     </div>

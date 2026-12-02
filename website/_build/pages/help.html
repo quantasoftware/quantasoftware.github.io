@@ -9,21 +9,23 @@
     <section class="section" aria-labelledby="pick-title">
       <div class="wrap">
         <h2 id="pick-title" class="sr-only">Pick your product</h2>
-        <div class="picker reveal" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-width:720px;margin-inline:auto;">
-          <a class="pick" href="#linux"><img src="{{S_QUANTA}}" alt="" width="48" height="48"><b>Quanta for Linux</b><span>Available now</span></a>
+        <div class="picker reveal" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-width:900px;margin-inline:auto;">
+          <a class="pick" href="#linux"><img src="{{S_QUANTA}}" alt="" width="48" height="48"><b>Quanta for Linux</b><span>Coming soon</span></a>
           <a class="pick" href="#android"><img src="{{S_QUANTA}}" alt="" width="48" height="48"><b>Quanta for Android</b><span>Coming soon</span></a>
           <a class="pick" href="#pdf"><img class="theme-light" src="{{S_PDF}}" alt="" width="48" height="48"><img class="theme-dark" src="{{S_PDF_D}}" alt="" width="48" height="48"><b>Quanta PDF</b><span>With Android</span></a>
+          <a class="pick" href="#kolapata"><img src="{{S_KOLAPATA}}" alt="" width="48" height="48"><b>Kolapata</b><span>Available now</span></a>
         </div>
 
         <!-- ---------- Linux ---------- -->
         <div class="topic" id="linux">
           <div class="topic-head reveal"><img src="{{S_QUANTA}}" alt="" width="36" height="36"><h2>Quanta for Linux</h2></div>
+          <p class="note reveal">The Linux version is coming soon. These answers are ready for when it arrives.</p>
           <div class="faq reveal">
             <details><summary>Install Quanta</summary><div class="a">
               <p>Download the <code>.deb</code> from the latest release, then install it from your Downloads folder:</p>
               <div class="code"><pre><code><span class="p">$ </span>cd ~/Downloads
 <span class="p">$ </span>sudo apt install ./quanta*.deb</code></pre><button class="copy" type="button" data-copied="Copied" data-copy="cd ~/Downloads && sudo apt install ./quanta*.deb">Copy</button></div>
-              <p>Quanta then appears in your applications. Full steps are on the <a class="link" href="{{L_download}}#linux">download page</a>.</p>
+              <p>Quanta then appears in your applications.</p>
             </div></details>
             <details><summary>Update to a newer version</summary><div class="a">
               <p>Download the newer <code>.deb</code> and install it with the same command. Your tabs, bookmarks and settings stay as they are.</p>
@@ -32,7 +34,7 @@
               <p>Open Quanta's Settings and choose to make it your default browser. You can also pick it in Ubuntu's <span class="path">Settings › Apps › Default Apps</span>.</p>
             </div></details>
             <details><summary>Change what a site can use</summary><div class="a">
-              <p>Click the shield at the right end of the address bar (or the lock at its left). The site panel lists what the site can use, such as the camera, microphone and location. Change any of them there; the change applies at once, and an Undo note appears in case you change your mind.</p>
+              <p>Click the shield button at the left of the address bar. The site panel lists what the site can use, such as the camera, microphone and location. Change any of them there; the change applies at once, and an Undo note appears in case you change your mind.</p>
             </div></details>
             <details><summary>Choose when tabs rest</summary><div class="a">
               <p>In Settings, pick 15 minutes, 1 hour or 4 hours. A resting tab wakes as soon as you open it. Pinned tabs, the tab you're on and tabs playing sound never rest.</p>
@@ -55,19 +57,19 @@
               <p>Tap the Shield chip in the address bar and switch Shield off for this site. The page reloads without blocking, and an Undo note appears. Every other site stays protected.</p>
             </div></details>
             <details><summary>Hide cookie notices</summary><div class="a">
-              <p>They're hidden by default. To show them again, go to <span class="path">Settings › Quanta Shield</span> and turn off Hide cookie notices. The setting applies to all sites.</p>
+              <p>They're hidden by default. To show them again, go to <span class="path">Settings › Shield</span> and turn off cookie notices. The setting applies to all sites.</p>
             </div></details>
             <details><summary>Move the address bar to the bottom</summary><div class="a">
-              <p>Go to <span class="path">Settings › Address bar and toolbar</span> and choose Top or Bottom. Turn Hide bars while scrolling off to keep them in place.</p>
+              <p>Go to <span class="path">Settings › Address bar</span> and choose Top or Bottom. Under While scrolling, choose whether the bars hide or stay in place.</p>
             </div></details>
             <details><summary>Change the colours</summary><div class="a">
-              <p>Go to <span class="path">Settings › Theme and colour</span>. Choose light, dark or your phone's setting, a dark style (Dim, or Black for OLED screens), a colour, and bold icons if you like.</p>
+              <p>Go to <span class="path">Settings › Theme and colour</span>. Choose light or dark, a dark style (Dim, or Black for OLED screens), an accent colour, and bold icons if you like.</p>
             </div></details>
             <details><summary>Delete browsing data</summary><div class="a">
-              <p>Go to <span class="path">Settings › Delete browsing data</span>, under Privacy and security. Pick the last hour, today or all time.</p>
+              <p>Go to <span class="path">Settings › Privacy</span> and choose Delete browsing data. Pick the last hour, today or all time.</p>
             </div></details>
             <details><summary>Stop links opening other apps</summary><div class="a">
-              <p>Go to <span class="path">Settings › Open links in apps</span> and choose Ask each time, Open in the app, or Stay in Quanta. Private tabs never open other apps.</p>
+              <p>Go to <span class="path">Settings › Browsing › Open links in apps</span> and choose Ask, Always or Never. Private tabs never open other apps.</p>
             </div></details>
           </div>
         </div>
@@ -94,6 +96,28 @@
             </div></details>
             <details><summary>Lock a PDF with a password</summary><div class="a">
               <p>Open the PDF's three-dot menu and choose Set a password. The PDF is protected with AES-256 encryption.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- ---------- Kolapata ---------- -->
+        <div class="topic" id="kolapata">
+          <div class="topic-head reveal"><img src="{{S_KOLAPATA}}" alt="" width="36" height="36"><h2>Kolapata</h2></div>
+          <div class="faq reveal">
+            <details><summary>Install Kolapata</summary><div class="a">
+              <p>On your phone, open the <a class="link" href="{{KOLAPATA_APK}}">latest release</a> and tap the <code>.apk</code> file. When Android asks, allow your browser to install apps, then tap Install.</p>
+            </div></details>
+            <details><summary>Sign in</summary><div class="a">
+              <p>Enter the phone number your mess manager added, then the 6-digit code they give you. You stay signed in on that phone afterwards.</p>
+            </div></details>
+            <details><summary>"This number hasn't been invited to a mess"</summary><div class="a">
+              <p>Only numbers a manager has added can sign in. Ask your manager to add your number, or check it's the same number they used.</p>
+            </div></details>
+            <details><summary>Switch between Bangla and English</summary><div class="a">
+              <p>Tap বাংলা or English on the sign-in screen, or change the Language in <span class="path">Me &amp; settings</span>. The whole app switches at once.</p>
+            </div></details>
+            <details><summary>Update to a newer version</summary><div class="a">
+              <p>Download the newer <code>.apk</code> from the latest release and install it over the old one. Your mess's account stays as it is.</p>
             </div></details>
           </div>
         </div>

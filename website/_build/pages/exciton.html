@@ -20,11 +20,11 @@
           <h2 id="feats-title">Useful when you want it. Silent when you don't.</h2>
         </div>
         <div class="feats ex">
-          <article class="feat reveal"><div class="ico">{{I_chip}}</div><h3>Private or online</h3><p>Pick the model right under your question. Private models answer on your own device; online models are free ones, and you see which one wrote every answer.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_chip}}</div><h3>Private or online</h3><p>Answers made on your own device with a local model, or online with a model you choose, using your own key.</p></article>
           <article class="feat reveal"><div class="ico">{{I_eye}}</div><h3>Reads a page only when asked</h3><p>Exciton sees the page you're on only when you ask about it, and only the text you can see.</p></article>
           <article class="feat reveal"><div class="ico">{{I_quote}}</div><h3>Sources you can check</h3><p>Answers point to where they came from, so you can open the source and judge for yourself.</p></article>
           <article class="feat reveal"><div class="ico">{{I_bulb}}</div><h3>The answer first</h3><p>The one-line answer comes first, then the detail, with tables and equations you can copy.</p></article>
-          <article class="feat reveal"><div class="ico">{{I_nosave}}</div><h3>Don't save this chat</h3><p>Turn it on before you ask, and the conversation isn't kept anywhere.</p></article>
+          <article class="feat reveal"><div class="ico">{{I_nosave}}</div><h3>Ghost Mode</h3><p>Turn it on before you ask, and the conversation isn't kept anywhere.</p></article>
           <article class="feat reveal"><div class="ico">{{I_hand}}</div><h3>Never acts by itself</h3><p>Exciton doesn't click, browse or fill in anything on its own. It answers, and you decide what happens next.</p></article>
         </div>
       </div>
@@ -40,20 +40,20 @@
           <div class="demo-tabs" role="tablist" aria-label="Asking Exciton" aria-orientation="vertical">
             <button class="demo-tab" type="button" role="tab" id="st-1" aria-controls="sp-1" aria-selected="true">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>01</span>
-              <span><b>Open it on the page you're reading</b><span class="d">Start with a summary, the key points, or the page's pictures described.</span></span>
+              <span><b>Ask anything</b><span class="d">Type, talk, or ask about a photo. In Ghost Mode, nothing is kept.</span></span>
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>02</span>
-              <span><b>Ask, with the page if you want</b><span class="d">With "This page" on, Exciton reads it and finds the passages that answer you.</span></span>
+              <span><b>Add the page if you want</b><span class="d">Exciton reads the page you're on only when you add it, and shows where the answer is made.</span></span>
             </button>
             <button class="demo-tab" type="button" role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">
               <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" cx="26" cy="26" r="23"/></svg>03</span>
-              <span><b>Get the answer and its sources</b><span class="d">The short answer first, numbered to the passages it came from, and the model that wrote it.</span></span>
+              <span><b>Get the answer and its source</b><span class="d">The one-line answer first, then the detail, with where it came from.</span></span>
             </button>
           </div>
           <div class="demo-stage phones">
             <div class="demo-panel" id="sp-1" role="tabpanel" aria-labelledby="st-1">
-              <div class="phw s62" aria-hidden="true">{{ART_exciton-sheet}}</div>
+              <div class="phw s62" aria-hidden="true">{{ART_exciton-home}}</div>
             </div>
             <div class="demo-panel" id="sp-2" role="tabpanel" aria-labelledby="st-2" hidden>
               <div class="phw s62" aria-hidden="true">{{ART_exciton-ask}}</div>
@@ -75,7 +75,7 @@
           </div>
           <ol class="numbered">
             <li><div><b>On Linux</b><span>A panel next to the page, with every answer marked as made on this computer or online.</span></div></li>
-            <li><div><b>On Android</b><span>Online first, with free models only so you're never charged. Private answers on the phone itself come if they run fast enough on everyday phones.</span></div></li>
+            <li><div><b>On Android</b><span>Online first, with the models you choose. Private answers on the phone itself come if they run fast enough on everyday phones.</span></div></li>
             <li><div><b>Voice</b><span>A full-window voice mode with live captions as you speak.</span></div></li>
           </ol>
         </div>
